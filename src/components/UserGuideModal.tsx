@@ -483,8 +483,8 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 <article className="guide-card guide-card-red">
                   <h4>Cách 1: Mở trực tuyến <span className="guide-tag guide-tag-red">Đơn giản nhất</span></h4>
                   <p>
-                    Dùng trình duyệt trên máy tính, máy tính bảng hoặc màn hình cảm ứng để mở bản gốc tại {' '}
-                    <a href={OSS_ONLINE_URL} target="_blank" rel="noopener noreferrer"><strong>zhiren.17m.top</strong></a>{' '}
+                    Dùng trình duyệt trên máy tính, máy tính bảng hoặc màn hình cảm ứng để mở trò chơi tại {' '}
+                    <a href={OSS_ONLINE_URL} target="_blank" rel="noopener noreferrer"><strong>lop3.psharehub.com</strong></a>{' '}
                     và bắt đầu chơi. Bộ đề tự tạo lưu trên trình duyệt, không tải lên đám mây.
                   </p>
                 </article>

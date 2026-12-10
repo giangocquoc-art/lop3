@@ -184,8 +184,8 @@ describe('UserGuideModal (v1.14.2 homepage built-in guide)', () => {
     expect(html).toContain(`href="${SKILL_INSTALL_DOC_URL}"`)
     expect(html).toContain(`href="${OSS_REPO_URL}"`)
     expect(html).toContain(`href="${OSS_SKILL_DIR_URL}"`)
-    expect(OSS_OFFLINE_DOWNLOAD_URL).toContain('zhiren.17m.top/downloads/')
-    expect(OSS_SOURCE_ZIP_URL).toContain('zhiren.17m.top/downloads/')
+    expect(OSS_OFFLINE_DOWNLOAD_URL).toContain('lop3.psharehub.com/downloads/')
+    expect(OSS_SOURCE_ZIP_URL).toContain('github.com/giangocquoc-art/lop3/archive/')
     expect(html).toContain(SKILL_INSTALL_PROMPT)
   })
 

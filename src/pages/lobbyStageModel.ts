@@ -77,29 +77,29 @@ export interface SpriteCalibration {
  * and do not vertically hop during the 500ms attack pose flash.
  */
 export const LOBBY_SPRITE_METRICS: Readonly<Record<CharacterId, Readonly<Record<'idle' | 'attack', SpriteCalibration>>>> = {
-  aegis: {
-    idle: { anchorY: 0.9408, scaleCorrection: 1 },
-    attack: { anchorY: 0.9417, scaleCorrection: 0.997 },
+  'aegis': {
+    idle: { anchorY: 0.969072, scaleCorrection: 1.000000 },
+    attack: { anchorY: 0.969072, scaleCorrection: 1.050096 },
   },
-  astra: {
-    idle: { anchorY: 0.9467, scaleCorrection: 1 },
-    attack: { anchorY: 0.9483, scaleCorrection: 1.008 },
+  'astra': {
+    idle: { anchorY: 0.969072, scaleCorrection: 1.000000 },
+    attack: { anchorY: 0.969072, scaleCorrection: 1.159574 },
   },
-  gale: {
-    idle: { anchorY: 0.9625, scaleCorrection: 1 },
-    attack: { anchorY: 0.9175, scaleCorrection: 1.12 },
+  'gale': {
+    idle: { anchorY: 0.969072, scaleCorrection: 1.000000 },
+    attack: { anchorY: 0.969072, scaleCorrection: 1.056202 },
   },
-  ignis: {
-    idle: { anchorY: 0.945, scaleCorrection: 1 },
-    attack: { anchorY: 0.9458, scaleCorrection: 0.995 },
+  'ignis': {
+    idle: { anchorY: 0.969072, scaleCorrection: 1.000000 },
+    attack: { anchorY: 0.969072, scaleCorrection: 1.054159 },
   },
-  spark: {
-    idle: { anchorY: 0.925, scaleCorrection: 1 },
-    attack: { anchorY: 0.9333, scaleCorrection: 0.988 },
+  'spark': {
+    idle: { anchorY: 0.969072, scaleCorrection: 1.000000 },
+    attack: { anchorY: 0.969072, scaleCorrection: 1.000000 },
   },
   'zero-x': {
-    idle: { anchorY: 0.9542, scaleCorrection: 1 },
-    attack: { anchorY: 0.9558, scaleCorrection: 0.997 },
+    idle: { anchorY: 0.969072, scaleCorrection: 1.000000 },
+    attack: { anchorY: 0.969072, scaleCorrection: 1.005535 },
   },
 }
 

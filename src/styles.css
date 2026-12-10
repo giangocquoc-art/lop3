@@ -8797,6 +8797,6 @@ input { accent-color: var(--crimson); }
     flex: none;
     object-position: center top;
   }
-  .hero-stage-fighters .stage-fighter-astra .stage-fighter-sprite { position: relative; left: -12%; }
+  .hero-stage-fighters .stage-fighter-astra .stage-fighter-sprite { position: relative; left: -48%; }
   .hero-stage-fighters .stage-fighter-pad { display: none; }
 }

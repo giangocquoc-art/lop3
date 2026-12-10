@@ -30,10 +30,10 @@ describe('OSS / offline entry (v1.11.0)', () => {
     expect(APP_AUTHOR).toBe('lhong')
     expect(APP_LICENSE).toBe('CC-BY-NC-SA-4.0')
     expect(APP_LICENSE_LABEL).toBe('CC BY-NC-SA 4.0')
-    expect(OSS_REPO_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash')
+    expect(OSS_REPO_URL).toBe('https://github.com/giangocquoc-art/lop3/tree/su-viet-lop3')
     expect(OSS_DOWNLOAD_CENTER_URL).toBe('https://zhiren.17m.top/downloads/')
-    expect(OSS_OFFLINE_DOWNLOAD_URL).toBe('https://zhiren.17m.top/downloads/quiz-clash-offline-latest.zip')
-    expect(OSS_SOURCE_ZIP_URL).toBe('https://zhiren.17m.top/downloads/quiz-clash-source-latest.zip')
+    expect(OSS_OFFLINE_DOWNLOAD_URL).toBe('https://lop3.psharehub.com/downloads/dau-tri-lop-3.zip')
+    expect(OSS_SOURCE_ZIP_URL).toBe('https://github.com/giangocquoc-art/lop3/archive/refs/heads/su-viet-lop3.zip')
     expect(OSS_SKILL_DIR_URL).toBe('https://github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder')
   })
 
