@@ -5235,7 +5235,18 @@ input { accent-color: var(--crimson); }
 }
 
 @media (max-width: 640px) {
+  .home-modes { grid-template-columns: 1fr; gap: 8px; }
+  .mode-card { min-height: 60px; height: 60px; padding-inline: 14px; }
+  .mode-emblem { width: 40px; height: 40px; }
+  .mode-copy h2 { font-size: 15px; }
+  .mode-copy p { font-size: 11px; }
+  .home-menu-panel { position: fixed; top: 50px; right: 10px; }
   .home-hero { padding: 10px 10px 6px; min-height: 0; }
+  .mode-card { gap: 7px; padding-inline: 9px; }
+  .mode-emblem { width: 34px; height: 34px; }
+  .mode-copy h2 { font-size: 13px; }
+  .mode-copy p { font-size: 10.5px; }
+  .mode-arrow { font-size: 22px; }
   .hero-center { max-width: 100%; }
   .hero-eyebrow { font-size: 10px; letter-spacing: 0.03em; padding: 4px 10px; max-width: 100%; white-space: normal; text-align: center; }
   .hero-logo-lockup { padding: 2px 6px; }
@@ -5341,7 +5352,11 @@ input { accent-color: var(--crimson); }
   }
   .lobby-hero-nameplate {
     width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
+  .lobby-nameplate-left { flex-wrap: wrap; }
+  .lobby-nameplate-title { white-space: normal; overflow: visible; text-overflow: clip; }
   .lobby-bench {
     gap: 6px;
   }
@@ -8813,4 +8828,58 @@ input { accent-color: var(--crimson); }
   }
   .hero-stage-fighters .stage-fighter-astra .stage-fighter-sprite { position: relative; left: -48%; }
   .hero-stage-fighters .stage-fighter-pad { display: none; }
+}
+.home-topbar { position: relative; }
+.home-menu { position: relative; z-index: 40; }
+.home-menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 36px;
+  padding: 7px 16px;
+  border: 1px solid #596b8d;
+  border-radius: 9px;
+  background: #111a2b;
+  color: #e5f4ff;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+.home-menu summary::-webkit-details-marker { display: none; }
+.home-menu[open] summary { border-color: #67d9df; background: #172838; }
+.home-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  width: min(240px, calc(100vw - 24px));
+  gap: 5px;
+  padding: 8px;
+  border: 1px solid #435878;
+  border-radius: 12px;
+  background: #101827;
+  box-shadow: 0 12px 32px #000a;
+}
+.home-menu-panel button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #e5edf7;
+  text-align: left;
+  font-size: 14px;
+}
+.home-menu-panel button:hover, .home-menu-panel button:focus-visible { background: #20334a; }
+.home-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 920px; }
+.home-footer { justify-content: center; min-height: 28px; padding-block: 3px; }
+.home-footer .home-version { color: #8291a6; font-size: 10px; }
+
+@media (max-width: 640px) {
+  .home-modes { grid-template-columns: 1fr; gap: 8px; }
+  .mode-card { min-height: 60px; height: 60px; gap: 10px; padding-inline: 13px; }
+  .mode-emblem { width: 40px; height: 40px; }
+  .mode-copy h2 { font-size: 15px; }
+  .mode-copy p { font-size: 11px; }
+  .home-menu-panel { position: fixed; top: 50px; right: 10px; }
 }

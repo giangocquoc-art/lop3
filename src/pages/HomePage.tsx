@@ -3,20 +3,16 @@
 import type { CSSProperties, FocusEvent, PointerEvent } from 'react'
 import duelEmblem from '../assets/menu/duel.webp'
 import practiceEmblem from '../assets/menu/practice.webp'
-import booksEmblem from '../assets/menu/books.webp'
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { OpenSourceModal } from '../components/OpenSourceModal'
 import { ArcadeIcon } from '../components/ui/ArcadeIcon'
-import { APP_LICENSE_LABEL, OSS_OFFLINE_DOWNLOAD_URL, OSS_REPO_URL, OSS_SOURCE_ZIP_URL } from '../config/ossInfo'
 import type { ResolvedPerfMode } from '../config/perfMode'
-import { BUILTIN_BANK_COUNT, BUILTIN_QUESTION_TOTAL } from '../data/builtinBankMeta'
 import { CHARACTERS, spriteUrl } from '../data/characters'
 import type { BankSnapshot, CharacterId } from '../engine/battleTypes'
 import {
   HOME_STAGE_FIGHTERS,
   HOME_TITLE_CHARS,
   HOME_ULT_PREVIEW_MS,
-  formatHomeBankBadge,
   resolveHomeFighterPose,
 } from './homeStageModel'
 
@@ -62,7 +58,6 @@ export interface HomePageProps {
 }
 
 export function HomePage({
-  customBanks,
   muted,
   onToggleMute,
   onToggleFullscreen,
@@ -83,7 +78,6 @@ export function HomePage({
   const pointerHoverIdRef = useRef<CharacterId | null>(null)
   const lastPointerTypeRef = useRef<string | null>(null)
 
-  const bankBadgeText = formatHomeBankBadge(BUILTIN_BANK_COUNT, BUILTIN_QUESTION_TOTAL, customBanks)
   const activeId: CharacterId | null = ultId ?? hoveredId
   const activeFighter = activeId ? CHARACTERS[activeId] : null
   const isUltPreviewing = activeId !== null && ultId === activeId
@@ -267,49 +261,18 @@ export function HomePage({
       <header className="page-topbar home-topbar">
         <div className="topbar-left">
           <span className="district-pill"><i aria-hidden="true" /> ĐẤU TRƯỜNG SỬ VIỆT</span>
-          <span className="feature-pill">Chơi offline trên web · 60 FPS · Cảm ứng / bàn phím đôi</span>
         </div>
-        <div className="topbar-right">
-          <button
-            type="button"
-            className="top-action-btn top-action-guide"
-            onClick={() => setGuideOpen(true)}
-            title="Mở hướng dẫn sử dụng QUIZ CLASH (8 mục)"
-          >
-            <ArcadeIcon name="book-open" size={16} />
-            <span>Hướng dẫn</span>
-          </button>
-          <button
-            type="button"
-            className="top-action-btn top-action-oss"
-            onClick={() => setOssModalOpen(true)}
-            title="Mã nguồn và bản offline · Giấy phép CC BY-NC-SA 4.0"
-          >
-            <ArcadeIcon name="code-repo" size={15} />
-            <span>{'Mã nguồn & offline'}</span>
-          </button>
-          {onTogglePerfMode && (
-            <button
-              type="button"
-              className="top-action-btn"
-              data-perf-mode={perfMode}
-              onClick={onTogglePerfMode}
-              aria-pressed={perfMode === 'lite'}
-              title={perfMode === 'lite' ? 'Đang tiết kiệm pin (bấm để đổi đồ họa)' : 'Đồ họa chuẩn (bấm để tiết kiệm pin)'}
-            >
-              <ArcadeIcon name={perfMode === 'lite' ? 'shield' : 'bolt'} size={15} />
-              <span>{perfMode === 'lite' ? 'Tiết kiệm pin' : 'Đồ họa chuẩn'}</span>
-            </button>
-          )}
-          <button type="button" className="top-action-btn" onClick={onToggleMute} aria-pressed={muted}>
-            <ArcadeIcon name={muted ? 'volume-off' : 'volume-on'} size={15} />
-            <span>{muted ? 'Tắt âm thanh' : 'Bật âm thanh'}</span>
-          </button>
-          <button type="button" className="top-action-btn top-action-fullscreen" onClick={onToggleFullscreen}>
-            <ArcadeIcon name={isFullscreen ? 'exit-fullscreen' : 'fullscreen'} size={15} />
-            <span>{isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình F11'}</span>
-          </button>
-        </div>
+        <details className="home-menu">
+          <summary aria-label="Mở menu">Thêm</summary>
+          <div className="home-menu-panel">
+            <button type="button" onClick={() => { setGuideOpen(true) }}>Hướng dẫn</button>
+            <button type="button" onClick={onOpenBankManager}>Quản lý câu hỏi</button>
+            <button type="button" onClick={onToggleMute}>{muted ? 'Bật âm thanh' : 'Tắt âm thanh'}</button>
+            {onTogglePerfMode && <button type="button" onClick={onTogglePerfMode}>{perfMode === 'lite' ? 'Đồ họa chuẩn' : 'Tiết kiệm pin'}</button>}
+            <button type="button" onClick={onToggleFullscreen}>{isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}</button>
+            <button type="button" onClick={() => setOssModalOpen(true)}>Mã nguồn</button>
+          </div>
+        </details>
       </header>
 
       <section className="home-hero" aria-label="Sân khấu chính">
@@ -497,9 +460,8 @@ export function HomePage({
 
       <section className="home-modes" aria-label="Chọn chế độ">
         {[
-          { id: 'pvp', title: 'Đấu hai người', detail: 'Hai bạn cùng chơi', art: duelEmblem, action: onStartPvp },
-          { id: 'pve', title: 'Luyện tập với AI', detail: 'Chọn một trong 3 mức', art: practiceEmblem, action: onStartPve },
-          { id: 'bank', title: 'Quản lý câu hỏi', detail: bankBadgeText, art: booksEmblem, action: onOpenBankManager },
+          { id: 'pvp', title: 'Chơi cùng bạn', detail: 'Hai bạn cùng chơi', art: duelEmblem, action: onStartPvp },
+          { id: 'pve', title: 'Chơi với máy', detail: 'Chọn một trong 3 mức', art: practiceEmblem, action: onStartPve },
         ].map(({ id, title, detail, art, action }) => (
           <button key={id} type="button" className={`mode-card mode-card-${id}`} onClick={action}>
             <img className="mode-emblem" src={art} alt="" />
@@ -512,32 +474,7 @@ export function HomePage({
         ))}
       </section>
 
-      <footer className="home-footer">
-        <span className="home-footer-left">
-          <ArcadeIcon name="volume-on" size={14} className="arcade-icon-inline" />
-          <span className="home-footer-note">Bấm để bật âm thanh · Chơi offline trên thiết bị</span>
-          <span className="home-footer-links" aria-label="Lối tắt mã nguồn và bản offline">
-            <button type="button" className="home-footer-link home-footer-guide" onClick={() => setGuideOpen(true)}>
-              <ArcadeIcon name="book-open" size={12} className="arcade-icon-inline" />
-              <span>Hướng dẫn</span>
-            </button>
-            <span className="home-footer-sep" aria-hidden="true">·</span>
-            <a className="home-footer-link" href={OSS_REPO_URL} target="_blank" rel="noopener noreferrer">Kho mã nguồn</a>
-            <span className="home-footer-sep" aria-hidden="true">·</span>
-            <a className="home-footer-link" href={OSS_OFFLINE_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Gói offline</a>
-            <span className="home-footer-sep" aria-hidden="true">·</span>
-            <a className="home-footer-link" href={OSS_SOURCE_ZIP_URL} target="_blank" rel="noopener noreferrer">Gói mã nguồn</a>
-            <span className="home-footer-sep" aria-hidden="true">·</span>
-            <button type="button" className="home-footer-license" onClick={() => setOssModalOpen(true)}>
-              {APP_LICENSE_LABEL}
-            </button>
-          </span>
-        </span>
-        <span className="home-footer-right">
-          P1: A/S/D/F + W Tuyệt chiêu ｜ P2: J/K/L/; + I Tuyệt chiêu ｜ Esc Tạm dừng ｜{' '}
-          <strong className="home-version" aria-label="Phiên bản">v{__APP_VERSION__} · {__GIT_SHA__} · &copy; lhong</strong>
-        </span>
-      </footer>
+      <footer className="home-footer"><span className="home-version">© lhong · CC BY-NC-SA 4.0</span></footer>
 
       {ossModalOpen && (
         <OpenSourceModal open={ossModalOpen} onClose={() => setOssModalOpen(false)} />

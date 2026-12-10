@@ -433,11 +433,10 @@ export function LobbyPage({
                         <i aria-hidden="true" />
                         <span>P1 · Đấu sĩ bên trái</span>
                       </span>
-                      <span className="lobby-camp-hint">Phím A/S/D/F · W Tuyệt chiêu ｜ Bấm nhân vật để đổi đấu sĩ</span>
                     </>
                   ) : (
                     <>
-                      {isAiSide ? (
+                      {isAiSide && (
                         <div className="lobby-ai-pills" role="group" aria-label="Chọn độ khó AI">
                           {LOBBY_AI_PILLS.map((pill) => {
                             const preset = AI_PRESETS[pill.id]
@@ -457,8 +456,6 @@ export function LobbyPage({
                             )
                           })}
                         </div>
-                      ) : (
-                        <span className="lobby-camp-hint">Bấm nhân vật để đổi đấu sĩ ｜ Phím J/K/L/; · I Tuyệt chiêu</span>
                       )}
                       <span className="lobby-camp-pill lobby-camp-pill-p2">
                         {isAiSide && <ArcadeIcon name="pve-bot" size={14} />}
