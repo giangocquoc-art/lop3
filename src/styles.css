@@ -1252,10 +1252,10 @@ input { accent-color: var(--crimson); }
   animation: none;
 }
 .stage-fighter-left[data-active="true"] .stage-fighter-motion {
-  transform: translateX(14px) scale(1.08);
+  transform: translateX(14px) scale(1.26);
 }
 .stage-fighter-right[data-active="true"] .stage-fighter-motion {
-  transform: translateX(-14px) scale(1.08);
+  transform: translateX(-14px) scale(1.26);
 }
 .stage-fighter[data-active="true"] .stage-fighter-sprite {
   filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.620))
@@ -1508,13 +1508,16 @@ input { accent-color: var(--crimson); }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .nameplate-identity {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   min-width: 0;
+  flex: 1 1 190px;
 }
 .nameplate-bar {
   width: 4px;
@@ -1545,6 +1548,8 @@ input { accent-color: var(--crimson); }
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-width: 0;
+  max-width: 100%;
   padding: 4px 10px;
   border-radius: 5px;
   background: #10b3f026;
@@ -1552,8 +1557,9 @@ input { accent-color: var(--crimson); }
   color: #50f4ee;
   font-size: 11px;
   font-weight: 750;
-  white-space: nowrap;
-  flex-shrink: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  flex: 0 1 auto;
 }
 .hero-nameplate[data-mode="ult"] .nameplate-ult-pill {
   background: #10b3f044;
@@ -1563,8 +1569,9 @@ input { accent-color: var(--crimson); }
 }
 .nameplate-bottom {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
 }
 .nameplate-quote {
@@ -1580,6 +1587,13 @@ input { accent-color: var(--crimson); }
   color: rgb(132, 208, 244); color: color-mix(in srgb, var(--fighter-color) 55%, #e2e8f0);
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+@media (min-width: 1025px) and (max-width: 1320px) {
+  .home-topbar { flex-wrap: nowrap; gap: 8px; }
+  .home-topbar .topbar-left, .home-topbar .topbar-right { flex-wrap: nowrap; gap: 7px; }
+  .home-topbar .feature-pill, .home-topbar .top-action-fullscreen { display: none; }
+  .hero-nameplate { bottom: clamp(54px, 8vh, 76px); }
 }
 
 /* Interactive 6-Fighter Roster Strip */
