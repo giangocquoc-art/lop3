@@ -313,7 +313,7 @@ export function HomePage({
         <div className="hero-center">
           <span className="hero-eyebrow">
             <ArcadeIcon name="bolt" size={14} />
-            <span>Đối kháng kiến thức đa môn · ARCADE QUIZ FIGHTER</span>
+            <span>TOÁN LỚP 3 · MATH & ENGLISH</span>
           </span>
 
           <div
@@ -369,10 +369,10 @@ export function HomePage({
             <span className="hero-line" aria-hidden="true" />
           </div>
 
-          <p className="hero-tagline">Trả lời đúng để liên kích · Đủ 4 ô để tung tuyệt chiêu · Hai bên có câu hỏi riêng</p>
+          <p className="hero-tagline">Luyện Toán · Làm quen tiếng Anh · Trả lời đúng để tung chiêu</p>
         </div>
 
-        <div className="hero-stage-fighters" aria-label="Sân khấu 6 đấu sĩ">
+        <div className="hero-stage-fighters" aria-label="Sân khấu 6 người bạn đồng hành">
           {HOME_STAGE_FIGHTERS.map((spec) => {
             const fighter = CHARACTERS[spec.id]
             const pose = resolveHomeFighterPose(spec.id, hoveredId, ultId)
@@ -461,8 +461,8 @@ export function HomePage({
           </div>
         )}
 
-        <div className="hero-roster" role="group" aria-label="Đội hình 6 đấu sĩ">
-          <span className="hero-roster-label">6 đấu sĩ</span>
+        <div className="hero-roster" role="group" aria-label="Đội hình 6 người bạn đồng hành">
+          <span className="hero-roster-label">6 người bạn đồng hành</span>
           {HOME_STAGE_FIGHTERS.map((spec) => {
             const fighter = CHARACTERS[spec.id]
             const isFocused = activeId === spec.id
@@ -500,7 +500,7 @@ export function HomePage({
             </span>
             <div className="mode-card-text">
               <div className="mode-title-row">
-                <h2>Hai người đối kháng</h2>
+                <h2>Hai bạn thi đấu</h2>
                 <span className="mode-badge mode-badge-pvp">Đề xuất · PVP</span>
               </div>
               <p>Bộ câu hỏi riêng · Cảm ứng và bàn phím</p>
@@ -516,13 +516,13 @@ export function HomePage({
             </span>
             <div className="mode-card-text">
               <div className="mode-title-row">
-                <h2>Đấu với máy</h2>
+                <h2>Luyện tập với AI</h2>
                 <span className="mode-badge mode-badge-pve">3 mức AI</span>
               </div>
               <p>AI suy nghĩ như người chơi · Cảnh báo đầy năng lượng</p>
             </div>
           </div>
-          <span className="mode-cta mode-cta-pve">Thách đấu AI →</span>
+          <span className="mode-cta mode-cta-pve">Luyện tập ngay →</span>
         </button>
 
         <button type="button" className="mode-card mode-card-bank" onClick={onOpenBankManager}>

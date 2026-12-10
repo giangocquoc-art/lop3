@@ -122,7 +122,7 @@ export function formatHomeBankBadge(
   customBanks: readonly BankSnapshot[],
 ): string {
   if (customBanks.length > 0) {
-    return `${builtinBankCount} 内置 · ${customBanks.length} 自建`
+    return `${builtinBankCount} bộ có sẵn · ${customBanks.length} bộ tự tạo`
   }
-  return `${builtinBankCount} 内置 · ${builtinQuestionTotal} 题`
+  return `${builtinBankCount} bộ có sẵn · ${builtinQuestionTotal} câu`
 }

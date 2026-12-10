@@ -222,7 +222,7 @@ export function LobbyPage({
   const sideError = (bank: BankSnapshot | null): string | null => {
     if (!bank) return 'Bộ câu hỏi đã chọn không tồn tại, vui lòng chọn lại'
     const activeCount = activeQuestionsOf(bank).length
-    if (activeCount < 4) return `Bộ câu hỏi「${bank.name}」có ít hơn 4 câu hỏi đang bật（当前 ${activeCount} 题），không thể bắt đầu`
+    if (activeCount < 4) return `Bộ câu hỏi「${bank.name}」có ít hơn 4 câu hỏi đang bật (hiện có ${activeCount} câu)，không thể bắt đầu`
     return null
   }
   const p1Error = sideError(p1Bank)
@@ -330,7 +330,7 @@ export function LobbyPage({
 
   const formatLabel = rules.matchFormat === 'BO3' ? 'BO3 thắng 2/3 trận' : 'BO1 một trận'
   const roundLabel = rules.roundMs === null ? 'Không giới hạn' : `${rules.roundMs / 1000}s`
-  const questionLabel = rules.questionMs === null ? '关' : `${rules.questionMs / 1000}s`
+  const questionLabel = rules.questionMs === null ? 'Tắt' : `${rules.questionMs / 1000}s`
   const healLabel = rules.mistakeHeal === 0 ? 'Đóng' : `+${rules.mistakeHeal} HP`
   const audioSummary = formatAudioSummary(audio)
   const rulesAnalysis = analyzeCustomRules(rules, audio)
@@ -386,7 +386,7 @@ export function LobbyPage({
         <div className="lobby-topbar-right">
           <button type="button" className="top-action-btn bank-entry-btn" onClick={onOpenBankManager}>
             <ArcadeIcon name="bank-books" size={16} />
-            <span>Quản lý câu hỏi ({allBanks.length}库)</span>
+            <span>Quản lý câu hỏi ({allBanks.length} bộ)</span>
           </button>
           {onToggleMute && (
             <button
@@ -449,7 +449,7 @@ export function LobbyPage({
                                 className={`lobby-ai-pill ${active ? 'active' : ''}`}
                                 data-ai-diff={pill.id}
                                 aria-pressed={active}
-                                title={`${preset.tagline}（约 ${(preset.thinkBaseMs / 1000).toFixed(1)}s · ${Math.round(preset.accuracy * 100)}% Tỷ lệ đúng）`}
+                                title={`${preset.tagline} (khoảng ${(preset.thinkBaseMs / 1000).toFixed(1)}s · ${Math.round(preset.accuracy * 100)}% Tỷ lệ đúng)`}
                                 onClick={() => onUpdatePreferences((current) => ({ ...current, aiDifficulty: pill.id }))}
                               >
                                 {pill.label}
@@ -488,7 +488,7 @@ export function LobbyPage({
                             data-row="top"
                             data-mirrored={mirrored ? 'true' : 'false'}
                             data-hovered={isHovered ? 'true' : 'false'}
-                            aria-label={`切换 ${sideLabel} 为 ${fighter.name}（${fighter.title}）`}
+                            aria-label={`Đổi nhân vật ${sideLabel} thành ${fighter.name} (${fighter.title})`}
                             style={{
                               '--fighter': fighter.color,
                               '--foot-shift': `${footShift}%`,
@@ -532,7 +532,7 @@ export function LobbyPage({
                             data-row="bottom"
                             data-mirrored={mirrored ? 'true' : 'false'}
                             data-hovered={isHovered ? 'true' : 'false'}
-                            aria-label={`切换 ${sideLabel} 为 ${fighter.name}（${fighter.title}）`}
+                            aria-label={`Đổi nhân vật ${sideLabel} thành ${fighter.name} (${fighter.title})`}
                             style={{
                               '--fighter': fighter.color,
                               '--foot-shift': `${footShift}%`,
@@ -632,39 +632,39 @@ export function LobbyPage({
                       value={bank ? bank.id : ''}
                       onChange={(event) => updateSide(side, { bankId: event.currentTarget.value })}
                     >
-                      {!bank && <option value="">（Bộ câu hỏi không khả dụng）</option>}
-                      <optgroup label="4 bộ câu hỏi mẫu · 140 câu">
+                      {!bank && <option value=""> (Bộ câu hỏi không khả dụng)</option>}
+                      <optgroup label="4 bộ Toán lớp 3 · Math & English">
                         {BUILTIN_BANKS.map((item) => (
                           <option key={item.id} value={item.id}>
-                            {item.name}（{item.questions.length} 题{item.language === 'en' ? ' · Đọc tiếng Anh' : ''}）
+                            {item.name} ({item.questions.length} câu{item.language === 'en' ? ' · Đọc tiếng Anh' : ''})
                           </option>
                         ))}
                       </optgroup>
                       {categorizedBankGroups.map((group) => (
-                        <optgroup key={group.category} label={`${group.category}（${group.banks.length} 套）`}>
+                        <optgroup key={group.category} label={`${group.category} (${group.banks.length} bộ)`}>
                           {group.banks.map((item) => {
                             const count = activeQuestionsOf(item).length
                             const countText = count < item.questions.length
-                              ? `${count} đang bật / tổng ${item.questions.length} 题`
-                              : `${count} 题`
+                              ? `${count} đang bật / tổng ${item.questions.length} câu`
+                              : `${count} câu`
                             return (
                               <option key={item.id} value={item.id}>
-                                {item.name}（{countText}{item.language === 'en' ? ' · Đọc tiếng Anh' : ''}）
+                                {item.name} ({countText}{item.language === 'en' ? ' · Đọc tiếng Anh' : ''})
                               </option>
                             )
                           })}
                         </optgroup>
                       ))}
                       {uncategorizedBanks.length > 0 && (
-                        <optgroup label={`Tùy chỉnh · ${UNCATEGORIZED_LABEL}（${uncategorizedBanks.length} 套）`}>
+                        <optgroup label={`Tùy chỉnh · ${UNCATEGORIZED_LABEL} (${uncategorizedBanks.length} bộ)`}>
                           {uncategorizedBanks.map((item) => {
                             const count = activeQuestionsOf(item).length
                             const countText = count < item.questions.length
-                              ? `${count} đang bật / tổng ${item.questions.length} 题`
-                              : `${count} 题`
+                              ? `${count} đang bật / tổng ${item.questions.length} câu`
+                              : `${count} câu`
                             return (
                               <option key={item.id} value={item.id}>
-                                {item.name}（{countText}{item.language === 'en' ? ' · Đọc tiếng Anh' : ''} · Tùy chỉnh）
+                                {item.name} ({countText}{item.language === 'en' ? ' · Đọc tiếng Anh' : ''} · Tùy chỉnh)
                               </option>
                             )
                           })}
@@ -673,7 +673,7 @@ export function LobbyPage({
                     </select>
                     {bank && (
                       <span className="lobby-bank-meta-pill" aria-hidden="true">
-                        <span>{disabledCount > 0 ? `${activeCount}/${bank.questions.length} 题` : `${activeCount} 题`}</span>
+                        <span>{disabledCount > 0 ? `${activeCount}/${bank.questions.length} câu` : `${activeCount} câu`}</span>
                         {bank.language === 'en' && <span className="lobby-bank-en-tag">Đọc tiếng Anh</span>}
                       </span>
                     )}
@@ -731,7 +731,7 @@ export function LobbyPage({
                   </div>
 
                   <span className={`lobby-mult-hint ${multInfo.isDefault ? '' : 'is-custom'}`}>
-                    {isPopoverOpen ? `${multInfo.badgeText} · 点击外部可收起` : multInfo.hintText}
+                    {isPopoverOpen ? `${multInfo.badgeText} · Bấm bên ngoài để đóng` : multInfo.hintText}
                   </span>
 
                   {isPopoverOpen && (
@@ -780,7 +780,7 @@ export function LobbyPage({
                           max={RULES.maxDamageTenths}
                           step={1}
                           value={pick.damageTenths}
-                          aria-label={`${sideLabel} 攻击Hệ số sát thương`}
+                          aria-label={`${sideLabel} Hệ số tấn công`}
                           onChange={(event) =>
                             updateSide(side, { damageTenths: validDamageTenths(event.currentTarget.valueAsNumber) })
                           }
@@ -885,7 +885,7 @@ export function LobbyPage({
             data-modified={rulesAnalysis.hasCustom ? 'true' : 'false'}
             aria-haspopup="dialog"
             aria-expanded={rulesOpen}
-            aria-label={rulesAnalysis.hasCustom ? `Chỉnh luật（Đã tùy chỉnh ${rulesAnalysis.customCount} 项）` : 'Chỉnh luật'}
+            aria-label={rulesAnalysis.hasCustom ? `Chỉnh luật (Đã tùy chỉnh ${rulesAnalysis.customCount} mục)` : 'Chỉnh luật'}
             onClick={() => {
               setOpenPopoverSide(null)
               setRulesOpen(true)
@@ -964,8 +964,8 @@ export function LobbyPage({
             <div className="lobby-rules-modal-body">
               <div className="lobby-rule-card">
                 <div className="lobby-rule-card-head">
-                  <strong>1. Thể thức模式</strong>
-                  <span>BO3 顶部自动显示Số trận thắng圆点</span>
+                  <strong>1. Thể thức</strong>
+                  <span>BO3 hiển thị số trận thắng ở phía trên</span>
                 </div>
                 <div className="lobby-rule-pills lobby-rule-pills-2">
                   {(['BO1', 'BO3'] as const).map((fmt: MatchFormat) => (
@@ -976,7 +976,7 @@ export function LobbyPage({
                       aria-pressed={rules.matchFormat === fmt}
                       onClick={() => updateRules({ matchFormat: fmt })}
                     >
-                      {fmt === 'BO1' ? 'BO1 · 一局胜负' : 'BO3 · 三局两胜'}
+                      {fmt === 'BO1' ? 'BO1 · Một trận' : 'BO3 · Thắng 2/3 trận'}
                     </button>
                   ))}
                 </div>
@@ -984,8 +984,8 @@ export function LobbyPage({
 
               <div className="lobby-rule-card">
                 <div className="lobby-rule-card-head">
-                  <strong>2. 基础Máu（HP）</strong>
-                  <span>Mặc định 1000 HP（约 35–60s）</span>
+                  <strong>2. Máu ban đầu (HP)</strong>
+                  <span>Mặc định 1000 HP (khoảng 35–60s)</span>
                 </div>
                 <div className="lobby-rule-pills lobby-rule-pills-4">
                   {HP_OPTIONS.map((hp) => (
@@ -1004,8 +1004,8 @@ export function LobbyPage({
 
               <div className="lobby-rule-card">
                 <div className="lobby-rule-card-head">
-                  <strong>3. 单局总Thời lượng</strong>
-                  <span>归零触发 TIME OVER 判定</span>
+                  <strong>3. Thời lượng mỗi trận</strong>
+                  <span>Hết giờ sẽ phân định kết quả</span>
                 </div>
                 <div className="lobby-rule-pills lobby-rule-pills-4">
                   {ROUND_MS_OPTIONS.map((ms) => (
@@ -1025,7 +1025,7 @@ export function LobbyPage({
               <div className="lobby-rule-card">
                 <div className="lobby-rule-card-head">
                   <strong>4. Thời gian mỗi câu</strong>
-                  <span>超时自动换题并断Combo</span>
+                  <span>Hết giờ đổi câu và ngắt combo</span>
                 </div>
                 <div className="lobby-rule-pills lobby-rule-pills-3">
                   {QUESTION_MS_OPTIONS.map((ms) => (
@@ -1044,8 +1044,8 @@ export function LobbyPage({
 
               <div className="lobby-rule-card">
                 <div className="lobby-rule-card-head">
-                  <strong>5. 答错给对方回血</strong>
-                  <span>压制瞎蒙盲点，上限满血</span>
+                  <strong>5. Trả lời sai sẽ hồi máu đối thủ</strong>
+                  <span>Khuyến khích suy nghĩ trước khi trả lời</span>
                 </div>
                 <div className="lobby-rule-pills lobby-rule-pills-5">
                   {MISTAKE_HEAL_OPTIONS.map((heal) => (
@@ -1064,8 +1064,8 @@ export function LobbyPage({
 
               <div className="lobby-rule-card">
                 <div className="lobby-rule-card-head">
-                  <strong>6. 视听与英文Đọc</strong>
-                  <span>独立Tắt tiếng/语音总线</span>
+                  <strong>6. Âm thanh và đọc tiếng Anh</strong>
+                  <span>Điều chỉnh tiếng và giọng đọc riêng</span>
                 </div>
                 <div className="lobby-audio-switches">
                   {AUDIO_TOGGLES.map((item) => {
@@ -1099,7 +1099,7 @@ export function LobbyPage({
                 disabled={!rulesAnalysis.hasCustom}
                 onClick={resetDefaults}
               >
-                恢复全部Mặc định
+                Khôi phục mặc định
               </button>
               <div className="lobby-rules-foot-right">
                 <span className={`lobby-rules-diff-summary ${rulesAnalysis.hasCustom ? 'is-custom' : ''}`}>
@@ -1111,7 +1111,7 @@ export function LobbyPage({
                   onClick={() => setRulesOpen(false)}
                 >
                   <ArcadeIcon name="check" size={15} />
-                  <span>Xong设置</span>
+                  <span>Hoàn tất</span>
                 </button>
               </div>
             </footer>

@@ -16,20 +16,20 @@ export type ImportField =
   | 'phonetic'
 
 export const FIELD_LABELS: Record<ImportField, string> = {
-  question: '题目',
-  optionA: '选项A',
-  optionB: '选项B',
-  optionC: '选项C',
-  optionD: '选项D',
-  answer: '答案',
-  speechText: '朗读文本',
-  tag: '标签',
-  difficulty: '难度',
-  explanation: '解析',
-  phonetic: '音标',
+  question: 'Câu hỏi',
+  optionA: 'Đáp án A',
+  optionB: 'Đáp án B',
+  optionC: 'Đáp án C',
+  optionD: 'Đáp án D',
+  answer: 'Đáp án đúng',
+  speechText: 'Nội dung đọc',
+  tag: 'Chủ đề',
+  difficulty: 'Độ khó',
+  explanation: 'Giải thích',
+  phonetic: 'Phiên âm',
 }
 
-export const UNCATEGORIZED_LABEL = '未分类'
+export const UNCATEGORIZED_LABEL = 'Chưa phân loại'
 export const MAX_CATEGORY_NAME_LENGTH = 24
 
 export function cleanEdge(text: string): string {
@@ -50,9 +50,9 @@ export function toHalfWidth(text: string): string {
 export function parseDifficulty(raw: string): Difficulty | null {
   if (!raw) return 'normal'
   const normalized = toHalfWidth(raw).toLowerCase()
-  if (normalized === '简单' || normalized === 'easy' || normalized === '1') return 'easy'
-  if (normalized === '中等' || normalized === '普通' || normalized === 'normal' || normalized === 'medium' || normalized === '2') return 'normal'
-  if (normalized === '困难' || normalized === '难' || normalized === 'hard' || normalized === '3') return 'hard'
+  if (normalized === 'dễ' || normalized === '简单' || normalized === 'easy' || normalized === '1') return 'easy'
+  if (normalized === 'trung bình' || normalized === '中等' || normalized === '普通' || normalized === 'normal' || normalized === 'medium' || normalized === '2') return 'normal'
+  if (normalized === 'khó' || normalized === '困难' || normalized === '难' || normalized === 'hard' || normalized === '3') return 'hard'
   return null
 }
 
@@ -60,9 +60,9 @@ export function validateCategoryName(raw: string):
   | Readonly<{ ok: true; name: string }>
   | Readonly<{ ok: false; error: string }> {
   const name = raw.replace(/^[\s\u3000]+|[\s\u3000]+$/g, '')
-  if (!name) return { ok: false, error: '分类名称不能为空' }
-  if (name === UNCATEGORIZED_LABEL) return { ok: false, error: `「${UNCATEGORIZED_LABEL}」为系统保留名称，请换一个分类名` }
-  if (name.length > MAX_CATEGORY_NAME_LENGTH) return { ok: false, error: `分类名称最多 ${MAX_CATEGORY_NAME_LENGTH} 个字符` }
+  if (!name) return { ok: false, error: 'Tên danh mục không được để trống' }
+  if (name === UNCATEGORIZED_LABEL) return { ok: false, error: `「${UNCATEGORIZED_LABEL}」là tên dành riêng cho hệ thống, hãy chọn tên khác` }
+  if (name.length > MAX_CATEGORY_NAME_LENGTH) return { ok: false, error: `Tên danh mục tối đa ${MAX_CATEGORY_NAME_LENGTH} ký tự` }
   return { ok: true, name }
 }
 
@@ -198,7 +198,7 @@ export function validateQuestionDraft(input: QuestionDraftInput, fallbackId = 'q
     issues.push({
       field: null,
       code: 'DUPLICATE_OPTION',
-      message: '4 个选项存在重复内容，请确保 A / B / C / D 互不相同',
+      message: 'Bốn phương án phải khác nhau',
     })
   }
 
@@ -215,7 +215,7 @@ export function validateQuestionDraft(input: QuestionDraftInput, fallbackId = 'q
     issues.push({
       field: 'answer',
       code: 'INVALID_ANSWER',
-      message: '正确答案必须为 A / B / C / D 之一',
+      message: 'Đáp án đúng phải là A / B / C / D',
     })
   }
 

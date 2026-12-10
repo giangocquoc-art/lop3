@@ -141,7 +141,7 @@ export function defaultPreferences(): Preferences {
       },
       PVE: {
         P1: { characterId: 'astra', bankId: DEFAULT_BANK_IDS.P1, damageTenths: 10 },
-        P2: { characterId: 'zero-x', bankId: 'chinese-poetry', damageTenths: 10 },
+        P2: { characterId: 'zero-x', bankId: 'grade3-mixed', damageTenths: 10 },
       },
     },
     rules: defaultRules(),
