@@ -19,21 +19,21 @@ export function readFileAsArrayBuffer(file: Blob): Promise<ArrayBuffer> {
 function readViaFileReader(file: Blob): Promise<ArrayBuffer> {
   return new Promise<ArrayBuffer>((resolve, reject) => {
     if (typeof FileReader !== 'function') {
-      reject(new Error('当前浏览器不支持读取本地文件，请升级浏览器后重试'))
+      reject(new Error('Trình duyệt này chưa hỗ trợ đọc tệp. Hãy cập nhật trình duyệt rồi thử lại.'))
       return
     }
     const reader = new FileReader()
     reader.onload = () => {
       const result = reader.result
       if (result instanceof ArrayBuffer) resolve(result)
-      else reject(new Error('读取本地文件失败：返回数据格式异常'))
+      else reject(new Error('Không đọc được tệp vì dữ liệu trả về không hợp lệ.'))
     }
-    reader.onerror = () => reject(reader.error ?? new Error('读取本地文件失败'))
-    reader.onabort = () => reject(new Error('读取本地文件已取消'))
+    reader.onerror = () => reject(reader.error ?? new Error('Không đọc được tệp.'))
+    reader.onabort = () => reject(new Error('Đã hủy đọc tệp.'))
     try {
       reader.readAsArrayBuffer(file)
     } catch (err) {
-      reject(err instanceof Error ? err : new Error('读取本地文件失败'))
+      reject(err instanceof Error ? err : new Error('Không đọc được tệp.'))
     }
   })
 }

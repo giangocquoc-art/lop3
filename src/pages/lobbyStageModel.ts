@@ -36,9 +36,9 @@ export interface MultiplierPreset {
 }
 
 export const LOBBY_MULTIPLIER_PRESETS: readonly MultiplierPreset[] = [
-  { id: '13-8', label: '1.3x vs 0.8x', note: '~1.5 lần', p1Tenths: 13, p2Tenths: 8 },
-  { id: '17-7', label: '1.7x vs 0.7x', note: '~2 lần', p1Tenths: 17, p2Tenths: 7 },
-  { id: '10-10', label: '1.0x vs 1.0x', note: 'Mức cân bằng', p1Tenths: 10, p2Tenths: 10 },
+  { id: '13-8', label: '1,3 lần so với 0,8 lần', note: 'Gần 1,5 lần', p1Tenths: 13, p2Tenths: 8 },
+  { id: '17-7', label: '1,7 lần so với 0,7 lần', note: 'Gần 2 lần', p1Tenths: 17, p2Tenths: 7 },
+  { id: '10-10', label: '1 lần mỗi bên', note: 'Mức cân bằng', p1Tenths: 10, p2Tenths: 10 },
 ] as const
 
 /**
@@ -155,7 +155,7 @@ export function formatMultiplierInfo(tenths: number, side: Side): MultiplierDisp
 
 export function formatAudioSummary(audio: AudioPreference): { shortText: string; detailText: string } {
   const detailText = [
-    `BGM ${audio.bgm ? 'Bật' : 'Tắt'}`,
+    `Nhạc nền ${audio.bgm ? 'Bật' : 'Tắt'}`,
     `Âm thanh ${audio.sfx ? 'Bật' : 'Tắt'}`,
     `Giọng thông báo ${audio.voice ? 'Bật' : 'Tắt'}`,
     `Đọc tiếng Anh ${audio.en ? 'Bật' : 'Tắt'}`,
@@ -196,22 +196,22 @@ export function analyzeCustomRules(
   const items: string[] = []
 
   if (rules.matchFormat !== defaults.matchFormat) {
-    items.push(`Thể thức ${rules.matchFormat === 'BO3' ? 'BO3 thắng 2/3 trận' : 'BO1 một trận'}`)
+    items.push(`Thể thức ${rules.matchFormat === 'BO3' ? 'Thắng 2 trong 3 hiệp' : 'Một hiệp'}`)
   }
   if (rules.maxHp !== defaults.maxHp) {
-    items.push(`Máu ${rules.maxHp} HP`)
+    items.push(`Máu ${rules.maxHp}`)
   }
   if (rules.roundMs !== defaults.roundMs) {
-    items.push(`Thời lượng ${rules.roundMs === null ? 'Đấu không giới hạn' : `${rules.roundMs / 1000}s`}`)
+    items.push(`Thời lượng ${rules.roundMs === null ? 'Đấu không giới hạn' : `${rules.roundMs / 1000} giây`}`)
   }
   if (rules.questionMs !== defaults.questionMs) {
     items.push(`Thời gian mỗi câu ${rules.questionMs === null ? 'Tắt' : `${rules.questionMs / 1000}s`}`)
   }
   if (rules.mistakeHeal !== defaults.mistakeHeal) {
-    items.push(`Hồi máu khi đối thủ sai ${rules.mistakeHeal === 0 ? 'Đóng' : `+${rules.mistakeHeal} HP`}`)
+    items.push(`Hồi máu khi đối thủ sai ${rules.mistakeHeal === 0 ? 'Tắt' : `+${rules.mistakeHeal} máu`}`)
   }
 
-  if (audio.bgm !== DEFAULT_LOBBY_AUDIO.bgm) items.push(`BGM ${audio.bgm ? 'Bật' : 'Tắt'}`)
+  if (audio.bgm !== DEFAULT_LOBBY_AUDIO.bgm) items.push(`Nhạc nền ${audio.bgm ? 'Bật' : 'Tắt'}`)
   if (audio.sfx !== DEFAULT_LOBBY_AUDIO.sfx) items.push(`Âm thanh arcade ${audio.sfx ? 'Bật' : 'Tắt'}`)
   if (audio.voice !== DEFAULT_LOBBY_AUDIO.voice) items.push(`Giọng thông báo ${audio.voice ? 'Bật' : 'Tắt'}`)
   if (audio.en !== DEFAULT_LOBBY_AUDIO.en) items.push(`Đọc tiếng Anh ${audio.en ? 'Bật' : 'Tắt'}`)

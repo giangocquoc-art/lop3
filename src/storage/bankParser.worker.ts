@@ -20,7 +20,7 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   try {
     report = await parseBankBytes(format, bytes)
   } catch {
-    report = { ok: false, code: 'READ', message: '解析器发生未知错误，请检查文件内容' }
+    report = { ok: false, code: 'READ', message: 'Không thể đọc nội dung tệp. Hãy kiểm tra tệp rồi thử lại.' }
   }
   const response: WorkerResponse = { id, report }
   self.postMessage(response)

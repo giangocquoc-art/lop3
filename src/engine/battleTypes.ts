@@ -35,7 +35,7 @@ export interface BankSnapshot {
   readonly name: string
   readonly questions: readonly Question[]
   readonly builtin?: boolean
-  readonly language?: 'en' | 'zh'
+  readonly language?: 'en' | 'vi' | 'zh'
   readonly description?: string
   readonly createdAt?: number
   readonly category?: string

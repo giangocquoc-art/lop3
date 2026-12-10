@@ -50,9 +50,9 @@ export function toHalfWidth(text: string): string {
 export function parseDifficulty(raw: string): Difficulty | null {
   if (!raw) return 'normal'
   const normalized = toHalfWidth(raw).toLowerCase()
-  if (normalized === 'dễ' || normalized === '简单' || normalized === 'easy' || normalized === '1') return 'easy'
-  if (normalized === 'trung bình' || normalized === '中等' || normalized === '普通' || normalized === 'normal' || normalized === 'medium' || normalized === '2') return 'normal'
-  if (normalized === 'khó' || normalized === '困难' || normalized === '难' || normalized === 'hard' || normalized === '3') return 'hard'
+  if (normalized === 'dễ' || normalized === 'easy' || normalized === '1') return 'easy'
+  if (normalized === 'trung bình' || normalized === 'normal' || normalized === 'medium' || normalized === '2') return 'normal'
+  if (normalized === 'khó' || normalized === 'hard' || normalized === '3') return 'hard'
   return null
 }
 
@@ -61,7 +61,7 @@ export function validateCategoryName(raw: string):
   | Readonly<{ ok: false; error: string }> {
   const name = raw.replace(/^[\s\u3000]+|[\s\u3000]+$/g, '')
   if (!name) return { ok: false, error: 'Tên danh mục không được để trống' }
-  if (name === UNCATEGORIZED_LABEL) return { ok: false, error: `「${UNCATEGORIZED_LABEL}」là tên dành riêng cho hệ thống, hãy chọn tên khác` }
+  if (name === UNCATEGORIZED_LABEL) return { ok: false, error: `“${UNCATEGORIZED_LABEL}” là tên dành riêng cho hệ thống. Hãy chọn tên khác.` }
   if (name.length > MAX_CATEGORY_NAME_LENGTH) return { ok: false, error: `Tên danh mục tối đa ${MAX_CATEGORY_NAME_LENGTH} ký tự` }
   return { ok: true, name }
 }
@@ -104,8 +104,8 @@ export function isEnglishSpeechQuestion(question: Pick<Question, 'stem' | 'speec
   return Boolean(question.speechText?.trim()) || /^[a-z][a-z '\u2019-]*$/i.test(question.stem.trim())
 }
 
-export function detectBankLanguage(questions: readonly Pick<Question, 'stem' | 'speechText'>[]): 'en' | 'zh' {
-  return questions.some((q) => isEnglishSpeechQuestion(q)) ? 'en' : 'zh'
+export function detectBankLanguage(questions: readonly Pick<Question, 'stem' | 'speechText'>[]): 'en' | 'vi' {
+  return questions.some((q) => isEnglishSpeechQuestion(q)) ? 'en' : 'vi'
 }
 
 export interface QuestionDraftInput {

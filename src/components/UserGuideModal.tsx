@@ -13,7 +13,6 @@ import {
   OSS_REPO_URL,
   OSS_SKILL_DIR_URL,
   OSS_SOURCE_ZIP_URL,
-  WECHAT_OFFICIAL_ACCOUNT,
 } from '../config/ossInfo'
 import { SKILL_INSTALL_DOC_URL, SKILL_INSTALL_PROMPT, SKILL_PAGE_URL } from '../config/skillInfo'
 import { AI_CHARACTER_PROFILES, AI_PRESETS } from '../config/tuning'
@@ -42,10 +41,10 @@ const GUIDE_SECTIONS: readonly GuideSectionDef[] = [
   {
     id: 'quickstart',
     num: '01',
-    navLabel: 'Bắt đầu (online / offline)',
+    navLabel: 'Bắt đầu (trực tuyến / ngoại tuyến)',
     icon: 'bolt',
     title: '01. Bắt đầu chơi trong 3 bước',
-    desc: 'Không cần tài khoản hay ứng dụng. Chơi trên lớp hoặc tại nhà, online hoặc offline.',
+    desc: 'Không cần tài khoản hay ứng dụng. Chơi trên lớp hoặc tại nhà, có mạng hoặc không có mạng.',
   },
   {
     id: 'home',
@@ -53,15 +52,15 @@ const GUIDE_SECTIONS: readonly GuideSectionDef[] = [
     navLabel: 'Trang chủ và thanh công cụ',
     icon: 'home',
     title: '02. Trang chủ và các nút điều khiển',
-    desc: 'Trang chủ có 6 nhân vật, thanh công cụ, ba chế độ chính và hướng dẫn.',
+    desc: 'Trang chủ có hai lựa chọn chơi chính, sáu nhân vật và phần hướng dẫn.',
   },
   {
     id: 'lobby',
     num: '03',
-    navLabel: 'Phòng chuẩn bị: nhân vật và luật',
+    navLabel: 'Phòng chuẩn bị: nhân vật và luật chơi',
     icon: 'shield',
     title: '03. Chọn nhân vật, câu hỏi và luật đấu',
-    desc: 'Vào phòng PVP hoặc PVE để chọn nhân vật. Bấm Về trang chủ để quay lại.',
+    desc: 'Vào phòng chơi cùng bạn hoặc chơi với máy để chọn nhân vật. Bấm Về trang chủ để quay lại.',
   },
   {
     id: 'battle',
@@ -74,10 +73,10 @@ const GUIDE_SECTIONS: readonly GuideSectionDef[] = [
   {
     id: 'pve-ai',
     num: '05',
-    navLabel: 'Hướng dẫn đấu với AI',
+    navLabel: 'Hướng dẫn chơi với máy',
     icon: 'pve-bot',
-    title: '05. Cơ chế đấu với AI',
-    desc: 'AI có tốc độ suy nghĩ và độ khó khác nhau, không đọc phím của người chơi trước khi trả lời.',
+    title: '05. Cách chơi với máy',
+    desc: 'Máy có ba mức độ khó và không biết trước phím mà người chơi sắp bấm.',
   },
   {
     id: 'banks',
@@ -90,18 +89,18 @@ const GUIDE_SECTIONS: readonly GuideSectionDef[] = [
   {
     id: 'ai-skill',
     num: '07',
-    navLabel: 'Hướng dẫn công cụ AI tạo câu hỏi',
+    navLabel: 'Công cụ tạo câu hỏi bằng trí tuệ nhân tạo',
     icon: 'sparkle',
-    title: '07. Công cụ AI tạo bộ câu hỏi',
-    desc: 'Dùng trợ lý AI để tạo câu hỏi từ giáo án, tài liệu hoặc danh sách từ vựng; luôn kiểm tra nội dung và đáp án trước khi nhập.',
+    title: '07. Công cụ tạo bộ câu hỏi',
+    desc: 'Dùng trợ lý tạo câu hỏi từ giáo án, tài liệu hoặc danh sách từ vựng; luôn kiểm tra nội dung và đáp án trước khi nhập.',
   },
   {
     id: 'faq',
     num: '08',
     navLabel: 'Câu hỏi thường gặp và giấy phép',
     icon: 'bulb',
-    title: '08. FAQ, liên kết chính thức và giấy phép',
-    desc: 'Giải đáp các vấn đề thường gặp trên màn hình lớp học, hướng dẫn tải bản gốc và giấy phép CC BY-NC-SA 4.0.',
+    title: '08. Câu hỏi thường gặp, liên kết và giấy phép',
+    desc: 'Giải đáp vấn đề thường gặp, hướng dẫn tải trò chơi và giới thiệu giấy phép CC BY-NC-SA 4.0.',
   },
 ]
 
@@ -115,12 +114,12 @@ const GUIDE_FIGHTER_IDS: readonly CharacterId[] = [
 ]
 
 const RULE_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [
-  ['Thể thức', 'BO1 (một trận) / BO3 (thắng 2 trên 3 trận)', 'BO1', 'BO1 cho giờ học nhanh; BO3 khi có nhiều thời gian'],
-  ['Máu ban đầu', '600 / 800 / 1000 / 1500 HP', '1000 HP', 'Chọn 600 để chơi nhanh; 1500 để luyện nhiều câu'],
-  ['Thời lượng mỗi trận', '60s / 90s / 120s / Không giới hạn', '90s', 'Thi đấu trên lớp: 60–90 giây; luyện tập: không giới hạn'],
-  ['Thời gian mỗi câu', 'Tắt / 15s / 20s', 'Tắt', 'Nếu bật, hết thời gian sẽ bỏ qua câu và ngắt combo'],
-  ['Hồi máu khi đối phương sai', 'Tắt (0) / +50 / +65 / +80 / +100 HP', '+65 HP', 'Khuyến khích học sinh suy nghĩ kỹ trước khi chọn'],
-  ['Độ khó AI (chỉ PVE)', 'Tân thủ / Nâng cao / Cao thủ', 'Nâng cao', 'Chọn một trong ba mức tại thẻ AI bên phải'],
+  ['Thể thức', 'Một hiệp / Thắng 2 trong 3 hiệp', 'Một hiệp', 'Chọn một hiệp khi giờ học ngắn; chọn ba hiệp khi có thêm thời gian'],
+  ['Máu ban đầu', '600 / 800 / 1000 / 1500', '1000', 'Chọn 600 để chơi nhanh; 1500 để luyện nhiều câu'],
+  ['Thời lượng mỗi trận', '60 / 90 / 120 giây / Không giới hạn', '90 giây', 'Thi đấu trên lớp: 60–90 giây; luyện tập: không giới hạn'],
+  ['Thời gian mỗi câu', 'Tắt / 15 / 20 giây', 'Tắt', 'Nếu bật, hết thời gian sẽ bỏ qua câu và ngắt chuỗi trả lời đúng'],
+  ['Hồi máu khi đối phương sai', 'Tắt (0) / +50 / +65 / +80 / +100 máu', '+65 máu', 'Khuyến khích học sinh suy nghĩ kỹ trước khi chọn'],
+  ['Độ khó đối thủ máy', 'Tân thủ / Nâng cao / Cao thủ', 'Nâng cao', 'Chọn một trong ba mức ở phía đối thủ máy'],
 ]
 
 const DIFFICULTY_ROWS: ReadonlyArray<readonly [AiDifficulty, string, string, string]> = [
@@ -128,13 +127,13 @@ const DIFFICULTY_ROWS: ReadonlyArray<readonly [AiDifficulty, string, string, str
     'easy',
     'Luyện tập nhẹ nhàng, thích hợp với học sinh nhỏ tuổi hoặc bộ đề mới',
     'Khoảng 4.5–6.5 giây',
-    'Cảnh báo trước 1.4–2.2 giây để người chơi kịp phản ứng; AI giảm nhịp nhẹ khi đúng liên tiếp',
+    'Cảnh báo trước 1.4–2.2 giây để người chơi kịp phản ứng; máy giảm nhịp nhẹ khi trả lời đúng liên tiếp',
   ],
   [
     'normal',
     'Mức mặc định, linh hoạt theo tốc độ của người chơi',
     'Khoảng 2.6–4.2 giây',
-    'Cảnh báo 0.75–1.3 giây; AI có thể chờ phá khiên trước khi tung chiêu (tối đa 1.8 giây)',
+    'Cảnh báo 0.75–1.3 giây; máy có thể chờ phá khiên trước khi tung chiêu (tối đa 1.8 giây)',
   ],
   [
     'hard',
@@ -147,8 +146,8 @@ const DIFFICULTY_ROWS: ReadonlyArray<readonly [AiDifficulty, string, string, str
 const CSV_SAMPLE = `Câu hỏi,Đáp án A,Đáp án B,Đáp án C,Đáp án D,Đáp án đúng,Độ khó,Chủ đề,Giải thích,Nội dung đọc,Phiên âm
 "7 × 8 = ?","56","54","48","64",A,easy,Bảng nhân,"7 nhân 8 bằng 56.",,
 "24 : 6 = ?","3","4","5","6",B,easy,Bảng chia,"24 chia 6 bằng 4.",,
-"What is 7 + 5?","11","12","13","15",B,easy,English · Addition,"7 cộng 5 bằng 12.","What is seven plus five?",
-"Triangle nghĩa là gì?","Hình vuông","Hình tròn","Hình tam giác","Hình chữ nhật",C,easy,English · Shapes,"Triangle là hình tam giác.","Triangle",`
+"What is 7 + 5?","11","12","13","15",B,easy,Tiếng Anh · Phép cộng,"7 cộng 5 bằng 12.","What is seven plus five?",
+"Triangle nghĩa là gì?","Hình vuông","Hình tròn","Hình tam giác","Hình chữ nhật",C,easy,Tiếng Anh · Hình khối,"Triangle là hình tam giác.","Triangle",`
 
 const XLSX_SAMPLE = 'Câu hỏi\tĐáp án A\tĐáp án B\tĐáp án C\tĐáp án D\tĐáp án đúng\tĐộ khó\tChủ đề\tGiải thích\tNội dung đọc\tPhiên âm'
 
@@ -164,8 +163,8 @@ const JSON_SAMPLE = `{
       "explanation": "7 nhân 8 bằng 56."
     },
     {"stem":"24 : 6 = ?","options":["3","4","5","6"],"answer":"B","difficulty":"easy","tag":"Bảng chia"},
-    {"stem":"What is 7 + 5?","options":["11","12","13","15"],"answer":"B","difficulty":"easy","tag":"English · Addition","speechText":"What is seven plus five?"},
-    {"stem":"Triangle nghĩa là gì?","options":["Hình vuông","Hình tròn","Hình tam giác","Hình chữ nhật"],"answer":"C","difficulty":"easy","tag":"English · Shapes","speechText":"Triangle"}
+    {"stem":"What is 7 + 5?","options":["11","12","13","15"],"answer":"B","difficulty":"easy","tag":"Tiếng Anh · Phép cộng","speechText":"What is seven plus five?"},
+    {"stem":"Triangle nghĩa là gì?","options":["Hình vuông","Hình tròn","Hình tam giác","Hình chữ nhật"],"answer":"C","difficulty":"easy","tag":"Tiếng Anh · Hình khối","speechText":"Triangle"}
   ]
 }`
 
@@ -214,7 +213,7 @@ export async function copyGuideText(text: string): Promise<boolean> {
 function aiStyleLabel(id: CharacterId): string {
   const profile = AI_CHARACTER_PROFILES[id]
   if (profile.ultFactor < 0.93) return 'Tung chiêu quyết đoán'
-  if (profile.speedFactor < 1) return 'Combo nhanh'
+  if (profile.speedFactor < 1) return 'Nối đòn nhanh'
   if (profile.accuracyDelta > 0) return 'Bình tĩnh và chính xác'
   return 'Chiến thuật cân bằng'
 }
@@ -344,7 +343,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <span>Hướng dẫn đầy đủ · Bản trực tuyến &amp; ngoại tuyến</span>
             </span>
             <h2 id="guide-modal-title" className="guide-modal-title">
-              Đấu Trí · QUIZ CLASH — Hướng dẫn (v{__APP_VERSION__})
+              Đấu Trí — Hướng dẫn (v{__APP_VERSION__})
             </h2>
           </div>
           <button
@@ -366,7 +365,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               </span>
               <div>
                 <strong>Hướng dẫn</strong>
-                <span>QUIZ CLASH · v{__APP_VERSION__}</span>
+                <span>ĐẤU TRÍ · v{__APP_VERSION__}</span>
               </div>
             </div>
 
@@ -423,7 +422,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <div className="guide-author-main">
                 <div className="guide-author-badges">
                   <span className="guide-author-badge guide-author-badge-gold">Tác giả phát triển bản gốc</span>
-                  <span className="guide-author-badge">Copyright &copy; 2026 廖宏 (lhong)</span>
+                  <span className="guide-author-badge">Bản quyền &copy; 2026 廖宏 (lhong)</span>
                   <span className="guide-author-badge guide-author-badge-license">{APP_LICENSE_LABEL}</span>
                 </div>
                 <h2 className="guide-author-title">
@@ -433,22 +432,22 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   Mã nguồn, giao diện và công cụ QUIZ CLASH gốc do <strong>{APP_AUTHOR_DISPLAY}</strong> phát triển, bảo lưu bản quyền theo giấy phép <strong>{APP_LICENSE_LABEL}</strong>. <strong>Được sử dụng miễn phí cho học tập cá nhân, gia đình và giảng dạy trên lớp.</strong> Bản phái sinh phải chia sẻ theo cùng giấy phép, ghi công tác giả; không được sử dụng thương mại khi chưa có sự cho phép.
                 </p>
                 <p className="guide-author-desc">
-                  Để trao đổi về bộ đề, bản cập nhật, công cụ AI giáo dục hoặc quyền sử dụng thương mại, quét mã WeChat và liên hệ tác giả qua <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong>.
+                  Để trao đổi về bộ câu hỏi, bản cập nhật hoặc quyền sử dụng thương mại, hãy quét mã WeChat và liên hệ tác giả.
                 </p>
               </div>
               <figure className="guide-author-qr">
                 <span className="guide-author-qr-frame">
                   <img
                     src={wechatQrUrl}
-                    alt={`Tài khoản WeChat: ${WECHAT_OFFICIAL_ACCOUNT}`}
+                    alt="Mã QR WeChat của tác giả"
                     width={136}
                     height={136}
                     decoding="async"
                   />
                 </span>
                 <figcaption>
-                  <strong>WeChat: {WECHAT_OFFICIAL_ACCOUNT}</strong>
-                  <span>Quét mã WeChat để theo dõi cập nhật và liên hệ</span>
+                  <strong>WeChat của tác giả</strong>
+                  <span>Quét mã để theo dõi cập nhật và liên hệ</span>
                 </figcaption>
               </figure>
             </aside>
@@ -459,10 +458,10 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 <span>Hướng dẫn đầy đủ · v{__APP_VERSION__} · Trực tuyến &amp; ngoại tuyến</span>
               </span>
               <h1>
-                Đấu Trí <span>· QUIZ CLASH</span> — Hướng dẫn
+                Đấu Trí <span>· Trò chơi đố vui</span> — Hướng dẫn
               </h1>
               <p className="guide-hero-desc">
-                Game <strong>chạy trên trình duyệt, không cần máy chủ riêng</strong>, phù hợp với học sinh lớp 3, chơi trên màn hình lớp học hoặc tại nhà. Hai bên chọn bộ đề riêng, cân bằng sát thương, chọn một trong 6 nhân vật, đấu với AI và nhập đề từ Excel / CSV / JSON.
+                Trò chơi <strong>chạy trên trình duyệt, không cần máy chủ riêng</strong>, phù hợp với học sinh lớp 3, chơi trên màn hình lớp học hoặc tại nhà. Hai bên chọn bộ câu hỏi riêng, chọn nhân vật, đấu với máy và nhập câu hỏi từ Excel, CSV hoặc JSON.
               </p>
               <div className="guide-hero-pills">
                 <span className="guide-pill">Bản gốc: <strong>zhiren.17m.top</strong></span>
@@ -493,7 +492,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   <p>
                     Truy cập trang tải bản gốc {' '}
                     <a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer"><strong>zhiren.17m.top/downloads/</strong></a>{' '}
-                    Tải <code>quiz-clash-offline-latest.zip</code>, giải nén và mở tệp <strong><code>智刃对决-直接双击打开.html</code></strong>. Bản HTML gốc chạy ngoại tuyến, tương thích Chrome 80+.
+                    Tải gói trò chơi ngoại tuyến, giải nén rồi mở tệp <strong><code>index.html</code></strong>. Trò chơi chạy trực tiếp trên Chrome 80+ mà không cần mạng.
                   </p>
                   <p className="guide-muted">
                     Trong gói tải có tệp hướng dẫn <strong><code>Hướng dẫn.html</code></strong>; cũng có thể mở hướng dẫn ngay trên trang chủ.
@@ -503,17 +502,17 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
 
               <div className="guide-steps">
                 <article className="guide-step">
-                  <span className="guide-step-num">STEP 1</span>
+                <span className="guide-step-num">BƯỚC 1</span>
                   <strong>Chọn chế độ chơi</strong>
-                  <p>Chọn <strong>Hai bạn đối kháng</strong> để chơi cùng bạn hoặc <strong>Luyện tập với AI</strong> ở một trong ba mức độ.</p>
+                  <p>Chọn <strong>Chơi cùng bạn</strong> để hai người thi đấu hoặc <strong>Chơi với máy</strong> ở một trong ba mức độ.</p>
                 </article>
                 <article className="guide-step">
-                  <span className="guide-step-num">STEP 2</span>
+                <span className="guide-step-num">BƯỚC 2</span>
                   <strong>Chọn nhân vật, bộ đề và hệ số sát thương</strong>
                   <p>Hai bên chọn bộ đề độc lập, có thể điều chỉnh sát thương từ 0.5x–2.0x để cân bằng và chỉnh luật chơi theo nhu cầu.</p>
                 </article>
                 <article className="guide-step">
-                  <span className="guide-step-num">STEP 3</span>
+                <span className="guide-step-num">BƯỚC 3</span>
                   <strong>Trả lời đúng để tích năng lượng và tung chiêu</strong>
                   <p>Dùng bàn phím hoặc màn hình cảm ứng. Trả lời đúng để tấn công và tích năng lượng; đủ 4 ô có thể tung tuyệt chiêu. Sau trận, xem lại các câu sai.</p>
                 </article>
@@ -549,7 +548,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                     </tr>
                     <tr>
                       <td><strong>Mã nguồn &amp; bản ngoại tuyến</strong> (thanh trên)</td>
-                      <td>Xem giấy phép, gói tải bản gốc, GitHub và công cụ AI tạo câu hỏi.</td>
+                      <td>Xem giấy phép, tải trò chơi và mở kho mã nguồn hoặc công cụ tạo câu hỏi.</td>
                       <td>Khi mở ngoại tuyến, sẽ có thông báo chế độ ngoại tuyến.</td>
                     </tr>
                     <tr>
@@ -574,7 +573,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                     </tr>
                     <tr>
                       <td><strong>Ba chế độ chính</strong></td>
-                      <td><strong>Hai bạn đối kháng</strong> (PVP), <strong>Luyện tập với AI</strong> (PVE), <strong>Quản lý câu hỏi</strong></td>
+                      <td><strong>Chơi cùng bạn</strong>, <strong>Chơi với máy</strong>, <strong>Quản lý câu hỏi</strong></td>
                       <td>Quản lý câu hỏi hiển thị số bộ đề và tổng số câu hiện có.</td>
                     </tr>
                   </tbody>
@@ -593,7 +592,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               ref={(element) => { sectionRefs.current.lobby = element }}
             >
               <SectionHead section={GUIDE_SECTIONS[2]!} />
-              <h3>6 nhân vật và phong cách AI</h3>
+              <h3>Sáu nhân vật và cách chơi của máy</h3>
               <div className="guide-fighter-grid">
                 {GUIDE_FIGHTER_IDS.map((id) => {
                   const fighter = CHARACTERS[id]
@@ -609,7 +608,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                         <span className="guide-fighter-title">{fighter.title}</span>
                       </div>
                       <div className="guide-fighter-meta">
-                        Tuyệt chiêu: <strong>{fighter.skill}</strong> ｜ Phong cách AI: <strong>{aiStyleLabel(id)}</strong>
+                        Tuyệt chiêu: <strong>{fighter.skill}</strong> ｜ Cách máy thi đấu: <strong>{aiStyleLabel(id)}</strong>
                       </div>
                       <p className="guide-fighter-quote">“{fighter.quote}”</p>
                     </article>
@@ -619,7 +618,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
 
               <h3>Thi đấu công bằng: bộ đề và hệ số sát thương</h3>
               <ul className="guide-list">
-                <li><strong>Chọn bộ đề độc lập</strong>: P1 và P2 / AI có thể chọn các bộ đề khác nhau. Mặc định cả hai dùng Kết nối tri thức · Tổng hợp; cũng có thể chọn đề riêng theo học kỳ.</li>
+                <li><strong>Chọn bộ đề riêng</strong>: hai người chơi có thể chọn các bộ đề khác nhau. Khi chơi với máy, bạn cũng có thể chọn bộ đề cho mỗi bên. Mặc định trò chơi dùng Kết nối tri thức · Tổng hợp; có thể chọn đề riêng theo học kỳ.</li>
                 <li><strong>Cân bằng sát thương</strong>: chọn <strong>1.0x mặc định</strong> cho hai học sinh cùng trình độ, hoặc chọn <strong>Tùy chỉnh</strong> (từ <strong>0.5x – 2.0x</strong>, mỗi bước 0.1x) rồi bấm <strong>Hoàn tất</strong>. Giáo viên có thể điều chỉnh khi cần hỗ trợ học sinh.</li>
               </ul>
 
@@ -655,7 +654,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <h3>Điều khiển bằng bàn phím và màn hình cảm ứng</h3>
               <div className="guide-keymap-grid">
                 <article className="guide-card guide-card-red">
-                  <h4>Người chơi 1 (bên trái P1) <span className="guide-tag guide-tag-red">Phím tay trái</span></h4>
+                  <h4>Người chơi 1 (bên trái) <span className="guide-tag guide-tag-red">Phím tay trái</span></h4>
                   <div className="guide-key-row">
                     <span className="guide-key-label">Chọn A / B / C / D: </span>
                     <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd>
@@ -667,7 +666,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   </div>
                 </article>
                 <article className="guide-card guide-card-cyan">
-                  <h4>Người chơi 2 (bên phải P2 · PVP) <span className="guide-tag guide-tag-cyan">Phím tay phải</span></h4>
+                  <h4>Người chơi 2 (bên phải) <span className="guide-tag guide-tag-cyan">Phím tay phải</span></h4>
                   <div className="guide-key-row">
                     <span className="guide-key-label">Chọn A / B / C / D: </span>
                     <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd>
@@ -686,11 +685,11 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <h3>Luật và thông số chiến đấu</h3>
               <div className="guide-grid-2">
                 <article className="guide-card">
-                  <h4>Đòn thường, combo và đòn mạnh</h4>
+                  <h4>Đòn thường, liên chiêu và đòn mạnh</h4>
                   <ul className="guide-list">
-                    <li>Sát thương cơ bản <strong>70 HP</strong> (theo hệ số riêng từng bên).</li>
-                    <li>Trả lời đúng liên tiếp tăng sức mạnh combo: <strong>100% → 110% → 125%</strong>.</li>
-                    <li>Mỗi <strong>3 combo</strong> kích hoạt đòn mạnh thêm <strong>+45 HP</strong> và hiệu ứng rung.</li>
+                    <li>Sát thương cơ bản <strong>70 máu</strong> (theo hệ số riêng từng bên).</li>
+                    <li>Trả lời đúng liên tiếp giúp liên chiêu mạnh hơn: <strong>100% → 110% → 125%</strong>.</li>
+                    <li>Trả lời đúng liên tiếp 3 câu sẽ kích hoạt đòn mạnh thêm <strong>45 máu</strong> và hiệu ứng rung.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
@@ -704,14 +703,14 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 <article className="guide-card">
                   <h4>Tuyệt chiêu và thời gian 5 giây</h4>
                   <ul className="guide-list">
-                    <li>Mỗi câu đúng tích <strong>1 ô năng lượng</strong>; đủ <strong>4 ô</strong> mở tuyệt chiêu (sát thương cơ bản <strong>190 HP</strong>).</li>
+                    <li>Mỗi câu đúng tích <strong>1 ô năng lượng</strong>; đủ <strong>4 ô</strong> mở tuyệt chiêu (sát thương cơ bản <strong>190 máu</strong>).</li>
                     <li>Khi đủ năng lượng, bạn có <strong>5 giây để tung chiêu</strong>; 1.5 giây cuối có cảnh báo đỏ. Hết giờ, năng lượng trở về 0.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
                   <h4>Khi trả lời sai, đọc tiếng Anh và điều chỉnh</h4>
                   <ul className="guide-list">
-                    <li>Khi trả lời sai, game hiện đáp án đúng và <strong>tạm khóa trả lời</strong> (1.5s → 2.0s → tối đa 3.0s). Đối phương được hồi máu theo cài đặt (mặc định +65 HP).</li>
+                    <li>Khi trả lời sai, trò chơi hiện đáp án đúng và <strong>tạm khóa trả lời</strong> (1,5 → 2 → tối đa 3 giây). Đối phương được hồi máu theo cài đặt (mặc định +65).</li>
                     <li>Với câu tiếng Anh, bấm <strong>Đọc tiếng Anh</strong> để nghe bằng giọng có sẵn trên thiết bị.</li>
                     <li>Nút <strong>Chỉnh thông số</strong> ở phía trên cho phép điều chỉnh âm thanh, hiệu ứng hoặc chơi lại.</li>
                   </ul>
@@ -719,7 +718,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               </div>
 
               <h3>Kết quả và ôn tập câu sai</h3>
-              <p>Trận kết thúc khi một bên hết máu hoặc hết thời gian (BO3 tự cộng số trận thắng). Sau hoạt ảnh MVP, trang kết quả hiển thị độ chính xác, combo cao nhất, số lần tung chiêu và <strong>danh sách câu sai</strong> cùng đáp án đúng. Bấm <strong>Sao chép câu sai</strong> để gửi cho giáo viên hoặc phụ huynh.</p>
+              <p>Trận kết thúc khi một bên hết máu hoặc hết giờ (thể thức thắng 2 trong 3 hiệp sẽ tự cộng số hiệp thắng). Sau phần vinh danh, trang kết quả hiển thị tỷ lệ trả lời đúng, chuỗi trả lời đúng dài nhất, số lần tung chiêu và <strong>danh sách câu sai</strong> cùng đáp án đúng. Bấm <strong>Sao chép câu sai</strong> để gửi cho giáo viên hoặc phụ huynh.</p>
             </section>
 
             {/* 05 PVE AI */}
@@ -749,14 +748,14 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 </table>
               </div>
 
-              <h3>5 trạng thái của AI trong trận</h3>
+              <h3>Năm trạng thái của đối thủ máy</h3>
               <div className="guide-mood-grid">
-                <article className="guide-card"><h4>AI đang suy nghĩ <span className="guide-tag guide-tag-cyan">Bình thường</span></h4><p>AI đọc câu hỏi theo độ dài và độ khó, có thể trả lời nhanh hoặc chậm tùy câu.</p></article>
-                <article className="guide-card guide-card-gold"><h4>AI đang tạo combo <span className="guide-tag guide-tag-gold">Combo 2+</span></h4><p>AI trả lời nhanh và ổn định hơn. Bạn hãy bình tĩnh suy nghĩ.</p></article>
-                <article className="guide-card guide-card-red"><h4>AI đang phản công <span className="guide-tag guide-tag-red">Ít máu / gần hết giờ</span></h4><p>Khi còn ≤ 35% máu, bị dẫn xa hoặc còn ≤ 15 giây, AI tập trung phản công.</p></article>
-                <article className="guide-card guide-card-emerald"><h4>AI đang tích lực phá khiên <span className="guide-tag guide-tag-emerald">Chiến thuật</span></h4><p>AI đã có 4 ô năng lượng và đang tìm cách phá khiên của bạn trước khi tung chiêu.</p></article>
-                <article className="guide-card"><h4>AI đang điều chỉnh nhịp <span className="guide-tag guide-tag-cyan">Hồi phục</span></h4><p>Sau khi bị choáng hoặc trúng tuyệt chiêu, AI chậm lại trong thời gian ngắn.</p></article>
-                <article className="guide-card"><h4>Đảm bảo công bằng <span className="guide-tag guide-tag-gold">Giới hạn</span></h4><p>Mỗi câu AI suy nghĩ ít nhất <strong>1.35 giây</strong> và có cảnh báo tuyệt chiêu ít nhất <strong>0.45 giây</strong>.</p></article>
+                <article className="guide-card"><h4>Máy đang suy nghĩ <span className="guide-tag guide-tag-cyan">Bình thường</span></h4><p>Máy cân nhắc câu hỏi theo độ dài và độ khó, có thể trả lời nhanh hoặc chậm tùy câu.</p></article>
+                <article className="guide-card guide-card-gold"><h4>Máy đang nối đòn <span className="guide-tag guide-tag-gold">Trả lời đúng liên tiếp</span></h4><p>Máy trả lời nhanh và ổn định hơn. Bạn hãy bình tĩnh suy nghĩ.</p></article>
+                <article className="guide-card guide-card-red"><h4>Máy đang phản công <span className="guide-tag guide-tag-red">Ít máu / gần hết giờ</span></h4><p>Khi còn ≤ 35% máu, bị dẫn xa hoặc còn ≤ 15 giây, máy tập trung phản công.</p></article>
+                <article className="guide-card guide-card-emerald"><h4>Máy đang tích lực phá khiên <span className="guide-tag guide-tag-emerald">Chiến thuật</span></h4><p>Máy đã có 4 ô năng lượng và đang tìm cách phá khiên của bạn trước khi tung chiêu.</p></article>
+                <article className="guide-card"><h4>Máy đang điều chỉnh nhịp <span className="guide-tag guide-tag-cyan">Hồi phục</span></h4><p>Sau khi bị choáng hoặc trúng tuyệt chiêu, máy chậm lại trong thời gian ngắn.</p></article>
+                <article className="guide-card"><h4>Đảm bảo công bằng <span className="guide-tag guide-tag-gold">Giới hạn</span></h4><p>Máy suy nghĩ ít nhất <strong>1.35 giây</strong> cho mỗi câu và luôn báo trước khi sắp tung tuyệt chiêu.</p></article>
               </div>
             </section>
 
@@ -835,7 +834,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   <h4>Kiểm tra dữ liệu và câu trùng</h4>
                   <ul className="guide-list">
                     <li>Khi tải lên, game <strong>kiểm tra trùng trong bộ đề và với bộ tự tạo hiện có</strong>, đồng thời chỉ ra từng dòng lỗi.</li>
-                    <li>Xem trước dữ liệu, xác nhận nhập rồi chọn bộ đề cho P1 / P2.</li>
+                    <li>Xem trước dữ liệu, xác nhận nhập rồi chọn bộ đề cho từng người chơi.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
@@ -868,7 +867,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
             >
               <SectionHead section={GUIDE_SECTIONS[6]!} />
               <p>
-                Dự án gốc có công cụ Python 3 tạo bộ đề <code>quiz-clash-bank-builder</code>, tương thích WorkBuddy / Claude Code / Antigravity / Codex / OpenClaw / Trae và các trợ lý AI:
+                Dự án gốc có công cụ Python 3 <code>quiz-clash-bank-builder</code> để tạo bộ câu hỏi. Công cụ dùng được với WorkBuddy, Claude Code, Antigravity, Codex, OpenClaw, Trae và các trợ lý tạo nội dung khác:
               </p>
               <ul className="guide-list">
                 <li><strong>Hướng dẫn cài đặt trực tuyến</strong>: <a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></li>
@@ -877,7 +876,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 <li><strong>Hướng dẫn đầy đủ</strong>: <a href={SKILL_INSTALL_DOC_URL} target="_blank" rel="noopener noreferrer">{SKILL_INSTALL_DOC_URL}</a></li>
               </ul>
 
-              <h3>Bước 1: Gửi lệnh cho trợ lý AI để cài đặt</h3>
+              <h3>Bước 1: Gửi hướng dẫn cho trợ lý tạo câu hỏi để cài đặt</h3>
               <div className="guide-code-box">
                 <button
                   type="button"
@@ -891,7 +890,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 <pre className="guide-code"><code>{SKILL_INSTALL_PROMPT}</code></pre>
               </div>
 
-              <h3>Bước 2: Gửi tài liệu cho AI tạo câu hỏi</h3>
+              <h3>Bước 2: Gửi tài liệu để tạo câu hỏi</h3>
               <p>Gửi giáo án, bài tập hoặc từ vựng và yêu cầu: <em>“Tạo 30 câu Toán lớp 3, xen kẽ 20% câu tiếng Anh đơn giản, có 4 đáp án và lời giải bằng tiếng Việt.”</em> Giáo viên kiểm tra kiến thức và đáp án trước khi nhập vào Quản lý câu hỏi.</p>
             </section>
 
@@ -904,19 +903,19 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
             >
               <SectionHead section={GUIDE_SECTIONS[7]!} />
               <details className="guide-faq" open>
-                <summary>Q1: Vì sao game không có âm thanh?</summary>
+              <summary>Câu 1: Vì sao trò chơi không có âm thanh?</summary>
                 <p>Trình duyệt không cho tự phát âm thanh trước khi tương tác. Bấm một nút hoặc bật âm thanh trên trang chủ. Nếu vẫn không nghe, kiểm tra âm lượng thiết bị và các tùy chọn nhạc, hiệu ứng, giọng thông báo trong trận.</p>
               </details>
               <details className="guide-faq">
-                <summary>Q2: Máy lớp học cũ hoặc không có mạng có chơi và nhập Excel được không?</summary>
-                <p>Với bản gốc, tải gói ngoại tuyến tại <a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">zhiren.17m.top/downloads/</a>, giải nén và mở <code>智刃对决-直接双击打开.html</code>. Game hỗ trợ Chrome 80+ / Safari 14+ và nhập <code>.xlsx</code> / <code>.csv</code> / <code>.json</code>. Gói tải này là bản gốc, không phải bản Việt hóa.</p>
+              <summary>Câu 2: Máy lớp học cũ hoặc không có mạng có chơi và nhập Excel được không?</summary>
+                <p>Tải gói trò chơi ngoại tuyến ở <a href={OSS_OFFLINE_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">đây</a>, giải nén rồi mở <code>index.html</code>. Trò chơi hỗ trợ Chrome 80+, Safari 14+ và nhập tệp <code>.xlsx</code>, <code>.csv</code> hoặc <code>.json</code>.</p>
               </details>
               <details className="guide-faq">
-                <summary>Q3: Bộ đề tự tạo trên máy dùng chung có bị mất không?</summary>
+              <summary>Câu 3: Bộ đề tự tạo trên máy dùng chung có bị mất không?</summary>
                 <p>Nếu máy có phần mềm khôi phục, xóa bộ nhớ trình duyệt hoặc thay đổi đường dẫn tệp HTML chạy bằng <code>file://</code>, dữ liệu có thể mất. Xuất bản sao lưu <code>.json</code> trong Quản lý câu hỏi và lưu vào USB để nhập lại khi cần.</p>
               </details>
               <details className="guide-faq">
-                <summary>Q4: Giáo viên có thể dùng miễn phí trên lớp hoặc dùng thương mại không?</summary>
+              <summary>Câu 4: Giáo viên có thể dùng miễn phí trên lớp hoặc dùng thương mại không?</summary>
                 <p><strong>Được sử dụng miễn phí trong giảng dạy.</strong> Giấy phép <strong>{APP_LICENSE_LABEL}</strong> cho phép học tập cá nhân, gia đình, lớp học miễn phí và nghiên cứu phi thương mại. Bản sửa đổi hoặc phân phối lại phải theo cùng giấy phép, ghi công <code>{APP_AUTHOR}</code>. <strong>Không được</strong> bán, tích hợp vào sản phẩm thu phí hoặc xóa thông tin bản quyền nếu chưa có sự cho phép. Liên hệ <code>{APP_AUTHOR}</code> khi cần quyền thương mại.</p>
               </details>
 
@@ -929,7 +928,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                     <tr><td><strong>Trang tải bản gốc</strong></td><td><a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">{OSS_DOWNLOAD_CENTER_URL}</a></td><td>Tải bản ngoại tuyến và mã nguồn gốc</td></tr>
                     <tr><td><strong>Gói ngoại tuyến gốc</strong></td><td><a href={OSS_OFFLINE_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">{OSS_OFFLINE_DOWNLOAD_URL}</a></td><td>Tải ZIP ngoại tuyến gốc</td></tr>
                     <tr><td><strong>Mã nguồn gốc ZIP</strong></td><td><a href={OSS_SOURCE_ZIP_URL} target="_blank" rel="noopener noreferrer">{OSS_SOURCE_ZIP_URL}</a></td><td>Tải mã nguồn nhánh chính</td></tr>
-                    <tr><td><strong>Công cụ AI tạo câu hỏi</strong></td><td><a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></td><td>Hướng dẫn và gói công cụ gốc</td></tr>
+                    <tr><td><strong>Công cụ tạo câu hỏi</strong></td><td><a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></td><td>Hướng dẫn và gói công cụ gốc</td></tr>
                     <tr><td><strong>GitHub gốc</strong></td><td><a href={OSS_REPO_URL} target="_blank" rel="noopener noreferrer">{OSS_REPO_URL}</a></td><td>Mã nguồn, phiên bản và trao đổi</td></tr>
                   </tbody>
                 </table>
@@ -941,7 +940,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   <strong>Giấy phép {APP_LICENSE_LABEL}</strong>
                 </div>
                 <p>
-                  Copyright &copy; 2026 {APP_AUTHOR}. Cho phép học tập cá nhân, gia đình, giảng dạy miễn phí và nghiên cứu phi thương mại. Mọi bản sửa đổi hoặc phân phối lại phải giữ giấy phép {APP_LICENSE_LABEL} và ghi công {APP_AUTHOR}. Không bán, tích hợp vào sản phẩm thu phí hoặc dùng thương mại khi chưa được phép. Liên hệ {APP_AUTHOR} để xin quyền thương mại.
+                  Bản quyền &copy; 2026 {APP_AUTHOR}. Cho phép học tập cá nhân, gia đình, giảng dạy miễn phí và nghiên cứu phi thương mại. Mọi bản sửa đổi hoặc phân phối lại phải giữ giấy phép {APP_LICENSE_LABEL} và ghi công {APP_AUTHOR}. Không bán, tích hợp vào sản phẩm thu phí hoặc dùng thương mại khi chưa được phép. Liên hệ {APP_AUTHOR} để xin quyền thương mại.
                 </p>
               </div>
             </section>

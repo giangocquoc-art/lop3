@@ -343,11 +343,11 @@ export function aiThinkProgress(state: BattleState): number {
 }
 
 const AI_MOOD_LABELS: Readonly<Record<AiMood, string>> = {
-  steady: 'AI đang suy nghĩ',
-  flow: 'AI đang tạo combo',
-  clutch: 'AI đang phản công',
-  rattled: 'AI đang điều chỉnh nhịp',
-  breaker: 'AI đang tích lực phá khiên',
+  steady: 'Máy đang suy nghĩ',
+  flow: 'Máy đang tạo liên chiêu',
+  clutch: 'Máy đang phản công',
+  rattled: 'Máy đang điều chỉnh nhịp',
+  breaker: 'Máy đang tích lực phá khiên',
 }
 
 export function aiMoodLabel(state: BattleState): string {

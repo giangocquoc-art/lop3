@@ -43,7 +43,7 @@ function normalizeQuestionDisabled(q: Question): Question {
   return rest
 }
 
-function computeBankLanguage(questions: readonly Question[]): 'en' | 'zh' {
+function computeBankLanguage(questions: readonly Question[]): 'en' | 'vi' {
   const active = activeQuestionsOf({ questions })
   return detectBankLanguage(active.length > 0 ? active : questions)
 }

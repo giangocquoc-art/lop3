@@ -67,8 +67,8 @@ for (const group of wordGroups) {
     const ordered = [...group.slice(i), ...group.slice(0, i)]
     const [word, meaning] = group[i]!
     const explanation = `“${word}” nghĩa là “${meaning}”.`
-    english.push(choice(`“${word}” có nghĩa là gì?`, ordered.map(pair => pair[1]) as unknown as Options, 'English · Từ vựng', explanation, word))
-    english.push(choice(`Từ nào trong tiếng Anh có nghĩa là “${meaning}”?`, ordered.map(pair => pair[0]) as unknown as Options, 'English · Từ vựng', explanation, undefined))
+    english.push(choice(`“${word}” có nghĩa là gì?`, ordered.map(pair => pair[1]) as unknown as Options, 'Tiếng Anh · Từ vựng', explanation, word))
+    english.push(choice(`Từ nào trong tiếng Anh có nghĩa là “${meaning}”?`, ordered.map(pair => pair[0]) as unknown as Options, 'Tiếng Anh · Từ vựng', explanation, undefined))
   }
 }
 const dialogue: readonly [string, string, string, string, string, string][] = [
@@ -90,7 +90,7 @@ const dialogue: readonly [string, string, string, string, string, string][] = [
   ['Trời hôm nay có mưa.', 'How’s the weather?', 'It’s rainy.', 'I like milk.', 'It’s a pen.', 'He is my dad.'],
 ]
 for (const [scene, line, a, b, c, d] of dialogue) {
-  english.push(choice(`${scene} Trả lời “${line}” thế nào?`, [a,b,c,d], 'English · Hội thoại', `${line} — ${a}`, line))
+  english.push(choice(`${scene} Trả lời “${line}” thế nào?`, [a,b,c,d], 'Tiếng Anh · Hội thoại', `${line} — ${a}`, line))
 }
 
 const reading: Spec[] = [
@@ -115,13 +115,13 @@ const nature: Spec[] = [
 ]
 
 const math=[...hk1,...hk2]
-function bank(id:string,name:string,description:string,items:readonly Spec[],language:'en'|'zh'):BankSnapshot{
+function bank(id:string,name:string,description:string,items:readonly Spec[],language:'en'|'vi'):BankSnapshot{
  return {id,name,description,builtin:true,language,questions:items.map((q,i)=>({...q,id:`${id}-${i+1}`}))}
 }
 export const MIXED=bank('grade3-mixed','Kết nối tri thức · Tổng hợp','416 câu luyện Toán, Tiếng Việt, Tự nhiên và Xã hội, Tiếng Anh lớp 3.',[...math,...reading,...nature,...english],'en')
-export const SEMESTER1=bank('grade3-hk1','Toán 3 · Học kỳ I','160 câu về số trong phạm vi 1 000, hình tròn, đo lường và bài toán hai bước.',hk1,'zh')
-export const SEMESTER2=bank('grade3-hk2','Toán 3 · Học kỳ II','160 câu về số đến 100 000, chu vi, diện tích, thời gian, tiền và số liệu.',hk2,'zh')
-export const MATH_ONLY=bank('grade3-math','Toán 3 · Tiếng Việt','320 câu Toán tiếng Việt.',math,'zh')
+export const SEMESTER1=bank('grade3-hk1','Toán 3 · Học kỳ I','160 câu về số trong phạm vi 1 000, hình tròn, đo lường và bài toán hai bước.',hk1,'vi')
+export const SEMESTER2=bank('grade3-hk2','Toán 3 · Học kỳ II','160 câu về số đến 100 000, chu vi, diện tích, thời gian, tiền và số liệu.',hk2,'vi')
+export const MATH_ONLY=bank('grade3-math','Toán 3 · Tiếng Việt','320 câu Toán tiếng Việt.',math,'vi')
 export const BUILTIN_BANKS:readonly BankSnapshot[]=[MIXED,SEMESTER1,SEMESTER2,MATH_ONLY]
 export const ENGLISH=MIXED,ARITHMETIC=SEMESTER1,POETRY=SEMESTER2,SCIENCE=MATH_ONLY
 export function getDefaultBank(_side:Side):BankSnapshot{return MIXED}

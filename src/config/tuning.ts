@@ -137,7 +137,7 @@ export type TuningKey = keyof Tuning
 type Control = readonly [key: TuningKey, label: string, min: number, max: number, step: number]
 export const TUNING_CONTROLS = [
   ['introMs', 'Mở màn (ms)', 0, 4000, 10],
-  ['mvpSplashMs', 'Vinh danh MVP (ms)', 0, 3500, 10],
+  ['mvpSplashMs', 'Thời gian vinh danh người thắng (ms)', 0, 3500, 10],
   ['correctMs', 'Đổi câu khi đúng (ms)', 10, 600, 10],
   ['wrongRevealMs', 'Hiện đáp án đúng (ms)', 0, 1400, 10],
   ['stunBaseMs', 'Choáng lần đầu (ms)', 150, 3000, 10],

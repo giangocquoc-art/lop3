@@ -32,7 +32,7 @@ export class BankParserClient {
     if (this.activeResolve) {
       const resolve = this.activeResolve
       this.activeResolve = null
-      resolve({ ok: false, code: 'ABORTED', message: '已取消旧解析任务' })
+      resolve({ ok: false, code: 'ABORTED', message: 'Đã hủy lần phân tích tệp trước' })
     }
   }
 
@@ -48,19 +48,19 @@ export class BankParserClient {
   async parseFile(file: File): Promise<ImportReport> {
     const format = detectFormat(file.name)
     if (!format) {
-      return { ok: false, code: 'FORMAT', message: '不支持的文件格式，请上传 .xlsx / .csv / .json 文件' }
+      return { ok: false, code: 'FORMAT', message: 'Định dạng tệp chưa được hỗ trợ. Hãy chọn tệp .xlsx, .csv hoặc .json.' }
     }
     if (file.size === 0) {
-      return { ok: false, code: 'READ', message: '文件为空（0 字节），请选择包含题目的文件' }
+      return { ok: false, code: 'READ', message: 'Tệp đang trống. Hãy chọn tệp có câu hỏi.' }
     }
     if (file.size > MAX_FILE_BYTES) {
-      return { ok: false, code: 'FILE_LIMIT', message: '文件大小超过 16 MiB 上限' }
+      return { ok: false, code: 'FILE_LIMIT', message: 'Tệp lớn hơn giới hạn 16 MiB.' }
     }
     let bytes: ArrayBuffer
     try {
       bytes = await readFileAsArrayBuffer(file)
     } catch {
-      return { ok: false, code: 'READ', message: '读取文件失败，请重新选择' }
+      return { ok: false, code: 'READ', message: 'Không đọc được tệp. Hãy chọn lại tệp.' }
     }
     return this.parseBytes(format, bytes)
   }
@@ -75,7 +75,7 @@ export class BankParserClient {
       try {
         return await parseBankBytes(format, bytes)
       } catch {
-        return { ok: false, code: 'READ', message: '解析器发生未知错误，请检查文件内容' }
+        return { ok: false, code: 'READ', message: 'Không thể đọc nội dung tệp. Hãy kiểm tra tệp rồi thử lại.' }
       }
     }
 
@@ -90,7 +90,7 @@ export class BankParserClient {
         }
         if (this.activeResolve === resolve) this.activeResolve = null
         if (requestId !== this.requestSeq) {
-          resolve({ ok: false, code: 'ABORTED', message: '已取消旧解析任务' })
+          resolve({ ok: false, code: 'ABORTED', message: 'Đã hủy lần phân tích tệp trước' })
           return
         }
         resolve(report)
@@ -100,7 +100,7 @@ export class BankParserClient {
         if (requestId !== this.requestSeq) return
         this.worker?.terminate()
         this.worker = null
-        settle({ ok: false, code: 'ABORTED', message: '文件解析超时（超过 12 秒），请精简表格后重试' })
+        settle({ ok: false, code: 'ABORTED', message: 'Đọc tệp quá lâu (hơn 12 giây). Hãy rút gọn bảng rồi thử lại.' })
       }, WORKER_TIMEOUT_MS)
 
       worker.onmessage = (event: MessageEvent<{ id: number; report: ImportReport }>) => {
@@ -111,7 +111,7 @@ export class BankParserClient {
       worker.onerror = () => {
         this.worker?.terminate()
         this.worker = null
-        void parseBankBytes(format, backup).then(settle, () => settle({ ok: false, code: 'READ', message: '解析器发生未知错误，请检查文件内容' }))
+        void parseBankBytes(format, backup).then(settle, () => settle({ ok: false, code: 'READ', message: 'Không thể đọc nội dung tệp. Hãy kiểm tra tệp rồi thử lại.' }))
       }
 
       try {
@@ -119,7 +119,7 @@ export class BankParserClient {
       } catch {
         this.worker?.terminate()
         this.worker = null
-        void parseBankBytes(format, backup).then(settle, () => settle({ ok: false, code: 'READ', message: '解析器发生未知错误，请检查文件内容' }))
+        void parseBankBytes(format, backup).then(settle, () => settle({ ok: false, code: 'READ', message: 'Không thể đọc nội dung tệp. Hãy kiểm tra tệp rồi thử lại.' }))
       }
     })
   }

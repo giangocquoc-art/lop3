@@ -22,10 +22,11 @@ function avgSpeedText(responseTicks: number, answered: number): string {
 }
 
 function formatWrongBookText(side: Side, label: string, bankName: string, wrong: readonly WrongQuestion[]): string {
-  const header = `【Quiz Clash · ${side} ${label} Ôn tập câu sai】 (Bộ câu hỏi: ${bankName}, không trùng ${wrong.length} câu)`
+  const playerLabel = side === 'P1' ? 'Người chơi 1' : 'Người chơi 2'
+  const header = `Đấu Trí · ${playerLabel} ${label} ôn tập câu sai (Bộ câu hỏi: ${bankName}, ${wrong.length} câu)`
   const lines = wrong.map((item, idx) => {
     const picked = item.selected.map((s) => `${s.text}${s.count > 1 ? ` ×${s.count}` : ''}`).join(' / ')
-    const extra = [item.tag ? `Nhãn: ${item.tag}` : '', item.explanation ? `Giải thích: ${item.explanation}` : ''].filter(Boolean).join('；')
+    const extra = [item.tag ? `Chủ đề: ${item.tag}` : '', item.explanation ? `Giải thích: ${item.explanation}` : ''].filter(Boolean).join('; ')
     return `${idx + 1}. ${item.stem} (Sai ${item.count} lần)\n   Đáp án đã chọn: ${picked}\n   Đáp án đúng: ${item.correctText}${extra ? `\n   ${extra}` : ''}`
   })
   return [header, ...lines].join('\n\n')
@@ -138,7 +139,7 @@ export function ResultPage({
   const winnerData = winnerSide ? result.fighters[winnerSide] : null
   const winnerChar = winnerData ? CHARACTERS[winnerData.characterId] : null
   const durationSec = Math.max(1, Math.round((result.durationTicks * STEP_MS) / 1000))
-  const heroStamp = result.winner === 'DRAW' ? 'DRAW' : result.reason === 'KO' ? 'K.O.' : 'TIME OVER'
+  const heroStamp = result.winner === 'DRAW' ? 'HÒA' : result.reason === 'KO' ? 'HẠ GỤC' : 'HẾT GIỜ'
 
   const handleCopy = async (side: Side) => {
     const fighter = result.fighters[side]
@@ -194,7 +195,7 @@ export function ResultPage({
           <div className="result-hero-meta">
             <ArcadeBadge variant={winnerSide ? 'gold' : 'slate'}>
               {winnerSide
-                ? <><ArcadeIcon name="trophy" size={16} /> {winnerSide}{mode === 'PVE' && winnerSide === 'P2' ? ' (AI)' : ''} thắng · {result.reason === 'KO' ? 'Kết thúc bằng tuyệt chiêu / KO' : 'Phân định khi hết giờ'}</>
+                ? <><ArcadeIcon name="trophy" size={16} /> {winnerSide === 'P1' ? 'Người chơi 1' : mode === 'PVE' ? 'Máy' : 'Người chơi 2'} thắng · {result.reason === 'KO' ? 'Hạ gục bằng tuyệt chiêu' : 'Phân định khi hết giờ'}</>
                 : <><ArcadeIcon name="draw-clash" size={16} /> Ngang tài · Hòa</>}
             </ArcadeBadge>
             <h1 className="result-stamp">{heroStamp}</h1>
@@ -204,18 +205,18 @@ export function ResultPage({
             </p>
             {result.matchFormat === 'BO3' && (
               <div className="result-bo3-summary">
-                <ArcadeBadge variant="crimson">Tổng tỷ số BO3 {result.wins.P1} : {result.wins.P2}</ArcadeBadge>
+                <ArcadeBadge variant="crimson">Tỷ số · Người chơi 1 {result.wins.P1} : {result.wins.P2} Người chơi 2</ArcadeBadge>
                 {result.rounds.map((r) => (
                   <span key={r.round} className="round-pill">
-                    R{r.round}: {r.winner === 'DRAW' ? 'Hòa' : r.winner}
+                    Hiệp {r.round}: {r.winner === 'DRAW' ? 'Hòa' : `${r.winner === 'P1' ? 'Người chơi 1' : 'Người chơi 2'} thắng`}
                   </span>
                 ))}
               </div>
             )}
             <div className="result-hero-pills">
-              <span>Tổng thời gian {durationSec}s</span>
-              {winnerData && <span>Còn {winnerData.hp} HP</span>}
-              {winnerData && <span>{(winnerData.damageTenths / 10).toFixed(1)}x Hệ số</span>}
+              <span>Tổng thời gian {durationSec} giây</span>
+              {winnerData && <span>Còn {winnerData.hp} máu</span>}
+              {winnerData && <span>Hệ số sức mạnh ×{(winnerData.damageTenths / 10).toFixed(1)}</span>}
             </div>
           </div>
         </div>
@@ -223,21 +224,21 @@ export function ResultPage({
         <div className="result-stats-card">
           <div className="stats-header">
             <span className="stats-side-p1">
-              ● P1 · {CHARACTERS[p1.characterId].name}{result.winner === 'P1' ? ' (Thắng)' : ''}
+              ● Người chơi 1 · {CHARACTERS[p1.characterId].name}{result.winner === 'P1' ? ' (Thắng)' : ''}
               <small>{p1.bankName} · {(p1.damageTenths / 10).toFixed(1)}x</small>
             </span>
-            <span className="stats-center-title">So sánh kết quả trận đấu · MATCH STATS</span>
+            <span className="stats-center-title">Kết quả trận đấu</span>
             <span className="stats-side-p2">
               <small>{p2.bankName} · {(p2.damageTenths / 10).toFixed(1)}x</small>
-              {mode === 'PVE' ? 'AI' : 'P2'} · {CHARACTERS[p2.characterId].name}{result.winner === 'P2' ? ' (Thắng)' : ''} ●
+              {mode === 'PVE' ? 'Máy' : 'Người chơi 2'} · {CHARACTERS[p2.characterId].name}{result.winner === 'P2' ? ' (Thắng)' : ''} ●
             </span>
           </div>
 
           <div className="stats-rows">
             <div className="stats-row">
-              <strong>{p1.hp} HP</strong>
+              <strong>{p1.hp} máu</strong>
               <span>Máu còn lại</span>
-              <strong>{p2.hp} HP</strong>
+              <strong>{p2.hp} máu</strong>
             </div>
             <div className="stats-row">
               <strong>{p1.answered} câu (đúng {p1.correct})</strong>
@@ -255,9 +256,9 @@ export function ResultPage({
               <strong>{avgSpeedText(p2.responseTicks, p2.answered)}</strong>
             </div>
             <div className="stats-row">
-              <strong className="stat-accent-gold">× {p1.maxCombo} Combo</strong>
-              <span>Combo cao nhất MAX COMBO</span>
-              <strong className="stat-accent-gold">× {p2.maxCombo} Combo</strong>
+              <strong className="stat-accent-gold">× {p1.maxCombo} liên chiêu</strong>
+              <span>Chuỗi đòn dài nhất</span>
+              <strong className="stat-accent-gold">× {p2.maxCombo} liên chiêu</strong>
             </div>
             <div className="stats-row">
               <strong>{p1.ults} lần</strong>
@@ -270,7 +271,7 @@ export function ResultPage({
 
       <section className="wrongbook-section" aria-label="Ôn tập câu sai của trận này">
         <div className="wrongbook-toolbar">
-          <h2>Ôn tập câu sai <span>WRONG ANSWER REVIEW</span></h2>
+          <h2>Ôn tập câu trả lời sai</h2>
           <div className="wrongbook-tabs" role="tablist" aria-label="Lọc câu sai theo người chơi">
             <button type="button" role="tab" aria-selected={filter === 'ALL'} className={filter === 'ALL' ? 'active' : ''}
               onClick={() => setFilter('ALL')}>
@@ -278,11 +279,11 @@ export function ResultPage({
             </button>
             <button type="button" role="tab" aria-selected={filter === 'P1'} className={filter === 'P1' ? 'active' : ''}
               onClick={() => setFilter('P1')}>
-              P1 Câu sai ({p1.wrong.length})
+              Người chơi 1 · Câu sai ({p1.wrong.length})
             </button>
             <button type="button" role="tab" aria-selected={filter === 'P2'} className={filter === 'P2' ? 'active' : ''}
               onClick={() => setFilter('P2')}>
-              {mode === 'PVE' ? 'AI' : 'P2'} Câu sai ({p2.wrong.length})
+              {mode === 'PVE' ? 'Máy' : 'Người chơi 2'} · Câu sai ({p2.wrong.length})
             </button>
           </div>
         </div>
@@ -292,7 +293,7 @@ export function ResultPage({
             const fighter = result.fighters[side]
             const charInfo = CHARACTERS[fighter.characterId]
             const totalMistakes = fighter.wrong.reduce((sum, item) => sum + item.count, 0)
-            const sideLabel = mode === 'PVE' && side === 'P2' ? 'AI' : side
+            const sideLabel = mode === 'PVE' && side === 'P2' ? 'Máy' : side === 'P1' ? 'Người chơi 1' : 'Người chơi 2'
 
             return <article key={side} className="wrongbook-column" data-side={side}>
               <header className="wrongbook-col-head">
@@ -300,7 +301,7 @@ export function ResultPage({
                   <h3>
                     {sideLabel} Ôn tập câu sai · {charInfo.name}
                     <ArcadeBadge variant={fighter.wrong.length ? 'crimson' : 'emerald'}>
-                      {fighter.wrong.length ? `${fighter.wrong.length} câu sai khác nhau (sai tổng cộng ${totalMistakes} lần)` : '0 Câu sai'}
+                      {fighter.wrong.length ? `${fighter.wrong.length} câu sai khác nhau (sai ${totalMistakes} lần)` : 'Không có câu sai'}
                     </ArcadeBadge>
                   </h3>
                   <p>Bộ câu hỏi đã dùng: {fighter.bankName} (Câu trùng đã được gộp)</p>
@@ -350,9 +351,9 @@ export function ResultPage({
                               type="button"
                               className="en-button"
                               disabled={!voice}
-                              aria-label={voice ? `Đọc ${readText}` : 'Không có giọng tiếng Anh offline'}
+                              aria-label={voice ? `Đọc ${readText}` : 'Không có giọng đọc tiếng Anh khi chơi ngoại tuyến'}
                               onClick={() => onSpeak(side, readText)}
-                            ><ArcadeIcon name="volume-on" size={14} /> EN</button>
+                            ><ArcadeIcon name="volume-on" size={14} /> Đọc</button>
                           )}
                           {item.tag && <ArcadeBadge variant="slate">{item.tag}</ArcadeBadge>}
                           <ArcadeBadge variant="crimson">Sai {item.count} lần</ArcadeBadge>

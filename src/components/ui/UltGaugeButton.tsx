@@ -39,12 +39,12 @@ export function UltGaugeButton({
 }) {
   const full = charge === RULES.chargeMax
   if (isAi && (aiWarning || full)) {
-    const warnSec = aiWarnRemainingMs > 0 ? `${(aiWarnRemainingMs / 1000).toFixed(1)}s` : ''
+    const warnSec = aiWarnRemainingMs > 0 ? `${(aiWarnRemainingMs / 1000).toFixed(1)} giây` : ''
     return <button type="button" className="ult-slot ult-ai-warning" data-ready="false" data-ai-warning="true" disabled>
       <span className="ult-name">
         <ArcadeIcon name="warning" size="1.15em" className="ult-slot-icon" />
         <span className="ult-name-text">
-          {warnSec ? `AI sắp tung tuyệt chiêu · ${warnSec} nữa sẽ tung 「${skill}」` : `AI đã sẵn sàng tung chiêu! · ${skill}`}
+          {warnSec ? `Máy sắp tung tuyệt chiêu · ${warnSec} nữa sẽ tung “${skill}”` : `Máy đã sẵn sàng tung chiêu · ${skill}`}
         </span>
       </span>
       <span className="ult-damage ult-damage-warn">Phá khiên {damage} sát thương</span>
@@ -52,7 +52,7 @@ export function UltGaugeButton({
   }
   const canCast = full && enabled && !isAi
   const timedWindow = full && ultWindowTotalMs > 0 && ultWindowRemainingMs > 0
-  const windowSec = timedWindow ? `${(ultWindowRemainingMs / 1000).toFixed(1)}s` : ''
+  const windowSec = timedWindow ? `${(ultWindowRemainingMs / 1000).toFixed(1)} giây` : ''
   return <button type="button" className="ult-slot" data-ready={canCast} data-urgent={canCast && ultUrgent ? 'true' : undefined}
     disabled={!canCast} {...(isAi ? {} : onPress(trigger))}>
     <span className="ult-name">
@@ -62,7 +62,7 @@ export function UltGaugeButton({
           ? (timedWindow
             ? `Thời gian tung chiêu ${windowSec} [${hotkey}] · ${skill}`
             : `[${hotkey}] Tung tuyệt chiêu · ${skill}`)
-          : (isAi ? 'AI · ' : '') + skill + ' · Năng lượng ' + charge + '/' + RULES.chargeMax}
+          : (isAi ? 'Máy · ' : '') + skill + ' · Năng lượng ' + charge + '/' + RULES.chargeMax}
       </span>
     </span>
     {canCast ? <span className="ult-damage">Phá khiên {damage} sát thương</span> : <EnergySegments charge={charge} />}

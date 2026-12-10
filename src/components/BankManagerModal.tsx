@@ -229,9 +229,9 @@ function triggerDownload(filename: string, content: BlobPart, mime: string) {
 
 function tierLabel(view: BankStoreView): { text: string; variant: 'emerald' | 'gold' | 'crimson' } {
   const total = BUILTIN_BANKS.length + view.snapshot.custom.length
-  if (view.tier === 'indexeddb') return { text: `IndexedDB sẵn sàng · Tổng ${total} bộ câu hỏi`, variant: 'emerald' }
-  if (view.tier === 'localStorage') return { text: `localStorage lưu trữ dự phòng · Tổng ${total} bộ câu hỏi`, variant: 'gold' }
-  return { text: `Lưu tạm (mất khi tải lại) · Tổng ${total} bộ câu hỏi`, variant: 'crimson' }
+  if (view.tier === 'indexeddb') return { text: `Đã bật lưu trữ trên trình duyệt · ${total} bộ câu hỏi`, variant: 'emerald' }
+  if (view.tier === 'localStorage') return { text: `Đang dùng bộ nhớ dự phòng · ${total} bộ câu hỏi`, variant: 'gold' }
+  return { text: `Đang lưu tạm, dữ liệu sẽ mất khi tải lại · ${total} bộ câu hỏi`, variant: 'crimson' }
 }
 
 export function BankManagerModal({
@@ -494,7 +494,7 @@ export function BankManagerModal({
       if (successToast) setStatusMessage(successToast)
     } catch {
       if (mountedRef.current) {
-        setErrorToast(`Xuất tệp 「${filename}」 thất bại. Thử lại hoặc xuất JSON.`)
+        setErrorToast(`Xuất tệp “${filename}” thất bại. Hãy thử lại hoặc xuất tệp JSON.`)
       }
     } finally {
       downloadingRef.current = false
@@ -596,8 +596,8 @@ export function BankManagerModal({
       if (targetCategory) {
         setCollapsedCategories((prev) => ({ ...prev, [targetCategory!]: false }))
       }
-      const catSuffix = targetCategory ? `, đã đưa vào 「${targetCategory}」` : ''
-      setStatusMessage(`Đã nhập 「${bank.name}」 (tổng ${bank.questions.length} câu${catSuffix}), có thể chọn cho P1 hoặc P2 trong phòng chuẩn bị`)
+      const catSuffix = targetCategory ? `, thuộc danh mục “${targetCategory}”` : ''
+      setStatusMessage(`Đã nhập “${bank.name}” (tổng ${bank.questions.length} câu${catSuffix}). Có thể chọn cho người chơi trong phòng chuẩn bị.`)
       setSelectedBankId(bank.id)
       setReport(null)
       setFileName('')
@@ -613,7 +613,7 @@ export function BankManagerModal({
     const ok = await onRenameBank(bankId, trimmed)
     if (ok) {
       setRenamingId(null)
-      setStatusMessage(`Đã đổi tên thành 「${trimmed}」`)
+      setStatusMessage(`Đã đổi tên thành “${trimmed}”`)
     }
   }
 
@@ -626,7 +626,7 @@ export function BankManagerModal({
         closeQuestionEditor()
         setSelectedBankId(BUILTIN_BANKS[0]!.id)
       }
-      setStatusMessage(`Đã xóa 「${target?.name ?? 'Bộ câu hỏi tự tạo'}」, nếu đang được dùng sẽ chuyển về bộ mặc định`)
+      setStatusMessage(`Đã xóa “${target?.name ?? 'Bộ câu hỏi tự tạo'}”. Nếu đang được dùng, trò chơi sẽ chuyển về bộ mặc định.`)
     }
   }
 
@@ -638,7 +638,7 @@ export function BankManagerModal({
     }
     const existingConflict = categories.find((cat) => cat.toLowerCase() === check.name.toLowerCase())
     if (existingConflict) {
-      setCategoryError(`Danh mục「${existingConflict}」 đã tồn tại`)
+      setCategoryError(`Danh mục “${existingConflict}” đã tồn tại.`)
       return
     }
     const res = onCreateCategory
@@ -651,7 +651,7 @@ export function BankManagerModal({
       setNewCategoryDraft('')
       setCategoryError(null)
       setCollapsedCategories((prev) => ({ ...prev, [created]: false }))
-      setStatusMessage(`Đã tạo danh mục 「${created}」`)
+      setStatusMessage(`Đã tạo danh mục “${created}”.`)
     } else {
       setCategoryError(res.error ?? 'Không tạo được danh mục. Hãy kiểm tra tên danh mục.')
     }
@@ -670,7 +670,7 @@ export function BankManagerModal({
     }
     const existingConflict = categories.find((cat) => cat !== oldName && cat.toLowerCase() === check.name.toLowerCase())
     if (existingConflict) {
-      setRenameCategoryError(`Danh mục「${existingConflict}」 đã tồn tại`)
+      setRenameCategoryError(`Danh mục “${existingConflict}” đã tồn tại.`)
       return
     }
     const res = onRenameCategory
@@ -687,7 +687,7 @@ export function BankManagerModal({
         delete next[oldName]
         return next
       })
-      setStatusMessage(`Đã chuyển Danh mục「${oldName}」 thành 「${check.name}」`)
+      setStatusMessage(`Đã đổi tên danh mục “${oldName}” thành “${check.name}”.`)
     } else {
       setRenameCategoryError(res.error ?? 'Không đổi được tên danh mục')
     }
@@ -702,8 +702,8 @@ export function BankManagerModal({
       if (importCategory === catName) setImportCategory('')
       setStatusMessage(
         movedCount > 0
-          ? `Đã xóa  danh mục「${catName}」, gồm ${movedCount} bộ câu hỏi đã chuyển an toàn tới 「${UNCATEGORIZED_LABEL}」`
-          : `Đã xóa danh mục trống «${catName}»`,
+          ? `Đã xóa danh mục “${catName}”, chuyển ${movedCount} bộ câu hỏi vào “${UNCATEGORIZED_LABEL}”.`
+          : `Đã xóa danh mục trống “${catName}”.`,
       )
     }
   }
@@ -716,7 +716,7 @@ export function BankManagerModal({
     if (ok) {
       const groupKey = nextCategory ?? UNCATEGORIZED_LABEL
       setCollapsedCategories((prev) => ({ ...prev, [groupKey]: false }))
-      setStatusMessage(`Đã chuyển 「${target?.name ?? previewBank.name}」 đến 「${nextCategory ?? UNCATEGORIZED_LABEL}」`)
+      setStatusMessage(`Đã chuyển “${target?.name ?? previewBank.name}” vào “${nextCategory ?? UNCATEGORIZED_LABEL}”.`)
     }
   }
 
@@ -817,7 +817,7 @@ export function BankManagerModal({
           setStatusMessage(`Đã thêm câu #${nextNum} câu và lưu`)
         }
       } else {
-        setErrorToast(res.error ?? 'Thêm câu hỏithất bại, hãy kiểm tra nội dung')
+        setErrorToast(res.error ?? 'Thêm câu hỏi thất bại, hãy kiểm tra nội dung')
         setSavingNewQuestion(false)
       }
     } catch {
@@ -841,7 +841,7 @@ export function BankManagerModal({
           : `Đã bật lại câu #${number} câu`,
       )
     } else {
-      setErrorToast(res.error ?? 'Cập nhật trạng thái câu hỏithất bại')
+      setErrorToast(res.error ?? 'Cập nhật trạng thái câu hỏi thất bại')
     }
   }
 
@@ -857,7 +857,7 @@ export function BankManagerModal({
       filename,
       () => exportFullBackupJsonString(storeView.snapshot, appVer),
       'application/json;charset=utf-8',
-      `Đã xuất bản sao lưu 「${filename}」 (${categories.length} mụcDanh mục · ${custom.length} bộ câu hỏi tự tạo)`,
+      `Đã xuất bản sao lưu “${filename}” (${categories.length} danh mục · ${custom.length} bộ câu hỏi tự tạo).`,
     )
   }
 
@@ -896,13 +896,13 @@ export function BankManagerModal({
           const stillExists = BUILTIN_BANKS.some((b) => b.id === selectedBankId) ||
             pendingBackup.backup.custom.some((b) => b.id === selectedBankId)
           if (!stillExists) setSelectedBankId(BUILTIN_BANKS[0]!.id)
-          setStatusMessage(`Đã khôi phục ghi đè: ${res.totalCategories} mụcDanh mục · ${res.importedBanks} bộ câu hỏi tự tạo`)
+          setStatusMessage(`Đã khôi phục và thay dữ liệu cũ: ${res.totalCategories} danh mục · ${res.importedBanks} bộ câu hỏi tự tạo.`)
         } else {
           const renameNote = res.renamedBanks > 0 ? ` (trong đó ${res.renamedBanks} bộ trùng tên được thêm hậu tố)` : ''
           setStatusMessage(`Đã nhập và gộp ${res.importedBanks} bộ câu hỏi tự tạo${renameNote}`)
         }
       } else {
-        setBackupError(res.error ?? 'Khôi phục bản sao lưuthất bại')
+        setBackupError(res.error ?? 'Khôi phục bản sao lưu thất bại')
       }
     } catch {
       if (mountedRef.current) {
@@ -930,7 +930,7 @@ export function BankManagerModal({
     if (ok) {
       setErrorToast(null)
       setSkillPromptCopied(true)
-      setStatusMessage('Đã sao chép lệnh cài đặt. Gửi cho trợ lý AI để sử dụng.')
+      setStatusMessage('Đã sao chép hướng dẫn cài đặt. Hãy gửi cho trợ lý tạo câu hỏi để sử dụng.')
       clearSkillCopyTimer()
       skillCopyTimerRef.current = setTimeout(() => {
         skillCopyTimerRef.current = null
@@ -1091,12 +1091,12 @@ export function BankManagerModal({
             <strong>{bank.name}</strong>
             <div className="bank-item-badges">
               <ArcadeBadge variant="gold">Tự tạo</ArcadeBadge>
-              {inP1 && <ArcadeBadge variant="crimson">P1</ArcadeBadge>}
-              {inP2 && <ArcadeBadge variant="cyan">{activeMode === 'PVE' ? 'AI' : 'P2'}</ArcadeBadge>}
+              {inP1 && <ArcadeBadge variant="crimson">Người chơi 1</ArcadeBadge>}
+              {inP2 && <ArcadeBadge variant="cyan">{activeMode === 'PVE' ? 'Máy' : 'Người chơi 2'}</ArcadeBadge>}
             </div>
           </div>
           <div className="bank-item-sub">
-            <span>{countLabel}{bank.language === 'en' ? ' · EN' : ''}</span>
+            <span>{countLabel}{bank.language === 'en' ? ' · Tiếng Anh' : ''}</span>
             <div className="bank-item-ops" onClick={(e) => e.stopPropagation()}>
               <button
                 type="button"
@@ -1194,8 +1194,8 @@ export function BankManagerModal({
         <div className="bank-head-title">
           <span className="bank-head-icon" aria-hidden="true"><ArcadeIcon name="bank-books" size={26} /></span>
           <div>
-            <h2>Quản lý câu hỏi <span>QUESTION BANK MANAGER</span></h2>
-            <p>4 bộ luyện tập lớp 3 · Nhập câu hỏi riêng, kiểm tra trùng, chỉnh sửa, tìm kiếm và sao lưu</p>
+            <h2>Quản lý câu hỏi <span>KHO CÂU HỎI</span></h2>
+            <p>4 bộ luyện tập lớp 3 · Thêm câu hỏi, sửa, tìm và sao lưu</p>
           </div>
         </div>
         <div className="bank-head-actions">
@@ -1409,12 +1409,12 @@ export function BankManagerModal({
                       <strong>{bank.name}</strong>
                       <div className="bank-item-badges">
                         <ArcadeBadge variant="slate">Có sẵn</ArcadeBadge>
-                        {inP1 && <ArcadeBadge variant="crimson">P1</ArcadeBadge>}
-                        {inP2 && <ArcadeBadge variant="cyan">{activeMode === 'PVE' ? 'AI' : 'P2'}</ArcadeBadge>}
+                        {inP1 && <ArcadeBadge variant="crimson">Người chơi 1</ArcadeBadge>}
+                        {inP2 && <ArcadeBadge variant="cyan">{activeMode === 'PVE' ? 'Máy' : 'Người chơi 2'}</ArcadeBadge>}
                       </div>
                     </div>
                     <div className="bank-item-sub">
-                      <span>{bank.questions.length} câu{bank.language === 'en' ? ' · Đọc tiếng Anh' : ''}</span>
+                      <span>{bank.questions.length} câu{bank.language === 'en' ? ' · Môn Tiếng Anh' : ''}</span>
                       <span className="bank-preview-link">Xem câu hỏi ›</span>
                     </div>
                   </div>
@@ -1771,7 +1771,7 @@ export function BankManagerModal({
                     <span className="skill-helper-badge" aria-hidden="true">
                       <ArcadeIcon name="sparkle" size={16} />
                     </span>
-                    <h3>Công cụ AI tạo câu hỏi từ tài liệu</h3>
+                    <h3>Công cụ tạo câu hỏi từ tài liệu</h3>
                   </div>
                   <div className="skill-helper-head-right">
                     <a
@@ -1792,16 +1792,16 @@ export function BankManagerModal({
                 {skillCardExpanded && (
                   <div className="skill-helper-body">
                     <p className="skill-helper-desc">
-                      Sao chép lệnh bên dưới và gửi cho <strong>WorkBuddy</strong> hoặc trợ lý AI để cài đặt theo hướng dẫn; cũng có thể tải gói <code>.zip</code> ngoại tuyến.
+                      Sao chép hướng dẫn bên dưới và gửi cho <strong>WorkBuddy</strong> hoặc trợ lý tạo câu hỏi để cài đặt; cũng có thể tải gói <code>.zip</code> để dùng khi không có mạng.
                     </p>
                     <div
                       ref={skillPromptRef}
                       className="skill-prompt-preview"
                       role="textbox"
                       aria-readonly="true"
-                      aria-label="Lệnh cài công cụ AI tạo câu hỏi"
+                      aria-label="Hướng dẫn cài công cụ tạo câu hỏi"
                       tabIndex={0}
-                      title="Bấm để chọn toàn bộ lệnh"
+                      title="Bấm để chọn toàn bộ hướng dẫn"
                       onClick={selectSkillPrompt}
                     >{SKILL_INSTALL_PROMPT}</div>
                     <div className="skill-helper-actions">
@@ -1811,7 +1811,7 @@ export function BankManagerModal({
                         onClick={() => void handleCopySkillPrompt()}
                       >
                         <ArcadeIcon name={skillPromptCopied ? 'check' : 'copy'} size={15} />
-                        <span>{skillPromptCopied ? 'Đã sao chép, gửi cho AI' : 'Sao chép lệnh cài đặt'}</span>
+                        <span>{skillPromptCopied ? 'Đã sao chép, gửi cho trợ lý' : 'Sao chép hướng dẫn cài đặt'}</span>
                       </button>
                       <a
                         className="secondary-button skill-zip-btn"
@@ -1865,17 +1865,17 @@ export function BankManagerModal({
                       <ul className="import-dup-list">
                         {dupAnalysis.nameConflict && (
                           <li>
-                            Bộ câu hỏi trùng tên: Đã có bộ cùng tên「{dupAnalysis.nameConflict.bankName}」 ({dupAnalysis.nameConflict.builtin ? 'Bộ có sẵn' : (dupAnalysis.nameConflict.category ?? UNCATEGORIZED_LABEL)} · {dupAnalysis.nameConflict.questionCount} câu), Không ghi đè bộ cũ. Nên đổi tên để phân biệt.
+                            Bộ câu hỏi trùng tên: Đã có bộ “{dupAnalysis.nameConflict.bankName}” ({dupAnalysis.nameConflict.builtin ? 'Bộ có sẵn' : (dupAnalysis.nameConflict.category ?? UNCATEGORIZED_LABEL)} · {dupAnalysis.nameConflict.questionCount} câu). Bộ cũ sẽ không bị thay. Hãy đổi tên để dễ phân biệt.
                           </li>
                         )}
                         {dupAnalysis.highOverlaps.map((item) => (
                           <li key={item.bankId}>
-                            Nội dung trùng nhiều: Với bộ câu hỏi có sẵn「{item.bankName}」có {item.matchedCount}/{item.totalCount} câu giống nhau (mức trùng {item.percent}%)
+                            Nội dung trùng nhiều: Bộ “{item.bankName}” có {item.matchedCount}/{item.totalCount} câu giống bộ này (trùng {item.percent}%).
                           </li>
                         ))}
                         {dupAnalysis.internalDuplicateCount > 0 && (
                           <li>
-                            Trùng trong tệp: Tệp có {dupAnalysis.internalDuplicateCount} câu trùng, Đã đánh dấu trong bản xem trước「Trùng」. 
+                            Trùng trong tệp: Có {dupAnalysis.internalDuplicateCount} câu bị lặp. Các câu này đã được đánh dấu “Trùng” trong phần xem trước.
                           </li>
                         )}
                       </ul>
@@ -1958,7 +1958,7 @@ export function BankManagerModal({
                         className="import-new-category-input"
                         value={importNewCategoryName}
                         maxLength={MAX_CATEGORY_NAME_LENGTH}
-                        placeholder="Tên danh mục mới, ví dụ: English"
+                        placeholder="Tên danh mục mới, ví dụ: Tiếng Anh"
                         aria-label="Tên danh mục khi nhập"
                         onChange={(e) => {
                           setImportNewCategoryName(e.currentTarget.value)
@@ -2653,7 +2653,7 @@ export function BankManagerModal({
                       <div className="preview-q-tags">
                         {readText && (
                           <button type="button" className="en-button" disabled={!voice} onClick={() => onSpeak(readText)}>
-                            <ArcadeIcon name="volume-on" size={14} /> EN
+                            <ArcadeIcon name="volume-on" size={14} /> Đọc
                           </button>
                         )}
                         {q.difficulty && <ArcadeBadge variant="slate">{DIFFICULTY_LABELS[q.difficulty]}</ArcadeBadge>}

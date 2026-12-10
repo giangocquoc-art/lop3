@@ -86,15 +86,15 @@ export const UltBurstOrb = memo(function UltBurstOrb({
   const dashOffset = RING_CIRCUMFERENCE * (1 - progress)
 
   const timeText = isExpiring
-    ? '0.0s'
+      ? '0.0 giây'
     : totalMs > 0 || (isAiWarning && remainingMs > 0)
-      ? `${(Math.max(0, remainingMs) / 1000).toFixed(1)}s`
+      ? `${(Math.max(0, remainingMs) / 1000).toFixed(1)} giây`
       : isAiWarning
         ? 'Cảnh báo'
-        : 'MAX'
+        : 'ĐẦY'
 
   const primaryLabel = isAiWarning
-    ? 'AI Tuyệt chiêu'
+    ? 'Máy sắp tung chiêu'
     : isExpiring
       ? 'Đã hết'
       : isUrgent
@@ -102,13 +102,13 @@ export const UltBurstOrb = memo(function UltBurstOrb({
         : 'Tuyệt chiêu'
 
   const captionContent = isAiWarning
-    ? <><ArcadeIcon name="warning" size={13} /><span>AI sắp tung chiêu · Không bấm</span></>
+    ? <><ArcadeIcon name="warning" size={13} /><span>Máy sắp tung chiêu · Đừng bấm</span></>
     : isExpiring
       ? <span>Hết năng lượng · Tích lại từ đầu</span>
       : <><ArcadeIcon name="bolt" size={13} /><span>Bấm để tung chiêu · {skill}</span></>
 
   const ariaLabel = isAiWarning
-    ? `AI sắp tung tuyệt chiêu, ${timeText} nữa sẽ tung ${skill}`
+    ? `Máy sắp tung tuyệt chiêu, ${timeText} nữa sẽ tung ${skill}`
     : isExpiring
       ? `${side} Đã hết thời gian tung chiêu`
       : `${side} Tung tuyệt chiêu ${skill}, còn ${timeText}, phím ${hotkey}`

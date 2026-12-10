@@ -16,13 +16,13 @@ export function TuningDrawer({ state, runtime, round, setRound, restart, sound, 
   state: BattleState; runtime: BattleRuntime; round: number; setRound: (value: number) => void; restart: () => void
   sound: SoundSettings; setSound: (settings: SoundSettings) => void; close: () => void
 }) {
-  return <aside className="tuning-drawer" id="tuning-drawer" aria-label="Tuning Tinh chỉnh cảm giác chơi">
+  return <aside className="tuning-drawer" id="tuning-drawer" aria-label="Tinh chỉnh cảm giác chơi">
     <ArcadePanel className="tuning-panel">
-      <div className="tuning-title"><h2>TUNING <span>Tinh chỉnh cảm giác chơi</span></h2><button type="button" className="modal-close-pill tuning-close-pill" onClick={close} aria-label="ĐóngTinh chỉnh"><ArcadeIcon name="close" size={16} /><span>Đóng</span></button></div>
+      <div className="tuning-title"><h2>Tinh chỉnh <span>Cảm giác chơi</span></h2><button type="button" className="modal-close-pill tuning-close-pill" onClick={close} aria-label="Đóng bảng tinh chỉnh"><ArcadeIcon name="close" size={16} /><span>Đóng</span></button></div>
       <div className="tuning-content">
         {SIDES.map((side) => {
           const fighter = state.config.fighters[side]
-          return <section key={side} className="tuning-side" aria-label={side + ' 设置'}>
+          return <section key={side} className="tuning-side" aria-label={side === 'P1' ? 'Người chơi 1' : 'Người chơi 2'}>
             <div className="tuning-side-title"><strong>{side}</strong>
               <label>Hệ số tấn công <input type="range" min={RULES.minDamageTenths} max={RULES.maxDamageTenths} step="1"
                 value={fighter.damageTenths} aria-label={side + ' Hệ số tấn công'}
@@ -37,7 +37,7 @@ export function TuningDrawer({ state, runtime, round, setRound, restart, sound, 
         })}
         <fieldset className="sound-settings">
           <legend>Âm thanh</legend>
-          {([['bgm', 'BGM'], ['sfx', 'Âm thanh'], ['voice', 'Giọng thông báo'], ['en', 'Đọc tiếng Anh'], ['autoRead', 'Tự động đọc']] as const).map(([key, label]) =>
+          {([['bgm', 'Nhạc nền'], ['sfx', 'Hiệu ứng âm thanh'], ['voice', 'Giọng thông báo'], ['en', 'Đọc tiếng Anh'], ['autoRead', 'Tự động đọc']] as const).map(([key, label]) =>
             <label key={key}><input type="checkbox" checked={sound[key]} onChange={(event) =>
               setSound({ ...sound, [key]: event.currentTarget.checked })} /> {label}</label>)}
         </fieldset>
@@ -52,7 +52,7 @@ export function TuningDrawer({ state, runtime, round, setRound, restart, sound, 
       </div>
       <footer className="tuning-footer">
         <label>Thời lượng trận kế tiếp <input type="number" min="5" max="180" step="1" value={round || ''}
-          onChange={(event) => setRound(event.currentTarget.valueAsNumber || 0)} /> 秒</label>
+          onChange={(event) => setRound(event.currentTarget.valueAsNumber || 0)} /> giây</label>
         <div className="tuning-footer-actions">
           <button type="button" className="secondary-button tuning-done-btn" onClick={close}>Xong và đóng</button>
           <button type="button" className="primary-button" onClick={restart}>Đấu lại</button>

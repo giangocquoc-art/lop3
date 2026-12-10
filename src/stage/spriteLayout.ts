@@ -26,7 +26,7 @@ export async function loadSpriteMetrics(signal: AbortSignal) {
     return cachedMetrics
   }
   const response = await fetch(metricsUrl, { signal })
-  if (!response.ok) throw new Error('Fighter metrics failed to load')
+  if (!response.ok) throw new Error('Không tải được dữ liệu kích thước nhân vật.')
   const { characters } = await response.json() as { characters: SpriteMetrics }
   cachedMetrics = characters
   return characters

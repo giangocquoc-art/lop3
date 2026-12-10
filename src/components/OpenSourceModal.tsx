@@ -10,7 +10,6 @@ import {
   OSS_REPO_URL,
   OSS_SKILL_DIR_URL,
   OSS_SOURCE_ZIP_URL,
-  WECHAT_OFFICIAL_ACCOUNT,
 } from '../config/ossInfo'
 import { ArcadeIcon } from './ui/ArcadeIcon'
 import type { ArcadeIconName } from './ui/ArcadeIcon'
@@ -38,14 +37,14 @@ const LICENSE_POINTS: ReadonlyArray<Readonly<{
     id: 'sharealike',
     tone: 'sharealike',
     icon: 'sparkle',
-    title: 'Chia sẻ tương tự ShareAlike',
+    title: 'Chia sẻ theo cùng giấy phép',
     body: 'Bản chỉnh sửa hoặc phân phối lại phải cùng giấy phép CC BY-NC-SA 4.0 và ghi công lhong',
   },
   {
     id: 'noncommercial',
     tone: 'noncommercial',
     icon: 'shield',
-    title: 'Phi thương mại NonCommercial',
+    title: 'Không sử dụng thương mại',
     body: 'Cấm bán, tích hợp vào sản phẩm hoặc khóa học thu phí và phát triển thương mại',
   },
 ]
@@ -68,8 +67,8 @@ const DOWNLOAD_LINKS: ReadonlyArray<Readonly<{
     id: 'offline',
     href: OSS_OFFLINE_DOWNLOAD_URL,
     icon: 'download',
-    title: 'Tải gói ngoại tuyến gốc (ZIP)',
-    desc: 'Giải nén và mở HTML để chơi bản gốc khi không có mạng',
+    title: 'Tải trò chơi để chơi khi không có mạng (ZIP)',
+    desc: 'Giải nén rồi mở tệp trang trò chơi để chơi ngoại tuyến',
   },
   {
     id: 'source',
@@ -82,8 +81,8 @@ const DOWNLOAD_LINKS: ReadonlyArray<Readonly<{
     id: 'skill',
     href: OSS_SKILL_DIR_URL,
     icon: 'sparkle',
-    title: 'Mã nguồn công cụ AI tạo câu hỏi',
-    desc: 'Dùng AI tạo bộ câu hỏi theo mẫu nhập',
+    title: 'Mã nguồn công cụ tạo câu hỏi',
+    desc: 'Tạo bộ câu hỏi theo mẫu nhập bằng trợ lý',
   },
 ]
 
@@ -114,7 +113,7 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
       >
         <header className="oss-modal-head">
           <div className="oss-modal-title-wrap">
-            <h2 id="oss-modal-title" className="oss-modal-title">Mã nguồn và bản offline · Đấu Trí</h2>
+            <h2 id="oss-modal-title" className="oss-modal-title">Mã nguồn và bản chơi ngoại tuyến · Đấu Trí</h2>
             <div className="oss-modal-badges">
               <span className="oss-modal-badge">&copy; 2026 {APP_AUTHOR}</span>
               <span className="oss-modal-badge oss-modal-badge-license">{APP_LICENSE_LABEL}</span>
@@ -150,29 +149,29 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
           <div className="oss-author-text">
             <div className="oss-author-badges">
               <span className="oss-author-badge oss-author-badge-gold">Phát triển độc lập</span>
-              <span className="oss-author-badge">Copyright &copy; 2026 廖宏 (lhong)</span>
+              <span className="oss-author-badge">Bản quyền &copy; 2026 廖宏 (lhong)</span>
               <span className="oss-author-badge oss-author-badge-license">{APP_LICENSE_LABEL}</span>
             </div>
             <strong className="oss-author-title">
               Hệ thống do {APP_AUTHOR_DISPLAY} thiết kế và phát triển độc lập
             </strong>
             <p>
-              QUIZ CLASH gốc do <strong>{APP_AUTHOR_DISPLAY}</strong> phát triển, giữ bản quyền theo giấy phép. Được sử dụng miễn phí trong học tập, gia đình và lớp học; không sử dụng thương mại khi chưa được phép. Để trao đổi về bộ đề, cập nhật, công cụ AI giáo dục hoặc cấp phép thương mại, liên hệ tác giả qua WeChat <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong>.
+              QUIZ CLASH gốc do <strong>{APP_AUTHOR_DISPLAY}</strong> phát triển, giữ bản quyền theo giấy phép. Được sử dụng miễn phí trong học tập, gia đình và lớp học; không sử dụng thương mại khi chưa được phép. Để trao đổi về bộ câu hỏi, cập nhật hoặc quyền sử dụng thương mại, hãy quét mã WeChat và liên hệ tác giả.
             </p>
           </div>
           <figure className="oss-author-qr">
             <span className="oss-author-qr-frame">
               <img
                 src={wechatQrUrl}
-                alt={`Tài khoản WeChat: ${WECHAT_OFFICIAL_ACCOUNT}`}
+                alt="Mã QR WeChat của tác giả"
                 width={104}
                 height={104}
                 decoding="async"
               />
             </span>
             <figcaption>
-              <strong>WeChat: {WECHAT_OFFICIAL_ACCOUNT}</strong>
-              <span>Quét mã WeChat để nhận cập nhật và dịch vụ</span>
+              <strong>WeChat của tác giả</strong>
+              <span>Quét mã để nhận cập nhật và liên hệ</span>
             </figcaption>
           </figure>
         </aside>
@@ -203,12 +202,12 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
 
         {isFileProtocol && (
           <p className="oss-offline-hint">
-            Đang chạy offline. Khi có mạng, dùng liên kết phía trên để nhận bản mới và mã nguồn.
+            Bạn đang chơi ngoại tuyến. Khi có mạng, hãy dùng liên kết phía trên để tải bản mới và mã nguồn.
           </p>
         )}
 
         <footer className="oss-modal-foot">
-          <span>&copy; 2026 {APP_AUTHOR} · {APP_LICENSE_LABEL} · Giữ nguyên ghi công và giấy phép</span>
+          <span>&copy; 2026 {APP_AUTHOR} · Giấy phép {APP_LICENSE_LABEL} · Giữ nguyên thông tin tác giả</span>
         </footer>
       </section>
     </div>

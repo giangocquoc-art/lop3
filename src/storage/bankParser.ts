@@ -784,11 +784,11 @@ export async function parseBankBytes(format: BankFormat, bytes: ArrayBuffer): Pr
 
 const TEMPLATE_HEADERS = ['Câu hỏi', 'Đáp án A', 'Đáp án B', 'Đáp án C', 'Đáp án D', 'Đáp án đúng', 'Nội dung đọc', 'Phiên âm', 'Chủ đề', 'Độ khó', 'Giải thích'] as const
 const TEMPLATE_ROWS: readonly (readonly string[])[] = [
-  ['What is 7 + 5?', '11', '12', '13', '15', 'B', 'What is seven plus five?', '', 'English · Addition', 'Dễ', '7 cộng 5 bằng 12.'],
+  ['What is 7 + 5?', '11', '12', '13', '15', 'B', 'What is seven plus five?', '', 'Tiếng Anh · Phép cộng', 'Dễ', '7 cộng 5 bằng 12.'],
   ['9 + 8 = ?', '16', '17', '18', '15', 'B', '', '', 'Cộng trong phạm vi 20', 'Dễ', '9 + 8 = 17.'],
   ['7 × 8 = ?', '56', '54', '48', '64', 'A', '', '', 'Bảng nhân', 'Dễ', '7 nhân 8 bằng 56.'],
   ['24 : 6 = ?', '3', '5', '4', '6', 'C', '', '', 'Bảng chia', 'Trung bình', '24 chia 6 bằng 4.'],
-  ['Triangle nghĩa là gì?', 'Hình tròn', 'Hình vuông', 'Hình chữ nhật', 'Hình tam giác', 'Hình tam giác', 'Triangle', '', 'English · Shapes', 'Dễ', 'Triangle là hình tam giác.'],
+  ['Triangle nghĩa là gì?', 'Hình tròn', 'Hình vuông', 'Hình chữ nhật', 'Hình tam giác', 'Hình tam giác', 'Triangle', '', 'Tiếng Anh · Hình khối', 'Dễ', 'Triangle là hình tam giác.'],
 ]
 
 function escapeCsvCell(value: string): string {

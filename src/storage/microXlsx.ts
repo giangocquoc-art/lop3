@@ -194,12 +194,12 @@ function parseZipDirectory(
   limits: { maxEntries: number; maxEntryBytes: number; maxTotalBytes: number; checkAllDeclared?: boolean },
 ): Map<string, CentralEntry> {
   if (bytes.byteLength < 22) {
-    throw new MicroXlsxError('FILE_LIMIT', '文件不是有效的 XLSX 压缩包')
+    throw new MicroXlsxError('FILE_LIMIT', 'Tệp này không phải tệp XLSX hợp lệ.')
   }
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   const head = view.getUint32(0, true)
   if (head !== ZIP_LOCAL_HEADER_SIG && head !== ZIP_EOCD_SIG) {
-    throw new MicroXlsxError('FILE_LIMIT', '文件头不符合 XLSX (ZIP) 格式')
+    throw new MicroXlsxError('FILE_LIMIT', 'Phần đầu tệp không đúng định dạng XLSX (ZIP).')
   }
 
   let eocd = -1
@@ -215,16 +215,16 @@ function parseZipDirectory(
     }
   }
   if (eocd === -1) {
-    throw new MicroXlsxError('FILE_LIMIT', 'XLSX 压缩包结构损坏（缺少目录尾记录）')
+    throw new MicroXlsxError('FILE_LIMIT', 'Cấu trúc tệp XLSX bị hỏng hoặc thiếu phần kết thúc danh mục.')
   }
 
   const entryCount = view.getUint16(eocd + 10, true)
   if (entryCount > limits.maxEntries) {
-    throw new MicroXlsxError('FILE_LIMIT', `XLSX 内部条目数 (${entryCount}) 超过上限 (${limits.maxEntries})`)
+    throw new MicroXlsxError('FILE_LIMIT', `Tệp XLSX có quá nhiều mục (${entryCount}, giới hạn ${limits.maxEntries}).`)
   }
   const cdOffset = view.getUint32(eocd + 16, true)
   if (cdOffset > bytes.byteLength) {
-    throw new MicroXlsxError('READ', 'XLSX 中央目录偏移无效')
+    throw new MicroXlsxError('READ', 'Không tìm thấy danh mục dữ liệu hợp lệ trong tệp XLSX.')
   }
 
   const entries = new Map<string, CentralEntry>()
@@ -234,10 +234,10 @@ function parseZipDirectory(
 
   for (let i = 0; i < entryCount; i++) {
     if (ptr + 46 > bytes.byteLength) {
-      throw new MicroXlsxError('READ', 'XLSX 中央目录记录截断')
+      throw new MicroXlsxError('READ', 'Danh mục dữ liệu trong tệp XLSX chưa đầy đủ.')
     }
     if (view.getUint32(ptr, true) !== ZIP_CENTRAL_DIR_SIG) {
-      throw new MicroXlsxError('READ', 'XLSX 中央目录签名损坏')
+      throw new MicroXlsxError('READ', 'Danh mục dữ liệu trong tệp XLSX bị hỏng.')
     }
     const method = view.getUint16(ptr + 10, true)
     const compressedSize = view.getUint32(ptr + 20, true)
@@ -248,15 +248,15 @@ function parseZipDirectory(
     const localHeaderOffset = view.getUint32(ptr + 42, true)
 
     if (ptr + 46 + nameLen + extraLen + commentLen > bytes.byteLength) {
-      throw new MicroXlsxError('READ', 'XLSX 目录条目长度越界')
+      throw new MicroXlsxError('READ', 'Độ dài mục dữ liệu trong tệp XLSX vượt quá giới hạn.')
     }
     if (checkAllDeclared) {
       if (uncompressedSize > limits.maxEntryBytes) {
-        throw new MicroXlsxError('FILE_LIMIT', 'XLSX 单条目解压体积超过 16 MiB 安全上限')
+      throw new MicroXlsxError('FILE_LIMIT', 'Một mục trong tệp XLSX vượt quá giới hạn an toàn 16 MiB.')
       }
       totalDeclared += uncompressedSize
       if (totalDeclared > limits.maxTotalBytes) {
-        throw new MicroXlsxError('FILE_LIMIT', 'XLSX 声明解压体积超过 32 MiB 安全上限')
+      throw new MicroXlsxError('FILE_LIMIT', 'Tổng dung lượng giải nén của tệp XLSX vượt quá giới hạn an toàn 32 MiB.')
       }
     }
 
@@ -347,8 +347,8 @@ export function inflateRawFallback(compressed: Uint8Array, maxOutputBytes: numbe
   let bitBuffer = 0
   let bitCount = 0
 
-  const truncated = () => new MicroXlsxError('READ', 'XLSX 压缩流损坏，无法解压')
-  const limitExceeded = () => new MicroXlsxError('FILE_LIMIT', 'XLSX 实际解压体积超过安全上限，已中止解析')
+  const truncated = () => new MicroXlsxError('READ', 'Dữ liệu nén trong tệp XLSX bị hỏng, không thể giải nén.')
+  const limitExceeded = () => new MicroXlsxError('FILE_LIMIT', 'Tệp XLSX vượt quá giới hạn giải nén an toàn. Đã dừng đọc tệp.')
 
   const readBit = (): number => {
     if (bitCount === 0) {
@@ -512,14 +512,14 @@ async function inflateWithDecompressionStream(compressed: Uint8Array, maxBytes: 
         total += value.byteLength
         if (total > maxBytes) {
           await reader.cancel().catch(() => {})
-          throw new MicroXlsxError('FILE_LIMIT', 'XLSX 实际解压体积超过安全上限，已中止解析')
+          throw new MicroXlsxError('FILE_LIMIT', 'Tệp XLSX vượt quá giới hạn giải nén an toàn. Đã dừng đọc tệp.')
         }
         chunks.push(value)
       }
     }
   } catch (err) {
     if (err instanceof MicroXlsxError) throw err
-    throw new MicroXlsxError('READ', 'XLSX 压缩流损坏，无法解压')
+    throw new MicroXlsxError('READ', 'Dữ liệu nén trong tệp XLSX bị hỏng, không thể giải nén.')
   } finally {
     await writePromise
   }
@@ -552,7 +552,7 @@ export async function inflateRaw(compressed: Uint8Array, maxOutputBytes: number)
     return inflateRawFallback(compressed, maxOutputBytes)
   } catch (err) {
     if (err instanceof MicroXlsxError) throw err
-    throw new MicroXlsxError('READ', 'XLSX 压缩流损坏，无法解压')
+    throw new MicroXlsxError('READ', 'Dữ liệu nén trong tệp XLSX bị hỏng, không thể giải nén.')
   }
 }
 
@@ -564,38 +564,38 @@ async function extractCentralEntry(
   remainingTotalBudget: number,
 ): Promise<Uint8Array> {
   if (entry.uncompressedSize > maxEntryBytes) {
-    throw new MicroXlsxError('FILE_LIMIT', 'XLSX 单条目解压体积超过 16 MiB 安全上限')
+    throw new MicroXlsxError('FILE_LIMIT', 'Một mục trong tệp XLSX vượt quá giới hạn an toàn 16 MiB.')
   }
   if (entry.uncompressedSize > remainingTotalBudget) {
-    throw new MicroXlsxError('FILE_LIMIT', 'XLSX 声明解压体积超过 32 MiB 安全上限')
+    throw new MicroXlsxError('FILE_LIMIT', 'Tổng dung lượng giải nén của tệp XLSX vượt quá giới hạn an toàn 32 MiB.')
   }
   const lh = entry.localHeaderOffset
   if (lh + 30 > bytes.byteLength || view.getUint32(lh, true) !== ZIP_LOCAL_HEADER_SIG) {
-    throw new MicroXlsxError('READ', `XLSX 条目「${entry.name}」本地头损坏`)
+    throw new MicroXlsxError('READ', `Phần đầu của mục “${entry.name}” trong tệp XLSX bị hỏng.`)
   }
   const localNameLen = view.getUint16(lh + 26, true)
   const localExtraLen = view.getUint16(lh + 28, true)
   const dataStart = lh + 30 + localNameLen + localExtraLen
   const dataEnd = dataStart + entry.compressedSize
   if (dataEnd > bytes.byteLength) {
-    throw new MicroXlsxError('READ', `XLSX 条目「${entry.name}」数据区越界`)
+    throw new MicroXlsxError('READ', `Dữ liệu của mục “${entry.name}” vượt ra ngoài phạm vi tệp XLSX.`)
   }
   const slice = bytes.subarray(dataStart, dataEnd)
   const remainingBudget = Math.min(maxEntryBytes, remainingTotalBudget)
   if (remainingBudget < 0) {
-    throw new MicroXlsxError('FILE_LIMIT', 'XLSX 实际解压总体积超过 32 MiB 安全上限')
+    throw new MicroXlsxError('FILE_LIMIT', 'Tệp XLSX vượt quá giới hạn dung lượng giải nén an toàn 32 MiB.')
   }
 
   if (entry.method === 0) {
     if (slice.byteLength > remainingBudget) {
-      throw new MicroXlsxError('FILE_LIMIT', 'XLSX 解压体积超过安全上限')
+    throw new MicroXlsxError('FILE_LIMIT', 'Tệp XLSX vượt quá giới hạn dung lượng giải nén an toàn.')
     }
     return slice.slice()
   }
   if (entry.method === 8) {
     return inflateRaw(slice, remainingBudget)
   }
-  throw new MicroXlsxError('READ', `XLSX 使用了不受支持的压缩算法 (method=${entry.method})`)
+  throw new MicroXlsxError('READ', `Tệp XLSX dùng cách nén chưa được hỗ trợ (mã ${entry.method}).`)
 }
 
 export async function unzipEntries(
@@ -900,7 +900,7 @@ export async function readXlsxFirstSheet(
     const wbXml = utf8Decoder.decode(wbBytes)
     const sheetMatch = /<(?:[\w-]+:)?sheet\b([^>]*?)(?:\/>|>[\s\S]*?<\/(?:[\w-]+:)?sheet>)/.exec(wbXml)
     if (!sheetMatch) {
-      throw new MicroXlsxError('READ', 'XLSX 文件中不包含任何工作表')
+    throw new MicroXlsxError('READ', 'Tệp XLSX không có trang tính nào.')
     }
     const attrs = parseAttributes(sheetMatch[1]!)
     if (attrs.name) sheetName = attrs.name
@@ -930,7 +930,7 @@ export async function readXlsxFirstSheet(
       ? await readRequiredOptional('xl/worksheets/sheet1.xml')
       : undefined)
   if (!sheetBytes) {
-    throw new MicroXlsxError('READ', '无法找到 XLSX 工作表数据，文件可能已损坏')
+    throw new MicroXlsxError('READ', 'Không tìm thấy dữ liệu trang tính trong tệp XLSX. Có thể tệp đã bị hỏng.')
   }
 
   const sstBytes = await readRequiredOptional('xl/sharedStrings.xml')

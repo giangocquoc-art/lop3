@@ -184,7 +184,7 @@ export function MvpSplash({
   const p2HpPct = Math.max(0, Math.min(100, Math.round((p2.hp / maxHp) * 100)))
   const p1AccLabel = formatAccuracyLabel(p1.correct, p1.answered)
   const p2AccLabel = formatAccuracyLabel(p2.correct, p2.answered)
-  const opponentTag = mode === 'PVE' && loserSide === 'P2' ? 'AI' : loserSide
+  const opponentTag = mode === 'PVE' && loserSide === 'P2' ? 'Máy' : loserSide
 
   return (
     <div
@@ -192,9 +192,9 @@ export function MvpSplash({
       role="region"
       aria-label={
         variant === 'VICTORY'
-          ? `Vinh danh người thắng MVP: ${winnerChar?.name ?? ''}`
+          ? `Vinh danh người chiến thắng: ${winnerChar?.name ?? ''}`
           : variant === 'DEFEAT'
-            ? 'Kết quả thử thách AI'
+            ? 'Kết quả thử thách với máy'
             : 'Kết quả hòa'
       }
       data-variant={variant}
@@ -219,7 +219,7 @@ export function MvpSplash({
           <i className="sl-5" />
         </div>
         <div className="mvp-splash-watermark">
-          {variant === 'VICTORY' ? 'VICTORY' : variant === 'DEFEAT' ? 'RETRY' : 'DRAW'}
+          {variant === 'VICTORY' ? 'CHIẾN THẮNG' : variant === 'DEFEAT' ? 'THỬ LẠI' : 'HÒA'}
         </div>
         <div className="mvp-splash-aura" />
       </div>
@@ -253,25 +253,25 @@ export function MvpSplash({
             <div className="mvp-splash-lockup">
               <div className="mvp-splash-top-badges">
                 <ArcadeBadge variant="gold" className="mvp-splash-pill mvp-splash-pill-win">
-                  <ArcadeIcon name="trophy" size={16} /> {winnerSide} WIN · {result.reason === 'KO' ? 'Kết thúc K.O.' : 'Phân định khi hết giờ'}
+                  <ArcadeIcon name="trophy" size={16} /> {winnerSide} THẮNG · {result.reason === 'KO' ? 'Hạ gục bằng tuyệt chiêu' : 'Phân định khi hết giờ'}
                 </ArcadeBadge>
                 {result.matchFormat === 'BO3' && (
                   <ArcadeBadge variant="crimson" className="mvp-splash-pill">
-                    BO3 {result.wins.P1} : {result.wins.P2}
+                    Tỷ số {result.wins.P1} : {result.wins.P2}
                   </ArcadeBadge>
                 )}
                 <ArcadeBadge variant="crimson" className="mvp-splash-pill mvp-splash-pill-sector">
                   ĐẤU TRƯỜNG SỬ VIỆT
                 </ArcadeBadge>
                 <span className="mvp-splash-meta-chip">
-                  Thời gian {durationSec}s · Còn {winner.hp} HP
+                  Thời gian {durationSec} giây · Còn {winner.hp} máu
                 </span>
               </div>
 
               <div className="mvp-splash-title-row">
-                <span className="mvp-splash-kicker-big">MVP</span>
+                <span className="mvp-splash-kicker-big">VINH DANH</span>
                 <div className="mvp-splash-title-stack">
-                  <span className="mvp-splash-victory-word">· VICTORY</span>
+                  <span className="mvp-splash-victory-word">· CHIẾN THẮNG</span>
                   <span className="mvp-splash-sub-zh">VINH DANH NGƯỜI THẮNG</span>
                 </div>
               </div>
@@ -335,20 +335,20 @@ export function MvpSplash({
             <div className="mvp-splash-lockup mvp-splash-lockup-defeat">
               <div className="mvp-splash-top-badges">
                 <ArcadeBadge variant="slate" className="mvp-splash-pill">
-                  PVE {AI_PRESETS[aiDifficulty].shortLabel}Thử thách · Chưa thắng
+                  Đấu với máy · {AI_PRESETS[aiDifficulty].shortLabel} · Thử thách
                 </ArcadeBadge>
                 {result.matchFormat === 'BO3' && (
                   <ArcadeBadge variant="crimson" className="mvp-splash-pill">
-                    BO3 {result.wins.P1} : {result.wins.P2}
+                    Tỷ số {result.wins.P1} : {result.wins.P2}
                   </ArcadeBadge>
                 )}
                 <span className="mvp-splash-meta-chip">
-                  Thời gian {durationSec}s · AI Còn {p2.hp} HP
+                  Thời gian {durationSec} giây · Máy còn {p2.hp} máu
                 </span>
               </div>
 
               <div className="mvp-splash-title-row mvp-splash-defeat-head">
-                <h1 className="mvp-splash-defeat-title">DEFEAT</h1>
+                <h1 className="mvp-splash-defeat-title">CHƯA THẮNG</h1>
                 <p className="mvp-splash-defeat-sub">Thử lại · Cố gắng hơn nhé!</p>
                 <p className="mvp-splash-defeat-note">{defeatNote}</p>
               </div>
@@ -377,7 +377,7 @@ export function MvpSplash({
               <p className="mvp-splash-context">
                 Bạn: {p1Char.name} (Tỷ lệ đúng {formatAccuracyLabel(p1.correct, p1.answered)})
                 <span className="mvp-context-sep" aria-hidden="true">｜</span>
-                AI Đối thủ: {p2Char.name} ({AI_PRESETS[aiDifficulty].shortLabel} · Còn {p2.hp} HP)
+                Đối thủ máy: {p2Char.name} ({AI_PRESETS[aiDifficulty].shortLabel} · Còn {p2.hp} máu)
               </p>
             </div>
           </div>
@@ -396,7 +396,7 @@ export function MvpSplash({
                   alt={p1Char.name}
                 />
               </div>
-              <span className="mvp-draw-fighter-tag">P1 · {p1Char.name}</span>
+              <span className="mvp-draw-fighter-tag">Người chơi 1 · {p1Char.name}</span>
             </div>
 
             <div className="mvp-splash-draw-center">
@@ -406,21 +406,21 @@ export function MvpSplash({
                 </ArcadeBadge>
                 {result.matchFormat === 'BO3' && (
                   <ArcadeBadge variant="slate" className="mvp-splash-pill">
-                    BO3 {result.wins.P1} : {result.wins.P2}
+                    Tỷ số {result.wins.P1} : {result.wins.P2}
                   </ArcadeBadge>
                 )}
               </div>
 
               <div className="mvp-splash-draw-title-wrap">
-                <h1 className="mvp-splash-draw-title">DRAW</h1>
+                <h1 className="mvp-splash-draw-title">HÒA</h1>
                 <p className="mvp-splash-draw-sub">NGANG TÀI NGANG SỨC</p>
               </div>
 
               <div className="mvp-splash-draw-compare" aria-label="So sánh máu và tỷ lệ đúng hai bên">
                 <div className="mvp-draw-compare-row">
-                  <span className="mvp-draw-side-p1">P1 {p1AccLabel} · {p1.hp} HP</span>
-                  <strong className="mvp-draw-vs">VS</strong>
-                  <span className="mvp-draw-side-p2">{mode === 'PVE' ? 'AI' : 'P2'} {p2AccLabel} · {p2.hp} HP</span>
+                  <span className="mvp-draw-side-p1">Người chơi 1 {p1AccLabel} · {p1.hp} máu</span>
+                  <strong className="mvp-draw-vs">ĐẤU</strong>
+                  <span className="mvp-draw-side-p2">{mode === 'PVE' ? 'Máy' : 'Người chơi 2'} {p2AccLabel} · {p2.hp} máu</span>
                 </div>
                 <div className="mvp-draw-bars" aria-hidden="true">
                   <div className="mvp-draw-bar-track is-left">
@@ -445,7 +445,7 @@ export function MvpSplash({
                   alt={p2Char.name}
                 />
               </div>
-              <span className="mvp-draw-fighter-tag">{mode === 'PVE' ? 'AI' : 'P2'} · {p2Char.name}</span>
+              <span className="mvp-draw-fighter-tag">{mode === 'PVE' ? 'Máy' : 'Người chơi 2'} · {p2Char.name}</span>
             </div>
           </div>
         )}
@@ -458,7 +458,7 @@ export function MvpSplash({
           data-visible={skipReady}
           aria-hidden={!skipReady}
         >
-          <span>Bấm màn hình hoặc [Space / Enter / Esc] để bỏ qua</span>
+          <span>Chạm màn hình hoặc nhấn [Phím cách / Enter / Esc] để bỏ qua</span>
           <span className="mvp-skip-arrow" aria-hidden="true">→</span>
         </div>
       </div>

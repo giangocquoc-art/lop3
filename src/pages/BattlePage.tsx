@@ -83,11 +83,11 @@ const FighterHud = memo(function FighterHud({
   const ready = charge === RULES.chargeMax
   const theme = { '--fighter': CHARACTERS[characterId].color } as CSSProperties
 
-  return <section className="fighter-hud" data-side={side} style={theme} aria-label={side + ' Trạng thái trận'}>
+  return <section className="fighter-hud" data-side={side} style={theme} aria-label={(side === 'P1' ? 'Người chơi 1' : isAi ? 'Đối thủ máy' : 'Người chơi 2') + ' · Trạng thái trận'}>
     <div className="hud-meta">
       <FighterCard id={characterId} />
       {bo3 && (
-        <span className="bo3-dots" aria-label={`${side} Số trận thắng ${wins}/${winsNeeded}`}>
+        <span className="bo3-dots" aria-label={`Số trận thắng ${wins}/${winsNeeded}`}>
           {Array.from({ length: winsNeeded }, (_, idx) => (
             <i key={idx} data-won={idx < wins} />
           ))}
@@ -99,7 +99,7 @@ const FighterHud = memo(function FighterHud({
       <ArcadeBadge variant={side === 'P1' ? 'crimson' : 'cyan'} className="badge-bank">{bankName} · {multiplier(damageTenths)}</ArcadeBadge>
       <div className="hud-status">
         {heal && <ArcadeBadge key={heal.seq} variant="emerald" className="heal">{heal.text}</ArcadeBadge>}
-        {combo >= 2 && <ArcadeBadge variant="gold" className="combo">COMBO ×{combo}</ArcadeBadge>}
+        {combo >= 2 && <ArcadeBadge variant="gold" className="combo">LIÊN CHIÊU ×{combo}</ArcadeBadge>}
         {stunned && <ArcadeBadge variant="crimson">Choáng</ArcadeBadge>}
       </div>
     </div>
@@ -110,9 +110,9 @@ const FighterHud = memo(function FighterHud({
       <span>
         {ready
           ? (isAi
-            ? <><ArcadeIcon name="warning" size="1.15em" /> {aiWarnMs > 0 ? `AI Tuyệt chiêu ${(aiWarnMs / 1000).toFixed(1)}s` : 'AI đã đầy tuyệt chiêu'}</>
+            ? <><ArcadeIcon name="warning" size="1.15em" /> {aiWarnMs > 0 ? `Máy sắp tung chiêu sau ${(aiWarnMs / 1000).toFixed(1)} giây` : 'Máy đã đủ năng lượng tung chiêu'}</>
             : (ultWindowTotalMs > 0
-              ? <><ArcadeIcon name="bolt" size="1.15em" /> Thời gian tung chiêu {(ultWindowRemainingMs / 1000).toFixed(1)}s</>
+              ? <><ArcadeIcon name="bolt" size="1.15em" /> Thời gian tung chiêu {(ultWindowRemainingMs / 1000).toFixed(1)} giây</>
               : <><ArcadeIcon name="bolt" size="1.15em" /> Tuyệt chiêu sẵn sàng [{CONTROLS[side].ultCap}]</>))
           : 'Năng lượng ' + charge + '/' + RULES.chargeMax}
       </span>
@@ -227,7 +227,7 @@ export function BattlePage({
             ...previous,
             [target]: {
               seq,
-              text: event.atCap ? 'Đầy máu' : '+' + event.restored + ' HP',
+              text: event.atCap ? 'Đầy máu' : '+' + event.restored + ' máu',
               restored: event.restored,
             },
           }))
@@ -347,7 +347,7 @@ export function BattlePage({
   }, [nextRound, runtime, state.config.roundMs])
 
   const ruleBannerText = useMemo(() => (
-    `${state.config.mode === 'PVE' ? 'Đấu với AI' : 'Đấu đồng thời'} · Khiên chắn −${RULES.shieldMitigation}% · Choáng khi trả lời sai ${(Math.min(tuning.stunBaseMs, tuning.stunMaxMs) / 1000).toFixed(2).replace(/0$/, '').replace(/\.0$/, '')}s và hồi máu đối phương ${state.config.mistakeHeal} HP`
+    `${state.config.mode === 'PVE' ? 'Đấu với máy' : 'Hai người cùng đấu'} · Khiên chắn −${RULES.shieldMitigation}% · Trả lời sai sẽ choáng ${(Math.min(tuning.stunBaseMs, tuning.stunMaxMs) / 1000).toFixed(2).replace(/0$/, '').replace(/\.0$/, '')} giây và hồi ${state.config.mistakeHeal} máu cho đối thủ`
   ), [state.config.mode, state.config.mistakeHeal, tuning.stunBaseMs, tuning.stunMaxMs])
 
   const introBeat = getIntroBeat(state)
@@ -359,15 +359,15 @@ export function BattlePage({
     stageMessage = <StageBanner key={`ult-${phase.cast.side}-${state.fightTick}`} kind="ult"><strong>{info.skill}</strong><small>{info.quote}</small></StageBanner>
   } else if (phase.kind === 'ROUND_OVER') {
     const title = phase.winner === 'DRAW'
-      ? `ROUND ${phase.round} · DRAW`
-      : `ROUND ${phase.round} · ${phase.winner} WIN!`
+      ? `HIỆP ${phase.round} · HÒA`
+      : `HIỆP ${phase.round} · ${phase.winner === 'P1' ? 'NGƯỜI CHƠI 1' : state.config.mode === 'PVE' ? 'MÁY' : 'NGƯỜI CHƠI 2'} THẮNG!`
     stageMessage = <StageBanner key={`round-over-${phase.round}`} kind="ult">
       <strong>{title}</strong>
       <small>Tỷ số hiện tại {match.wins.P1} : {match.wins.P2} · Sắp vào hiệp tiếp theo</small>
     </StageBanner>
   } else if (phase.kind === 'KO_SLOWMO' || phase.kind === 'TIME_OVER') {
     stageMessage = <StageBanner key={phase.kind} kind={phase.kind === 'KO_SLOWMO' ? 'ko' : 'time'}>
-      {phase.kind === 'KO_SLOWMO' ? 'K.O.' : 'TIME OVER'}
+      {phase.kind === 'KO_SLOWMO' ? 'HẠ GỤC' : 'HẾT GIỜ'}
     </StageBanner>
   }
 
@@ -380,7 +380,7 @@ export function BattlePage({
   const p1StunRem = p1Stunned ? (p1.stunUntilTick! - state.fightTick) * STEP_MS : 0
   const p2StunRem = p2Stunned ? (p2.stunUntilTick! - state.fightTick) * STEP_MS : 0
   const p2IsAi = state.config.mode === 'PVE' && state.ai !== null
-  const aiMoodText = p2IsAi ? (fighting ? aiMoodLabel(state) : 'AI chờ') : ''
+  const aiMoodText = p2IsAi ? (fighting ? aiMoodLabel(state) : 'Máy đang chờ') : ''
   const p1Urgent = isUltUrgent(state, 'P1')
   const p2Urgent = !p2IsAi && isUltUrgent(state, 'P2')
 
@@ -421,9 +421,9 @@ export function BattlePage({
             aria-controls={drawer ? 'tuning-drawer' : undefined}>Tinh chỉnh</button>
         </div>
         <div className="timer" data-critical={remaining !== null && remaining <= tuning.tickSeconds}>
-          <b>{bo3 ? `R${match.round}/3` : 'VS'}</b>
+          <b>{bo3 ? `Hiệp ${match.round}/3` : 'ĐẤU'}</b>
           <strong aria-label="Số giây còn lại">{remaining ?? '∞'}</strong>
-          <span>SEC<small>/ {state.config.roundMs === null ? '∞' : state.config.roundMs / 1000}s</small></span>
+          <span>GIÂY<small>/ {state.config.roundMs === null ? '∞' : `${state.config.roundMs / 1000} giây`}</small></span>
         </div>
       </div>
       <FighterHud
@@ -453,8 +453,8 @@ export function BattlePage({
 
     <section className="battle-stage" aria-label="Sân đấu">
       <div className="stage-slash" aria-hidden="true" />
-      <div className="stage-wordmark" aria-hidden="true">QUIZ CLASH</div>
-      <span className="district">ĐẤU TRƯỜNG SỬ VIỆT{bo3 ? ` · BO3 (${match.wins.P1}:${match.wins.P2})` : ''}</span>
+      <div className="stage-wordmark" aria-hidden="true">ĐẤU TRÍ</div>
+      <span className="district">ĐẤU TRƯỜNG SỬ VIỆT{bo3 ? ` · TỶ SỐ ${match.wins.P1}:${match.wins.P2}` : ''}</span>
       <span className="equalizer" data-quiet={muted || paused || !sound.bgm} aria-hidden="true">{[10, 22, 15, 24, 12, 18].map((height, i) =>
         <i key={i} style={{ '--bar': height + 'px', '--offset': i * -84 + 'ms' } as CSSProperties} />)}</span>
       <BattleStage runtime={runtime} p1Id={p1Cfg.characterId} p2Id={p2Cfg.characterId} perfMode={perfMode} onStageReady={handleStageReady} />
@@ -586,7 +586,7 @@ export function BattlePage({
       restart={restart} sound={sound} setSound={setSound} close={() => setDrawer(false)} />}
 
     {paused && <ArcadeModal
-      title={<span className="pause-title">Ⅱ PAUSED · Tạm dừng</span>}
+      title={<span className="pause-title">Ⅱ TẠM DỪNG</span>}
       initialFocus={continueButton}
       onRequestClose={() => { setConfirmExit(null); runtime.resume() }}
       actions={confirmExit ? (
@@ -617,7 +617,7 @@ export function BattlePage({
         </p>
       ) : (
         <p>{phase.cause === 'renderer' ? 'Sân đấu đã tạm dừng. Có thể tiếp tục trận hiện tại.' :
-          phase.cause === 'hidden' || phase.cause === 'clock-gap' ? 'Trận đấu đã dừng, đồng hồ sẽ tiếp tục khi mở lại.' : 'Câu hỏi hai bên đã ẩn, đồng hồ và AI đã tạm dừng.'}</p>
+          phase.cause === 'hidden' || phase.cause === 'clock-gap' ? 'Trận đấu đã dừng, đồng hồ sẽ tiếp tục khi mở lại.' : 'Câu hỏi hai bên đã ẩn, đồng hồ và máy đã tạm dừng.'}</p>
       )}
     </ArcadeModal>}
   </main>

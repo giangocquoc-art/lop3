@@ -238,7 +238,7 @@ export function HomePage({
     <main className="page-shell home-page" data-active-fighter={activeId ?? ''}>
       <div className="home-slash" aria-hidden="true">
         <span className="home-slash-shimmer" />
-        <span className="home-watermark">QUIZ CLASH</span>
+        <span className="home-watermark">SỬ VIỆT</span>
         <span className="home-floor-horizon" />
         <div className="home-embers">
           {STAGE_EMBERS.map((ember) => (
@@ -331,7 +331,7 @@ export function HomePage({
 
           <div className="hero-subtitle-row">
             <span className="hero-line" aria-hidden="true" />
-            <span className="hero-en-subtitle">QUIZ CLASH</span>
+            <span className="hero-en-subtitle">TRÒ CHƠI ĐỐ VUI</span>
             <span className="hero-line" aria-hidden="true" />
           </div>
 

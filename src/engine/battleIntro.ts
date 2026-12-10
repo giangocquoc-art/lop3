@@ -28,21 +28,21 @@ export function getIntroBeat(state: BattleState): IntroBeat | null {
   })
   const makeReady = (): IntroBeat => {
     if (match.format === 'BO3') {
-      if (match.round === 1) return make(0, 'ready', 'ROUND 1', 'round1')
-      if (match.round === 2) return make(0, 'ready', 'ROUND 2', 'round2')
-      return make(0, 'ready', 'FINAL ROUND', 'final_round')
+      if (match.round === 1) return make(0, 'ready', 'HIỆP 1', 'round1')
+      if (match.round === 2) return make(0, 'ready', 'HIỆP 2', 'round2')
+      return make(0, 'ready', 'HIỆP CUỐI', 'final_round')
     }
     return make(0, 'ready', 'READY', 'ready')
   }
   const totalMs = phase.duration * STEP_MS
   if (totalMs < 800) {
-    return progress < 0.60 ? makeReady() : make(4, 'fight', 'FIGHT!', 'fight')
+    return progress < 0.60 ? makeReady() : make(4, 'fight', 'BẮT ĐẦU!', 'fight')
   }
   if (progress < 0.35) return makeReady()
   if (progress < 0.52) return make(1, 'count', '3', 'count3')
   if (progress < 0.69) return make(2, 'count', '2', 'count2')
   if (progress < 0.85) return make(3, 'count', '1', 'count1')
-  return make(4, 'fight', 'FIGHT!', 'fight')
+  return make(4, 'fight', 'BẮT ĐẦU!', 'fight')
 }
 
 export function secondsLeft(state: BattleState) {
