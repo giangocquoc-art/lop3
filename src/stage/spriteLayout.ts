@@ -36,9 +36,15 @@ export function stageGeometry(width: number, height: number) {
   const scale = Math.min(width / STAGE.width, height / STAGE.height)
   // Keep space for the camera zoom, jump and fall on a compressed stage.
   const compact = Math.max(0, Math.min(1, (STAGE.height - height) / 20))
+  const wideStageScale = scale * (1 - 0.27 * compact)
+  // On tall stages the original 1280-wide coordinate system leaves the actors tiny.
+  // Cap their height by the space available in each half of the arena.
+  const portraitScale = Math.min(height * 0.74, width * 0.8) / STAGE.bodyHeight
+  const portraitWeight = Math.max(0, Math.min(1, 3 - width / Math.max(1, height)))
+  const actorScale = wideStageScale + Math.max(0, portraitScale - wideStageScale) * portraitWeight
   return {
     scale,
-    actorScale: scale * (1 - 0.27 * compact),
+    actorScale,
     floor: height * (STAGE.groundY - 0.11 * compact),
     castLift: scale * (34 - 24 * compact),
     fallAngle: 0.96 - 0.54 * compact,

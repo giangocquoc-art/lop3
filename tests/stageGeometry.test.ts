@@ -46,3 +46,10 @@ test.each([110, 165, 220])('fits all six cast and fall poses in a %ipx stage at 
 test('preserves the desktop scene scale, ground line, and cast lift', () => {
   expect(stageGeometry(1280, 281)).toEqual({ scale: 1, actorScale: 1, floor: 281 * 0.898, castLift: 34, fallAngle: 0.96 })
 })
+
+test('frames both fighters prominently on a portrait phone', () => {
+  const { actorScale, floor } = stageGeometry(390, 418)
+  const body = 219 * actorScale
+  expect(body).toBeGreaterThan(300)
+  expect(floor - body).toBeGreaterThan(40)
+})

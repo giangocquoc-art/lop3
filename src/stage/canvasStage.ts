@@ -653,7 +653,7 @@ export async function openCanvasStage(
     }
 
     const geometry = stageGeometry(width, height)
-    const { scale, floor } = geometry
+    const { scale, actorScale, floor } = geometry
     const active = isPaused ? state.phase.resume : state.phase
     if (getIntroBeat(state)?.isFight && fightShakeRoundKey !== roundKey) {
       fightShakeRoundKey = roundKey
@@ -723,7 +723,7 @@ export async function openCanvasStage(
       ctx.fillStyle = color
       for (let i = 0; i < 4; i++) {
         ctx.beginPath()
-        ctx.ellipse(cx, cy, Math.max(0.1, (105 - 15 * i) * scale), Math.max(0.1, (17 - 2 * i) * scale), 0, 0, Math.PI * 2)
+        ctx.ellipse(cx, cy, Math.max(0.1, (105 - 15 * i) * actorScale), Math.max(0.1, (17 - 2 * i) * actorScale), 0, 0, Math.PI * 2)
         ctx.globalAlpha = 0.055 + i * 0.018
         ctx.fill()
       }
@@ -744,16 +744,16 @@ export async function openCanvasStage(
 
     // 4. Character-specific VFX bursts & particles
     const { particleBudget } = getStagePerfBudget(perfMode)
-    drawBursts(ctx, bursts, time, width, floor, scale, reducedMotion.matches, particleBudget)
+    drawBursts(ctx, bursts, time, width, floor, actorScale, reducedMotion.matches, particleBudget)
 
     // 5. Ult 3-layer pulsing aura rings
     if (cast && fade > 0) {
       const color = CHARACTERS[cast.characterId].color
       const ax = actors[cast.side].lastX || width * baseX(cast.side)
-      const ay = floor - 90 * scale
+      const ay = floor - 90 * actorScale
       ctx.strokeStyle = color
       for (let i = 0; i < 3; i++) {
-        const radius = (34 + ((progress * 2 + i / 3) % 1) * 96) * scale
+        const radius = (34 + ((progress * 2 + i / 3) % 1) * 96) * actorScale
         ctx.beginPath()
         ctx.arc(ax, ay, Math.max(0.1, radius), 0, Math.PI * 2)
         ctx.lineWidth = (4 - i) * scale

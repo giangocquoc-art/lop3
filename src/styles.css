@@ -8772,3 +8772,31 @@ input { accent-color: var(--crimson); }
   .home-topbar .top-action-btn.top-action-guide > span:last-child { display: inline; }
   .battle-hud { grid-template-columns: minmax(0, 1fr) minmax(108px, 31%) minmax(0, 1fr); }
 }
+
+@media (max-width: 740px) {
+  .hero-stage-fighters {
+    height: clamp(132px, 36vw, 192px);
+    padding: 4px 0 0;
+    gap: 3px;
+    align-items: stretch;
+  }
+  .hero-stage-fighters .stage-fighter {
+    overflow: hidden;
+    border-radius: 6px;
+    background: linear-gradient(to top, #132433, #13243300 75%);
+  }
+  .hero-stage-fighters .stage-fighter-motion {
+    height: 100%;
+    align-items: flex-start;
+    transform-origin: center 25%;
+  }
+  .hero-stage-fighters .stage-fighter-sprite {
+    width: auto;
+    max-width: none;
+    height: 190%;
+    flex: none;
+    object-position: center top;
+  }
+  .hero-stage-fighters .stage-fighter-astra .stage-fighter-sprite { position: relative; left: -12%; }
+  .hero-stage-fighters .stage-fighter-pad { display: none; }
+}
