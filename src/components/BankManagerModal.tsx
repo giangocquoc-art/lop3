@@ -643,7 +643,7 @@ export function BankManagerModal({
     }
     const res = onCreateCategory
       ? await onCreateCategory(check.name)
-      : { ok: false, error: '当前暂不支持TạoDanh mục' }
+      : { ok: false, error: 'Hiện chưa hỗ trợ tạo danh mục' }
     if (!mountedRef.current) return
     if (res.ok) {
       const created = res.name ?? check.name
@@ -653,7 +653,7 @@ export function BankManagerModal({
       setCollapsedCategories((prev) => ({ ...prev, [created]: false }))
       setStatusMessage(`Đã tạo danh mục 「${created}」`)
     } else {
-      setCategoryError(res.error ?? 'TạoDanh mụcthất bại, 请检查Danh mục名称')
+      setCategoryError(res.error ?? 'Không tạo được danh mục. Hãy kiểm tra tên danh mục.')
     }
   }
 
@@ -703,7 +703,7 @@ export function BankManagerModal({
       setStatusMessage(
         movedCount > 0
           ? `Đã xóa  danh mục「${catName}」, gồm ${movedCount} bộ câu hỏi đã chuyển an toàn tới 「${UNCATEGORIZED_LABEL}」`
-          : `Đã xóa 空Danh mục「${catName}」`,
+          : `Đã xóa danh mục trống «${catName}»`,
       )
     }
   }
@@ -728,7 +728,7 @@ export function BankManagerModal({
     }
     const res = onRenameUncategorized
       ? await onRenameUncategorized(check.name)
-      : { ok: false, error: 'Chưa hỗ trợ đổi tên 未Danh mục' }
+      : { ok: false, error: 'Chưa hỗ trợ đổi tên mục Chưa phân loại' }
     if (!mountedRef.current) return
     if (res.ok) {
       const targetCat = res.targetCategory ?? check.name
@@ -738,11 +738,11 @@ export function BankManagerModal({
       setCollapsedCategories((prev) => ({ ...prev, [targetCat]: false }))
       setStatusMessage(
         res.merged
-          ? `Đã chuyển  ${res.movedCount ?? uncategorizedBanks.length} bộ未Danh mụcBộ câu hỏi并入Đã 有Danh mục「${targetCat}」`
-          : `Đã tạo danh mục 「${targetCat}」 và chuyển ${res.movedCount ?? uncategorizedBanks.length} bộ未Danh mụcBộ câu hỏi`,
+          ? `Đã chuyển ${res.movedCount ?? uncategorizedBanks.length} bộ câu hỏi chưa phân loại vào danh mục «${targetCat}»`
+          : `Đã tạo danh mục «${targetCat}» và chuyển ${res.movedCount ?? uncategorizedBanks.length} bộ câu hỏi chưa phân loại`,
       )
     } else {
-      setRenameUncatError(res.error ?? 'Phân loại 未Danh mụcBộ câu hỏithất bại')
+      setRenameUncatError(res.error ?? 'Không phân loại được bộ câu hỏi')
     }
   }
 
@@ -847,7 +847,7 @@ export function BankManagerModal({
 
   const handleExportFullBackup = () => {
     if (custom.length === 0 && categories.length === 0) {
-      setBackupError('当前暂无Bộ câu hỏi tự tạo或Danh mục可导出备份')
+      setBackupError('Chưa có bộ câu hỏi tự tạo hoặc danh mục để sao lưu')
       return
     }
     setBackupError(null)
@@ -1303,7 +1303,7 @@ export function BankManagerModal({
                   <div className="backup-replace-confirm" role="alert">
                     <p>
                       <ArcadeIcon name="warning" size={15} className="arcade-icon-inline" />
-                      <strong>Cảnh báo ghi đè: </strong>将Xóa hết当前 {custom.length} bộ câu hỏi tự tạo与 {categories.length} mụcDanh mục, 并完全替换为备份中的 {pendingBackup.bankCount} bộ câu hỏi (若原选中Tự tạo库不存在将自动安全回退至Có sẵn库). 
+                      <strong>Cảnh báo ghi đè: </strong>Xóa {custom.length} bộ tự tạo và {categories.length} danh mục hiện tại, thay bằng {pendingBackup.bankCount} bộ trong bản sao lưu. Bộ đề đã chọn không còn tồn tại sẽ được chuyển về bộ có sẵn.
                     </p>
                     <div className="backup-preview-btns">
                       <button
@@ -1576,7 +1576,7 @@ export function BankManagerModal({
 
                     {isDeletingCat && (
                       <div className="bank-delete-confirm cat-delete-confirm">
-                        <span>Xác nhận xóa danh mục「{cat}」？下属 {banksInCat.length} bộ câu hỏi不会被Xóa, 将自动 đến {UNCATEGORIZED_LABEL}</span>
+                        <span>Xác nhận xóa danh mục «{cat}»? {banksInCat.length} bộ câu hỏi không bị xóa mà được chuyển tới {UNCATEGORIZED_LABEL}.</span>
                         <div>
                           <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setConfirmDeleteCategory(null)}>Hủy</button>
                           <button type="button" className="danger-btn" onClick={() => void handleConfirmDeleteCategory(cat)}>Xác nhận xóa danh mục</button>
@@ -1669,7 +1669,7 @@ export function BankManagerModal({
               </>
             )}
           </div>
-          <p className="bank-sidebar-tip">提示: Xóa danh mục绝不会Xóa bộ câu hỏi, 下属Bộ câu hỏi将自动安全 đến 「未Danh mục」；若Xóa正被备战厅选中的Tự tạo库, 将自动回退至默认Có sẵn库. </p>
+          <p className="bank-sidebar-tip">Xóa danh mục không làm mất bộ câu hỏi; các bộ sẽ được chuyển về mục chưa phân loại. Nếu xóa bộ đề đang chọn, game sẽ chuyển về bộ đề mặc định.</p>
         </aside>
 
         <section className="bank-workspace" aria-label={rightMode === 'import' ? 'Khu vực nhập và kiểm tra' : 'Xem trước câu hỏi'}>
@@ -1792,7 +1792,7 @@ export function BankManagerModal({
                 {skillCardExpanded && (
                   <div className="skill-helper-body">
                     <p className="skill-helper-desc">
-                      复制下方提示词发给你的 <strong>WorkBuddy</strong> 或任意 AI Agent, 即可自动读取安装指南完成配置；也可直接下载离线 <code>.zip</code> 包. 
+                      Sao chép lệnh bên dưới và gửi cho <strong>WorkBuddy</strong> hoặc trợ lý AI để cài đặt theo hướng dẫn; cũng có thể tải gói <code>.zip</code> ngoại tuyến.
                     </p>
                     <div
                       ref={skillPromptRef}
@@ -1932,7 +1932,7 @@ export function BankManagerModal({
                       </tbody>
                     </table>
                     {report.previewRows.length > 120 && (
-                      <p className="preview-truncated">仅展示前 120 dòng预览 (tổng {report.previewRows.length} dòng), 导入将包含Tất cả {report.valid.length} 道Hợp lệ题. </p>
+                      <p className="preview-truncated">Chỉ xem trước 120 dòng (tổng {report.previewRows.length} dòng). Khi nhập sẽ lưu đủ {report.valid.length} câu hợp lệ.</p>
                     )}
                   </div>
 
@@ -1971,7 +1971,7 @@ export function BankManagerModal({
                       className="import-name-input"
                       value={importName}
                       placeholder="Nhập tên bộ câu hỏi"
-                      aria-label="Bộ câu hỏi tự tạo名称"
+                      aria-label="Tên bộ câu hỏi tự tạo"
                       onChange={(e) => setImportName(e.currentTarget.value)}
                     />
                     <button
@@ -2023,7 +2023,7 @@ export function BankManagerModal({
                       <label className="preview-cat-picker">
                         <span>Danh mục: </span>
                         <select
-                          aria-label="当前Bộ câu hỏiDanh mục"
+                          aria-label="Danh mục của bộ câu hỏi hiện tại"
                           value={previewBank.category ?? ''}
                           onChange={(e) => void handleChangeBankCategory(previewBank.id, e.currentTarget.value)}
                         >
@@ -2065,7 +2065,7 @@ export function BankManagerModal({
                       () => exportBankCsvString(previewBank),
                       'text/csv;charset=utf-8',
                       previewDisabledCount > 0
-                        ? `Đã xuất ${previewActiveCount} câu đang bật ra CSV (đã bỏ qua ${previewDisabledCount} 道Đã Tắt题)`
+                        ? `Đã xuất ${previewActiveCount} câu đang bật ra CSV (bỏ qua ${previewDisabledCount} câu đã tắt)`
                         : undefined,
                     )}
                   ><ArcadeIcon name="file-csv" size={15} /> Xuất CSV</button>
@@ -2078,7 +2078,7 @@ export function BankManagerModal({
                       () => exportBankJsonString(previewBank),
                       'application/json;charset=utf-8',
                       previewDisabledCount > 0
-                        ? `Đã xuất ${previewActiveCount} câu đang bật ra JSON (đã bỏ qua ${previewDisabledCount} 道Đã Tắt题)`
+                        ? `Đã xuất ${previewActiveCount} câu đang bật ra JSON (bỏ qua ${previewDisabledCount} câu đã tắt)`
                         : undefined,
                     )}
                   ><ArcadeIcon name="download" size={15} /> Xuất JSON</button>
@@ -2091,7 +2091,7 @@ export function BankManagerModal({
                       async () => (await exportBankXlsxBytes(previewBank)) as BlobPart,
                       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                       previewDisabledCount > 0
-                        ? `Đã xuất ${previewActiveCount} câu đang bật ra XLSX (đã bỏ qua ${previewDisabledCount} 道Đã Tắt题)`
+                        ? `Đã xuất ${previewActiveCount} câu đang bật ra XLSX (bỏ qua ${previewDisabledCount} câu đã tắt)`
                         : undefined,
                     )}
                   >
@@ -2345,7 +2345,7 @@ export function BankManagerModal({
                             className="secondary-button q-add-continue-btn"
                             disabled={!addValidation.ok || savingNewQuestion}
                             onClick={() => void handleSubmitAddQuestion(true)}
-                          >Lưu并继续Thêm </button>
+                          >Lưu và tiếp tục thêm</button>
                           <button
                             type="button"
                             className="primary-button q-add-submit-btn"
@@ -2414,7 +2414,7 @@ export function BankManagerModal({
                         <div className="q-diff-confirm" role="region" aria-label="Xác nhận nội dung sửa">
                           <div className="q-diff-head">
                             <ArcadeIcon name="warning" size={16} />
-                            <strong>Xác nhận lưu câu #{number} câu的 {diffItems.length} 项修改？</strong>
+                            <strong>Xác nhận lưu {diffItems.length} thay đổi của câu #{number}?</strong>
                           </div>
                           <ul className="q-diff-list">
                             {diffItems.map((item) => (
@@ -2596,9 +2596,9 @@ export function BankManagerModal({
 
                           {editStep === 'discard' && (
                             <div className="q-discard-confirm" role="alert">
-                              <span>当前有未Lưu的修改, 确定放弃Sửa吗？</span>
+                              <span>Có thay đổi chưa lưu. Bạn có muốn bỏ thay đổi không?</span>
                               <div className="q-discard-actions">
-                                <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setEditStep('form')}>继续Sửa</button>
+                                <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setEditStep('form')}>Tiếp tục sửa</button>
                                 <button type="button" className="danger-btn" onClick={closeQuestionEditor}>Bỏ thay đổi</button>
                               </div>
                             </div>

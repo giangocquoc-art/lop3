@@ -68,15 +68,15 @@ const DOWNLOAD_LINKS: ReadonlyArray<Readonly<{
     id: 'offline',
     href: OSS_OFFLINE_DOWNLOAD_URL,
     icon: 'download',
-    title: '下载离线解压即用包（ZIP）',
-    desc: '国内高速直链，免翻墙下载 · 解压双击 HTML，老电脑 / 触控电视断网即玩',
+    title: 'Tải gói ngoại tuyến gốc (ZIP)',
+    desc: 'Giải nén và mở HTML để chơi bản gốc khi không có mạng',
   },
   {
     id: 'source',
     href: OSS_SOURCE_ZIP_URL,
     icon: 'download',
-    title: '下载本地源代码打包（ZIP）',
-    desc: '国内高速直链，免翻墙下载 · 直接打包主分支源码',
+    title: 'Tải mã nguồn gốc (ZIP)',
+    desc: 'Gói mã nguồn từ nhánh chính của dự án gốc',
   },
   {
     id: 'skill',
@@ -123,7 +123,7 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
           <button
             type="button"
             className="oss-modal-close modal-close-pill"
-            aria-label="ĐóngMã nguồn và bản offline弹窗"
+            aria-label="Đóng cửa sổ mã nguồn và bản ngoại tuyến"
             onClick={onClose}
             autoFocus
           >
@@ -157,21 +157,21 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
               Hệ thống do {APP_AUTHOR_DISPLAY} thiết kế và phát triển độc lập
             </strong>
             <p>
-              《Đấu Trí · QUIZ CLASH》全部源码、交互设计与配套工具均由 <strong>{APP_AUTHOR_DISPLAY}</strong> 独立研发维护，保留全部版权；个人学习、家庭亲子与学校课堂免费教学可放心使用，禁止任何未经书面授权的商业使用。Bộ câu hỏi定制、版本更新、AI 教育工具交流或商业授权合作，欢迎微信扫码关注公众号 <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong> 联系作者。
+              QUIZ CLASH gốc do <strong>{APP_AUTHOR_DISPLAY}</strong> phát triển, giữ bản quyền theo giấy phép. Được sử dụng miễn phí trong học tập, gia đình và lớp học; không sử dụng thương mại khi chưa được phép. Để trao đổi về bộ đề, cập nhật, công cụ AI giáo dục hoặc cấp phép thương mại, liên hệ tác giả qua WeChat <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong>.
             </p>
           </div>
           <figure className="oss-author-qr">
             <span className="oss-author-qr-frame">
               <img
                 src={wechatQrUrl}
-                alt={`微信公众号：${WECHAT_OFFICIAL_ACCOUNT}`}
+                alt={`Tài khoản WeChat: ${WECHAT_OFFICIAL_ACCOUNT}`}
                 width={104}
                 height={104}
                 decoding="async"
               />
             </span>
             <figcaption>
-              <strong>公众号：{WECHAT_OFFICIAL_ACCOUNT}</strong>
+              <strong>WeChat: {WECHAT_OFFICIAL_ACCOUNT}</strong>
               <span>Quét mã WeChat để nhận cập nhật và dịch vụ</span>
             </figcaption>
           </figure>

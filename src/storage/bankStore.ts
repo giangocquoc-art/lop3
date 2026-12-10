@@ -868,7 +868,7 @@ export class BankStore {
           if (usedNamesLower.has(nextName.toLowerCase())) {
             let suffix = 1
             do {
-              nextName = suffix === 1 ? `${baseName} (备份)` : `${baseName} (备份 ${suffix})`
+              nextName = suffix === 1 ? `${baseName} (sao lưu)` : `${baseName} (sao lưu ${suffix})`
               suffix++
             } while (usedNamesLower.has(nextName.toLowerCase()))
           }
@@ -925,29 +925,29 @@ export class BankStore {
     const existing = sanitizeCategories(this.view.snapshot.categories, this.view.snapshot.custom)
     const conflict = findCategoryCaseInsensitive(existing, check.name)
     if (conflict) {
-      return { ok: false, error: `分类「${conflict}」已存在` }
+      return { ok: false, error: `Danh mục «${conflict}» đã tồn tại` }
     }
     const res = await this.commit({ type: 'CREATE_CATEGORY', name: check.name })
-    return res.ok ? { ok: true, name: check.name } : { ok: false, error: '创建分类失败，请重试' }
+    return res.ok ? { ok: true, name: check.name } : { ok: false, error: 'Không tạo được danh mục, hãy thử lại' }
   }
 
   async renameCategory(oldName: string, newName: string): Promise<{ ok: boolean; error?: string }> {
     const trimmedOld = oldName.trim()
     const existing = sanitizeCategories(this.view.snapshot.categories, this.view.snapshot.custom)
     if (!trimmedOld || !existing.includes(trimmedOld)) {
-      return { ok: false, error: '原分类不存在' }
+      return { ok: false, error: 'Danh mục cũ không tồn tại' }
     }
     const check = validateCategoryName(newName)
     if (!check.ok) return { ok: false, error: check.error }
     if (check.name === trimmedOld) {
-      return { ok: false, error: '新分类名称与原名称相同' }
+      return { ok: false, error: 'Tên mới trùng tên cũ' }
     }
     const conflict = findCategoryCaseInsensitive(existing, check.name, trimmedOld)
     if (conflict) {
-      return { ok: false, error: `分类「${conflict}」已存在` }
+      return { ok: false, error: `Danh mục «${conflict}» đã tồn tại` }
     }
     const res = await this.commit({ type: 'RENAME_CATEGORY', oldName: trimmedOld, newName: check.name })
-    return res.ok ? { ok: true } : { ok: false, error: '重命名分类失败，请重试' }
+    return res.ok ? { ok: true } : { ok: false, error: 'Không đổi được tên danh mục, hãy thử lại' }
   }
 
   async deleteCategory(name: string): Promise<boolean> {
@@ -965,10 +965,10 @@ export class BankStore {
     nextQuestion: QuestionDraftInput,
   ): Promise<{ ok: boolean; question?: Question; error?: string }> {
     if ((BUILTIN_BANK_IDS as readonly string[]).includes(bankId)) {
-      return { ok: false, error: '内置演示题库为只读，无法新增题目' }
+      return { ok: false, error: 'Bộ đề có sẵn chỉ cho phép đọc, không thể thêm câu' }
     }
     const target = this.view.snapshot.custom.find((b) => b.id === bankId)
-    if (!target) return { ok: false, error: '目标自定义题库不存在' }
+    if (!target) return { ok: false, error: 'Bộ câu hỏi tự tạo không tồn tại' }
     const existingIds = new Set(target.questions.map((q) => q.id))
     let generatedId = nextQuestion.id?.trim() || `${bankId}-q${Date.now().toString(36)}-${target.questions.length}`
     let suffix = 1
@@ -977,10 +977,10 @@ export class BankStore {
     }
     const validated = validateQuestionDraft({ ...nextQuestion, id: generatedId }, generatedId)
     if (!validated.ok) {
-      return { ok: false, error: validated.issues[0]?.message ?? '题目内容校验未通过' }
+      return { ok: false, error: validated.issues[0]?.message ?? 'Nội dung câu hỏi không hợp lệ' }
     }
     const res = await this.commit({ type: 'ADD_QUESTION', bankId, question: validated.question })
-    if (!res.ok) return { ok: false, error: '新增题目失败，请重试' }
+    if (!res.ok) return { ok: false, error: 'Không thêm được câu, hãy thử lại' }
     const updatedBank = res.view.snapshot.custom.find((b) => b.id === bankId)
     const saved = updatedBank?.questions[updatedBank.questions.length - 1]
     return { ok: true, question: saved ?? validated.question }
@@ -992,17 +992,17 @@ export class BankStore {
     disabled: boolean,
   ): Promise<{ ok: boolean; error?: string }> {
     if ((BUILTIN_BANK_IDS as readonly string[]).includes(bankId)) {
-      return { ok: false, error: '内置演示题库为只读，无法屏蔽题目' }
+      return { ok: false, error: 'Không thể tắt câu trong bộ đề có sẵn' }
     }
     const target = this.view.snapshot.custom.find((b) => b.id === bankId)
-    if (!target) return { ok: false, error: '目标自定义题库不存在' }
+    if (!target) return { ok: false, error: 'Bộ câu hỏi tự tạo không tồn tại' }
     const existingQ = target.questions.find((q) => q.id === questionId)
-    if (!existingQ) return { ok: false, error: '目标题目不存在' }
+    if (!existingQ) return { ok: false, error: 'Không tìm thấy câu hỏi' }
     if (disabled && !existingQ.disabled && activeQuestionsOf(target).length <= 4) {
-      return { ok: false, error: '至少保留 4 道启用题，无法继续屏蔽' }
+      return { ok: false, error: 'Cần giữ ít nhất 4 câu đang bật' }
     }
     const res = await this.commit({ type: 'TOGGLE_QUESTION_DISABLED', bankId, questionId, disabled })
-    return res.ok ? { ok: true } : { ok: false, error: '更新题目状态失败，请重试' }
+    return res.ok ? { ok: true } : { ok: false, error: 'Không cập nhật được trạng thái câu, hãy thử lại' }
   }
 
   async renameUncategorizedToCategory(
@@ -1011,12 +1011,12 @@ export class BankStore {
     const check = validateCategoryName(newName)
     if (!check.ok) return { ok: false, error: check.error }
     const uncatCount = this.view.snapshot.custom.filter((b) => !b.category).length
-    if (uncatCount === 0) return { ok: false, error: '当前没有未分类题库' }
+    if (uncatCount === 0) return { ok: false, error: 'Không có bộ câu hỏi chưa phân loại' }
     const existing = sanitizeCategories(this.view.snapshot.categories, this.view.snapshot.custom)
     const matched = findCategoryCaseInsensitive(existing, check.name)
     const targetCategory = matched ?? check.name
     const res = await this.commit({ type: 'RENAME_UNCATEGORIZED', newName: check.name })
-    if (!res.ok) return { ok: false, error: '归类未分类题库失败，请重试' }
+    if (!res.ok) return { ok: false, error: 'Không chuyển được bộ câu hỏi, hãy thử lại' }
     return { ok: true, targetCategory, movedCount: uncatCount, merged: Boolean(matched) }
   }
 
@@ -1038,7 +1038,7 @@ export class BankStore {
     }
     const res = await this.commit({ type: 'RESTORE_BACKUP', backup: backupData, mode })
     if (!res.ok) {
-      return { ok: false, importedBanks: 0, renamedBanks: 0, totalCategories: 0, error: '恢复备份失败，请检查备份文件' }
+      return { ok: false, importedBanks: 0, renamedBanks: 0, totalCategories: 0, error: 'Không khôi phục được dữ liệu, hãy kiểm tra bản sao lưu' }
     }
     const nextSnapshot = res.view.snapshot
     return {

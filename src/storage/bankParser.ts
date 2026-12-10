@@ -279,7 +279,7 @@ function parseAnswer(raw: string, options: Options):
     const token = (letterMatch[1] ?? letterMatch[2])!
     const idx = token === 'A' ? 0 : token === 'B' ? 1 : token === 'C' ? 2 : 3
     const cleanedNote = trimmed !== CHOICE_LABELS[idx]
-      ? `已自动清洗答案「${trimmed}」→ ${CHOICE_LABELS[idx]}`
+      ? `Đã tự chuẩn hóa đáp án «${trimmed}» → ${CHOICE_LABELS[idx]}`
       : null
     return { ok: true, index: idx as Choice, cleanedNote }
   }
@@ -291,10 +291,10 @@ function parseAnswer(raw: string, options: Options):
   }
   if (matches.length === 1) {
     const idx = matches[0]!
-    return { ok: true, index: idx, cleanedNote: `答案原文自动映射 → ${CHOICE_LABELS[idx]}` }
+    return { ok: true, index: idx, cleanedNote: `Đã đối chiếu nội dung đáp án → ${CHOICE_LABELS[idx]}` }
   }
   if (matches.length > 1) {
-    return { ok: false, code: 'AMBIGUOUS_ANSWER', message: `答案「${trimmed}」与多个选项文本重复，存在歧义` }
+    return { ok: false, code: 'AMBIGUOUS_ANSWER', message: `Đáp án «${trimmed}» trùng nội dung nhiều phương án, không xác định được đáp án đúng` }
   }
 
   // Priority 3: Fallback 1-4 positional index only when exact option text did not match
@@ -302,10 +302,10 @@ function parseAnswer(raw: string, options: Options):
   if (digitMatch) {
     const token = (digitMatch[1] ?? digitMatch[2])!
     const idx = (Number(token) - 1) as Choice
-    return { ok: true, index: idx, cleanedNote: `已自动清洗答案「${trimmed}」→ ${CHOICE_LABELS[idx]}` }
+    return { ok: true, index: idx, cleanedNote: `Đã tự chuẩn hóa đáp án «${trimmed}» → ${CHOICE_LABELS[idx]}` }
   }
 
-  return { ok: false, code: 'INVALID_ANSWER', message: `答案「${trimmed}」不在 A–D / 1–4 且未匹配任一选项` }
+  return { ok: false, code: 'INVALID_ANSWER', message: `Đáp án «${trimmed}» không thuộc A–D / 1–4 và không khớp phương án nào` }
 }
 
 function decodeText(bytes: ArrayBuffer): { text: string; encoding: string } | null {
@@ -382,7 +382,7 @@ function parseCsvRecords(text: string): { ok: true; rows: ParsedCsvRow[] } | { o
   }
 
   if (inQuotes) {
-    return { ok: false, message: `CSV 存在未闭合的双引号（起始于第 ${quoteStartLine} 行），请检查引号配对` }
+    return { ok: false, message: `CSV có dấu ngoặc kép chưa đóng (từ dòng ${quoteStartLine}). Hãy kiểm tra.` }
   }
 
   if (field.length > 0 || cells.length > 0) {
@@ -400,11 +400,11 @@ type NormalizedRawRow = {
 
 function finalizeRows(
   rows: readonly NormalizedRawRow[],
-  labelPrefix: '行' | '项',
+  labelPrefix: 'dòng' | 'mục',
   extra?: { suggestedName?: string; sheetName?: string },
 ): ImportReport {
   if (rows.length > MAX_DATA_ROWS) {
-    return { ok: false, code: 'FILE_LIMIT', message: `题目记录数 (${rows.length}) 超过上限 (${MAX_DATA_ROWS})` }
+    return { ok: false, code: 'FILE_LIMIT', message: `Số câu (${rows.length}) vượt giới hạn (${MAX_DATA_ROWS})` }
   }
   const valid: Question[] = []
   const errors: RowIssue[] = []
@@ -414,7 +414,7 @@ function finalizeRows(
 
   for (let idx = 0; idx < rows.length; idx++) {
     const row = rows[idx]!
-    const loc = `第 ${row.source.line} ${labelPrefix}`
+    const loc = `${labelPrefix} ${row.source.line}: `
     const rowIssues: RowIssue[] = []
     const textValues: Partial<Record<ImportField, string>> = {}
     let hadTrimClean = false
@@ -431,7 +431,7 @@ function finalizeRows(
           source: row.source,
           field,
           code: 'FORMULA',
-          message: `${loc}「${FIELD_LABELS[field]}」包含公式，请改为纯文本`,
+          message: `${loc}${FIELD_LABELS[field]} chứa công thức. Hãy dùng văn bản thuần.`,
         })
         textValues[field] = ''
         continue
@@ -453,7 +453,7 @@ function finalizeRows(
           source: row.source,
           field,
           code: 'FORMULA',
-          message: `${loc}「${FIELD_LABELS[field]}」以 "=" 开头（禁止公式内容），请改为纯文本`,
+          message: `${loc}${FIELD_LABELS[field]} bắt đầu bằng "=". Không chấp nhận công thức, hãy dùng văn bản.`,
         })
         textValues[field] = ''
         continue
@@ -467,7 +467,7 @@ function finalizeRows(
           source: row.source,
           field,
           code: 'MISSING',
-          message: `${loc}缺少「${FIELD_LABELS[field]}」`,
+          message: `${loc}Thiếu ${FIELD_LABELS[field]}`,
         })
       }
     }
@@ -479,7 +479,7 @@ function finalizeRows(
         source: row.source,
         field: 'difficulty',
         code: 'DIFFICULTY',
-        message: `${loc}难度「${difficultyRaw}」非法（仅支持 简单/中等/困难 或 easy/normal/hard）`,
+        message: `${loc}Độ khó «${difficultyRaw}» không hợp lệ (dễ/trung bình/khó hoặc easy/normal/hard)`,
       })
     }
 
@@ -513,7 +513,7 @@ function finalizeRows(
         source: row.source,
         field: null,
         code: 'DUPLICATE_OPTION',
-        message: `${loc}存在重复选项文本，请确保 4 个选项互不相同`,
+        message: `${loc}Các phương án bị trùng; cần 4 phương án khác nhau`,
       })
     }
 
@@ -523,7 +523,7 @@ function finalizeRows(
       previewRows.push({
         source: row.source,
         status: 'error',
-        stem: textValues.question || '（题目为空）',
+        stem: textValues.question || '(Chưa có câu hỏi)',
         answerDisplay: textValues.answer || '—',
         note: rowIssues.map((issue) => issue.message).join('；'),
       })
@@ -552,7 +552,7 @@ function finalizeRows(
       stem,
       answerDisplay: `${CHOICE_LABELS[answerIdx]} (${options[answerIdx]})`,
       note: answerCleanNote
-        ?? (hadTrimClean ? '已自动清理首尾空格' : (question.tag ? `校验通过 · 标签：${question.tag}` : '校验通过')),
+        ?? (hadTrimClean ? 'Đã bỏ khoảng trắng thừa' : (question.tag ? `Hợp lệ · Chủ đề: ${question.tag}` : 'Hợp lệ')),
     })
   }
 
@@ -577,7 +577,7 @@ function mapHeaders(headers: readonly string[]): { ok: true; map: Map<number, Im
     const field = HEADER_ALIASES.get(key)
     if (!field) continue
     if (seen.has(field)) {
-      return { ok: false, message: `表头存在重复映射列：「${FIELD_LABELS[field]}」` }
+      return { ok: false, message: `Tiêu đề cột bị trùng: ${FIELD_LABELS[field]}` }
     }
     seen.add(field)
     map.set(i, field)
@@ -586,7 +586,7 @@ function mapHeaders(headers: readonly string[]): { ok: true; map: Map<number, Im
   if (missing.length > 0) {
     return {
       ok: false,
-      message: `表头缺少必填列：${missing.map((field) => FIELD_LABELS[field]).join('、')}`,
+      message: `Thiếu cột bắt buộc: ${missing.map((field) => FIELD_LABELS[field]).join(', ')}`,
     }
   }
   return { ok: true, map }
@@ -594,12 +594,12 @@ function mapHeaders(headers: readonly string[]): { ok: true; map: Map<number, Im
 
 function parseCsvBytes(bytes: ArrayBuffer): ImportReport {
   const decoded = decodeText(bytes)
-  if (!decoded) return { ok: false, code: 'ENCODING', message: '无法解码 CSV 文本编码（仅支持 UTF-8 或 GB18030）' }
+  if (!decoded) return { ok: false, code: 'ENCODING', message: 'Không đọc được mã hóa CSV (hỗ trợ UTF-8 hoặc GB18030)' }
   const parsedCsv = parseCsvRecords(decoded.text)
   if (!parsedCsv.ok) return { ok: false, code: 'READ', message: parsedCsv.message }
   const records = parsedCsv.rows
   const headerIndex = records.findIndex((record) => record.cells.some((cell) => cleanEdge(cell).length > 0))
-  if (headerIndex === -1) return { ok: false, code: 'HEADER', message: 'CSV 文件为空，未检测到有效表头' }
+  if (headerIndex === -1) return { ok: false, code: 'HEADER', message: 'CSV trống hoặc không có tiêu đề cột hợp lệ' }
 
   const headerMap = mapHeaders(records[headerIndex]!.cells)
   if (!headerMap.ok) return { ok: false, code: 'HEADER', message: headerMap.message }
@@ -615,13 +615,13 @@ function parseCsvBytes(bytes: ArrayBuffer): ImportReport {
     }
     normalizedRows.push({ source: { line: rec.line }, values })
   }
-  return finalizeRows(normalizedRows, '行')
+  return finalizeRows(normalizedRows, 'dòng')
 }
 
 function convertMicroCell(cell: MicroXlsxCell | undefined): CellValue | null {
   if (!cell) return null
   if (cell.kind === 'formula') return { kind: 'formula' }
-  if (cell.kind === 'error') return { kind: 'error', reason: '包含 Excel 错误值' }
+  if (cell.kind === 'error') return { kind: 'error', reason: 'Ô chứa giá trị lỗi Excel' }
   return { kind: 'text', value: cell.value }
 }
 
@@ -633,19 +633,19 @@ async function parseXlsxBytes(bytes: ArrayBuffer): Promise<ImportReport> {
     if (err instanceof MicroXlsxError) {
       return { ok: false, code: err.code, message: err.message }
     }
-    return { ok: false, code: 'READ', message: '无法解析 XLSX 工作簿，文件可能已损坏' }
+    return { ok: false, code: 'READ', message: 'Không đọc được XLSX; tệp có thể bị hỏng' }
   }
 
   const sheetName = sheet.sheetName || 'Sheet1'
   if (sheet.rows.length === 0 || sheet.maxCol < 0) {
-    return { ok: false, code: 'HEADER', message: `工作表「${sheetName}」为空` }
+    return { ok: false, code: 'HEADER', message: `Trang tính «${sheetName}» trống` }
   }
   if (sheet.maxRow - sheet.minRow > MAX_DATA_ROWS + 50) {
-    return { ok: false, code: 'FILE_LIMIT', message: `工作表行数超过安全上限 (${MAX_DATA_ROWS})` }
+    return { ok: false, code: 'FILE_LIMIT', message: `Số dòng vượt giới hạn an toàn (${MAX_DATA_ROWS})` }
   }
   const colSpan = sheet.maxCol - sheet.minCol + 1
   if (colSpan > MAX_DATA_COLS) {
-    return { ok: false, code: 'FILE_LIMIT', message: `工作表列数 (${colSpan}) 超过安全上限 (${MAX_DATA_COLS})` }
+    return { ok: false, code: 'FILE_LIMIT', message: `Số cột (${colSpan}) vượt giới hạn an toàn (${MAX_DATA_COLS})` }
   }
 
   let headerRowIdx = -1
@@ -667,7 +667,7 @@ async function parseXlsxBytes(bytes: ArrayBuffer): Promise<ImportReport> {
     }
   }
   if (headerRowIdx === -1) {
-    return { ok: false, code: 'HEADER', message: `工作表「${sheetName}」未检测到表头` }
+    return { ok: false, code: 'HEADER', message: `Trang tính «${sheetName}» không có tiêu đề cột` }
   }
 
   const headerMap = mapHeaders(headerCells)
@@ -693,17 +693,17 @@ async function parseXlsxBytes(bytes: ArrayBuffer): Promise<ImportReport> {
     normalizedRows.push({ source: { line: row.rowNumber, sheet: sheetName }, values })
   }
 
-  return finalizeRows(normalizedRows, '行', { sheetName })
+  return finalizeRows(normalizedRows, 'dòng', { sheetName })
 }
 
 function parseJsonBytes(bytes: ArrayBuffer): ImportReport {
   const decoded = decodeText(bytes)
-  if (!decoded) return { ok: false, code: 'ENCODING', message: 'JSON 文件编码无效（需要 UTF-8）' }
+  if (!decoded) return { ok: false, code: 'ENCODING', message: 'JSON phải được mã hóa UTF-8' }
   let parsed: unknown
   try {
     parsed = JSON.parse(decoded.text)
   } catch {
-    return { ok: false, code: 'READ', message: 'JSON 语法错误，请检查括号与逗号格式' }
+    return { ok: false, code: 'READ', message: 'JSON sai cú pháp; kiểm tra dấu ngoặc và dấu phẩy' }
   }
 
   let list: unknown[]
@@ -717,17 +717,17 @@ function parseJsonBytes(bytes: ArrayBuffer): ImportReport {
       suggestedName = cleanEdge(container.name)
     }
   } else {
-    return { ok: false, code: 'HEADER', message: 'JSON 根节点需为题目数组，或包含 questions 数组的对象' }
+    return { ok: false, code: 'HEADER', message: 'JSON phải là mảng câu hỏi hoặc đối tượng chứa mảng questions' }
   }
 
-  if (list.length === 0) return { ok: false, code: 'HEADER', message: 'JSON 题目数组为空' }
+  if (list.length === 0) return { ok: false, code: 'HEADER', message: 'Mảng câu hỏi JSON trống' }
 
   const normalizedRows: NormalizedRawRow[] = []
   for (let i = 0; i < list.length; i++) {
     const item = list[i]
     const values: Partial<Record<ImportField, CellValue>> = {}
     if (!item || typeof item !== 'object' || Array.isArray(item)) {
-      values.question = { kind: 'error', reason: '题目项不是合法 JSON 对象' }
+      values.question = { kind: 'error', reason: 'Mục câu hỏi không phải đối tượng JSON hợp lệ' }
       normalizedRows.push({ source: { line: i + 1 }, values })
       continue
     }
@@ -752,13 +752,13 @@ function parseJsonBytes(bytes: ArrayBuffer): ImportReport {
       } else if (typeof rawVal === 'number' && Number.isFinite(rawVal)) {
         values[field] = { kind: 'text', value: String(rawVal) }
       } else {
-        values[field] = { kind: 'error', reason: '字段值类型需为文本' }
+        values[field] = { kind: 'error', reason: 'Giá trị phải là văn bản' }
       }
     }
     normalizedRows.push({ source: { line: i + 1 }, values })
   }
 
-  return finalizeRows(normalizedRows, '项', { suggestedName })
+  return finalizeRows(normalizedRows, 'mục', { suggestedName })
 }
 
 export function detectFormat(filename: string): BankFormat | null {
@@ -771,24 +771,24 @@ export function detectFormat(filename: string): BankFormat | null {
 
 export async function parseBankBytes(format: BankFormat, bytes: ArrayBuffer): Promise<ImportReport> {
   if (bytes.byteLength === 0) {
-    return { ok: false, code: 'READ', message: '文件为空（0 字节），请选择包含题目的文件' }
+    return { ok: false, code: 'READ', message: 'Tệp trống (0 byte). Hãy chọn tệp chứa câu hỏi.' }
   }
   if (bytes.byteLength > MAX_FILE_BYTES) {
-    return { ok: false, code: 'FILE_LIMIT', message: '文件大小超过 16 MiB 上限' }
+    return { ok: false, code: 'FILE_LIMIT', message: 'Kích thước tệp vượt giới hạn 16 MiB' }
   }
   if (format === 'csv') return parseCsvBytes(bytes)
   if (format === 'xlsx') return parseXlsxBytes(bytes)
   if (format === 'json') return parseJsonBytes(bytes)
-  return { ok: false, code: 'FORMAT', message: '不支持的文件格式（仅支持 .xlsx / .csv / .json）' }
+  return { ok: false, code: 'FORMAT', message: 'Định dạng không hỗ trợ (chỉ .xlsx / .csv / .json)' }
 }
 
-const TEMPLATE_HEADERS = ['题目', '选项A', '选项B', '选项C', '选项D', '答案', '朗读文本', '音标', '标签', '难度', '解析'] as const
+const TEMPLATE_HEADERS = ['Câu hỏi', 'Đáp án A', 'Đáp án B', 'Đáp án C', 'Đáp án D', 'Đáp án đúng', 'Nội dung đọc', 'Phiên âm', 'Chủ đề', 'Độ khó', 'Giải thích'] as const
 const TEMPLATE_ROWS: readonly (readonly string[])[] = [
-  ['accelerate', '加速；促进', '减速；放慢', '庆祝；赞美', '积累；收集', 'A', 'accelerate', '/əkˈseləreɪt/', '核心动词', '困难', 'accelerate 表示“加速、促进”。'],
-  ['9 + 8 = ?', '16', '17', '18', '15', 'B', '', '', '20以内加法', '简单', '9 + 8 = 17，凑十法：9 + 1 + 7 = 17。'],
-  ['“春眠不觉晓”的下一句是？', '处处闻啼鸟', '夜来风雨声', '花落知多少', '低头思故乡', 'A', '', '', '唐诗名句', '简单', '出自孟浩然《春晓》。'],
-  ['光在真空中的传播速度约为？', '340 米/秒', '3 万千米/秒', '30 万千米/秒', '150 万千米/秒', 'C', '', '', '光学基础', '中等', '真空光速约 3×10⁵ km/s。'],
-  ['声音不能在以下哪种介质中传播？', '空气', '淡水', '钢铁', '真空', '真空', '', '', '声学原理', '简单', '声音传播需要介质，支持直接填写正确选项原文。'],
+  ['What is 7 + 5?', '11', '12', '13', '15', 'B', 'What is seven plus five?', '', 'English · Addition', 'Dễ', '7 cộng 5 bằng 12.'],
+  ['9 + 8 = ?', '16', '17', '18', '15', 'B', '', '', 'Cộng trong phạm vi 20', 'Dễ', '9 + 8 = 17.'],
+  ['7 × 8 = ?', '56', '54', '48', '64', 'A', '', '', 'Bảng nhân', 'Dễ', '7 nhân 8 bằng 56.'],
+  ['24 : 6 = ?', '3', '5', '4', '6', 'C', '', '', 'Bảng chia', 'Trung bình', '24 chia 6 bằng 4.'],
+  ['Triangle nghĩa là gì?', 'Hình tròn', 'Hình vuông', 'Hình chữ nhật', 'Hình tam giác', 'Hình tam giác', 'Triangle', '', 'English · Shapes', 'Dễ', 'Triangle là hình tam giác.'],
 ]
 
 function escapeCsvCell(value: string): string {
@@ -802,17 +802,17 @@ export function generateCsvTemplateString(): string {
 }
 
 export function sanitizeSheetName(name: string): string {
-  return name.replace(/[:\\/?*[\]]/g, '_').trim().slice(0, 28) || '导出题库'
+  return name.replace(/[:\\/?*[\]]/g, '_').trim().slice(0, 28) || 'Bộ câu hỏi'
 }
 
 export async function generateXlsxTemplateBytes(): Promise<Uint8Array> {
-  return writeXlsxBytes('标准题库模板', [TEMPLATE_HEADERS, ...TEMPLATE_ROWS])
+  return writeXlsxBytes('Mau de Toan 3', [TEMPLATE_HEADERS, ...TEMPLATE_ROWS])
 }
 
 const DIFFICULTY_CSV_LABELS: Readonly<Record<Difficulty, string>> = {
-  easy: '简单',
-  normal: '中等',
-  hard: '困难',
+  easy: 'Dễ',
+  normal: 'Trung bình',
+  hard: 'Khó',
 }
 
 export function exportBankCsvString(bank: BankSnapshot, onlyEnabled = true): string {
@@ -944,31 +944,31 @@ export function exportFullBackupJsonString(
 
 export function parseFullBackupBytes(bytes: ArrayBuffer): BackupParseResult {
   if (bytes.byteLength === 0) {
-    return { ok: false, code: 'READ', message: '备份文件为空（0 字节），请选择有效的全量备份 .json 文件' }
+    return { ok: false, code: 'READ', message: 'Bản sao lưu trống. Hãy chọn tệp .json hợp lệ.' }
   }
   if (bytes.byteLength > MAX_FILE_BYTES) {
-    return { ok: false, code: 'FILE_LIMIT', message: '备份文件超过 16 MiB 安全上限' }
+    return { ok: false, code: 'FILE_LIMIT', message: 'Bản sao lưu vượt giới hạn 16 MiB' }
   }
   const decoded = decodeText(bytes)
   if (!decoded) {
-    return { ok: false, code: 'ENCODING', message: '备份文件编码无效（需为 UTF-8 JSON）' }
+    return { ok: false, code: 'ENCODING', message: 'Bản sao lưu phải là JSON UTF-8' }
   }
   let parsed: unknown
   try {
     parsed = JSON.parse(decoded.text)
   } catch {
-    return { ok: false, code: 'READ', message: '备份文件 JSON 语法错误，无法解析' }
+    return { ok: false, code: 'READ', message: 'Bản sao lưu JSON sai cú pháp' }
   }
 
   if (Array.isArray(parsed)) {
     return {
       ok: false,
       code: 'SINGLE_BANK',
-      message: '这是单套题库文件，请点击「+ 导入新题库」导入',
+      message: 'Đây là tệp một bộ câu hỏi. Hãy chọn + Nhập bộ câu hỏi mới.',
     }
   }
   if (!parsed || typeof parsed !== 'object') {
-    return { ok: false, code: 'SCHEMA', message: '备份文件格式无效（根节点必须为 JSON 对象）' }
+    return { ok: false, code: 'SCHEMA', message: 'Bản sao lưu không hợp lệ; cần đối tượng JSON' }
   }
 
   const record = parsed as Record<string, unknown>
@@ -976,7 +976,7 @@ export function parseFullBackupBytes(bytes: ArrayBuffer): BackupParseResult {
     return {
       ok: false,
       code: 'SINGLE_BANK',
-      message: '这是单套题库文件，请点击「+ 导入新题库」导入',
+      message: 'Đây là tệp một bộ câu hỏi. Hãy chọn + Nhập bộ câu hỏi mới.',
     }
   }
 
@@ -984,7 +984,7 @@ export function parseFullBackupBytes(bytes: ArrayBuffer): BackupParseResult {
     return {
       ok: false,
       code: 'SCHEMA',
-      message: '不是有效的《智刃对决》全量备份文件（缺少 quiz-clash-backup 标识或 schemaVersion !== 1）',
+      message: 'Bản sao lưu Quiz Clash không hợp lệ (thiếu quiz-clash-backup hoặc schemaVersion không bằng 1)',
     }
   }
 
@@ -1092,14 +1092,14 @@ export function parseFullBackupBytes(bytes: ArrayBuffer): BackupParseResult {
     return {
       ok: false,
       code: 'SCHEMA',
-      message: '备份文件中未检测到有效的自定义题库（每套题库至少需包含 4 道合法启用题）',
+      message: 'Không tìm thấy bộ câu hỏi tự tạo hợp lệ (mỗi bộ cần ít nhất 4 câu đang bật)',
     }
   }
   if (custom.length === 0 && categories.length === 0) {
     return {
       ok: false,
       code: 'EMPTY',
-      message: '该备份文件不包含任何自定义题库或分类',
+      message: 'Bản sao lưu không chứa bộ câu hỏi tự tạo hoặc danh mục',
     }
   }
 

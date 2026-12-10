@@ -171,14 +171,14 @@ export function validateQuestionDraft(input: QuestionDraftInput, fallbackId = 'q
       issues.push({
         field,
         code: 'FORMULA',
-        message: `「${FIELD_LABELS[field]}」不能以 "=" 开头（禁止公式内容），请改为纯文本`,
+        message: `${FIELD_LABELS[field]} không được bắt đầu bằng "=". Hãy nhập văn bản thuần, không dùng công thức.`,
       })
     }
     cleaned[field as Exclude<ImportField, 'answer'>] = val
   }
 
   if (!cleaned.question) {
-    issues.push({ field: 'question', code: 'MISSING', message: '题干不能为空' })
+    issues.push({ field: 'question', code: 'MISSING', message: 'Nội dung câu hỏi không được để trống' })
   }
 
   const optFields: readonly ImportField[] = ['optionA', 'optionB', 'optionC', 'optionD']
@@ -191,7 +191,7 @@ export function validateQuestionDraft(input: QuestionDraftInput, fallbackId = 'q
   for (let i = 0; i < 4; i++) {
     if (!options[i]) {
       const field = optFields[i]!
-      issues.push({ field, code: 'MISSING', message: `${FIELD_LABELS[field]}不能为空` })
+      issues.push({ field, code: 'MISSING', message: `${FIELD_LABELS[field]} không được để trống` })
     }
   }
   if (options.every((opt) => opt.length > 0) && new Set(options).size !== 4) {
@@ -207,7 +207,7 @@ export function validateQuestionDraft(input: QuestionDraftInput, fallbackId = 'q
     issues.push({
       field: 'difficulty',
       code: 'DIFFICULTY',
-      message: `难度「${cleaned.difficulty}」非法（仅支持 简单 / 中等 / 困难）`,
+      message: `Độ khó «${cleaned.difficulty}» không hợp lệ (chọn dễ / trung bình / khó hoặc easy / normal / hard)`,
     })
   }
 
