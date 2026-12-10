@@ -1,6 +1,9 @@
 // Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import type { CSSProperties, FocusEvent, PointerEvent } from 'react'
+import duelEmblem from '../assets/menu/duel.webp'
+import practiceEmblem from '../assets/menu/practice.webp'
+import booksEmblem from '../assets/menu/books.webp'
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { OpenSourceModal } from '../components/OpenSourceModal'
 import { ArcadeIcon } from '../components/ui/ArcadeIcon'
@@ -493,53 +496,20 @@ export function HomePage({
       </section>
 
       <section className="home-modes" aria-label="Chọn chế độ">
-        <button type="button" className="mode-card mode-card-pvp" onClick={onStartPvp}>
-          <div className="mode-card-left">
-            <span className="mode-icon mode-icon-pvp" aria-hidden="true">
-              <ArcadeIcon name="pvp-swords" size={26} />
-            </span>
-            <div className="mode-card-text">
-              <div className="mode-title-row">
-                <h2>Hai bạn thi đấu</h2>
-                <span className="mode-badge mode-badge-pvp">Đề xuất · PVP</span>
-              </div>
-              <p>Bộ câu hỏi riêng · Cảm ứng và bàn phím</p>
+        {[
+          { id: 'pvp', title: 'Đấu hai người', detail: 'Hai bạn cùng chơi', art: duelEmblem, action: onStartPvp },
+          { id: 'pve', title: 'Luyện tập với AI', detail: 'Chọn một trong 3 mức', art: practiceEmblem, action: onStartPve },
+          { id: 'bank', title: 'Quản lý câu hỏi', detail: bankBadgeText, art: booksEmblem, action: onOpenBankManager },
+        ].map(({ id, title, detail, art, action }) => (
+          <button key={id} type="button" className={`mode-card mode-card-${id}`} onClick={action}>
+            <img className="mode-emblem" src={art} alt="" />
+            <div className="mode-copy">
+              <h2>{title}</h2>
+              <p>{detail}</p>
             </div>
-          </div>
-          <span className="mode-cta mode-cta-pvp">Đấu hai người →</span>
-        </button>
-
-        <button type="button" className="mode-card mode-card-pve" onClick={onStartPve}>
-          <div className="mode-card-left">
-            <span className="mode-icon mode-icon-pve" aria-hidden="true">
-              <ArcadeIcon name="pve-bot" size={26} />
-            </span>
-            <div className="mode-card-text">
-              <div className="mode-title-row">
-                <h2>Luyện tập với AI</h2>
-                <span className="mode-badge mode-badge-pve">3 mức AI</span>
-              </div>
-              <p>AI suy nghĩ như người chơi · Cảnh báo đầy năng lượng</p>
-            </div>
-          </div>
-          <span className="mode-cta mode-cta-pve">Luyện tập ngay →</span>
-        </button>
-
-        <button type="button" className="mode-card mode-card-bank" onClick={onOpenBankManager}>
-          <div className="mode-card-left">
-            <span className="mode-icon mode-icon-bank" aria-hidden="true">
-              <ArcadeIcon name="bank-books" size={26} />
-            </span>
-            <div className="mode-card-text">
-              <div className="mode-title-row">
-                <h2>Quản lý câu hỏi</h2>
-                <span className="mode-badge mode-badge-bank">{bankBadgeText}</span>
-              </div>
-              <p>Nhập và kiểm tra Excel / CSV / JSON</p>
-            </div>
-          </div>
-          <span className="mode-cta mode-cta-bank">Quản lý câu hỏi →</span>
-        </button>
+            <span className="mode-arrow" aria-hidden="true">›</span>
+          </button>
+        ))}
       </section>
 
       <footer className="home-footer">
