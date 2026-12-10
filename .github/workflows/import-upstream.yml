@@ -1,0 +1,38 @@
+name: Import Quiz Clash source
+on:
+  push:
+    paths:
+      - '.github/workflows/import-upstream.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout destination
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Import pinned source without executing upstream code
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f src/App.tsx; then
+            echo "Source already imported; refusing to overwrite existing changes."
+            exit 0
+          fi
+          git clone --no-checkout https://github.com/kbtime/zhiren-quiz-clash.git "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" checkout --detach ca7d330db527e6497b1fda76e7961fd60500af78
+          mkdir -p upstream-original
+          cp "$RUNNER_TEMP/upstream/README.md" upstream-original/README.md
+          if test -d "$RUNNER_TEMP/upstream/.github"; then
+            cp -a "$RUNNER_TEMP/upstream/.github" upstream-original/github-workflows
+          fi
+          rsync -a --exclude='.git' --exclude='.github' --exclude='README.md' "$RUNNER_TEMP/upstream/" ./
+          python3 scripts/localize-vi.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit -m "Import Quiz Clash v1.14.2 and apply partial Vietnamese UI localization"
+          git push origin HEAD:main
