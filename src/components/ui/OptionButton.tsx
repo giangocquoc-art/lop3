@@ -6,9 +6,9 @@ import { onPress } from './press'
 
 export type OptionState = 'ready' | 'correct' | 'wrong' | 'solution' | 'locked'
 const note: Partial<Record<OptionState, { icon: ArcadeIconName; label: string }>> = {
-  correct: { icon: 'check', label: '命中' },
-  wrong: { icon: 'close', label: '选错' },
-  solution: { icon: 'check', label: '正解' },
+  correct: { icon: 'check', label: 'Đúng rồi!' },
+  wrong: { icon: 'close', label: 'Chưa đúng' },
+  solution: { icon: 'check', label: 'Đáp án đúng' },
 }
 
 export function OptionButton({ hotkey, option, state, enabled, choose }: {

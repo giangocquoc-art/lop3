@@ -22,11 +22,11 @@ function avgSpeedText(responseTicks: number, answered: number): string {
 }
 
 function formatWrongBookText(side: Side, label: string, bankName: string, wrong: readonly WrongQuestion[]): string {
-  const header = `【Quiz Clash · ${side} ${label} Ôn tập câu sai】（Bộ câu hỏi：${bankName}，không trùng ${wrong.length} 题）`
+  const header = `【Quiz Clash · ${side} ${label} Ôn tập câu sai】 (Bộ câu hỏi: ${bankName}, không trùng ${wrong.length} câu)`
   const lines = wrong.map((item, idx) => {
     const picked = item.selected.map((s) => `${s.text}${s.count > 1 ? ` ×${s.count}` : ''}`).join(' / ')
-    const extra = [item.tag ? `Nhãn：${item.tag}` : '', item.explanation ? `Giải thích：${item.explanation}` : ''].filter(Boolean).join('；')
-    return `${idx + 1}. ${item.stem}（错 ${item.count} 次）\n   Đáp án đã chọn：${picked}\n   Đáp án đúng：${item.correctText}${extra ? `\n   ${extra}` : ''}`
+    const extra = [item.tag ? `Nhãn: ${item.tag}` : '', item.explanation ? `Giải thích: ${item.explanation}` : ''].filter(Boolean).join('；')
+    return `${idx + 1}. ${item.stem} (Sai ${item.count} lần)\n   Đáp án đã chọn: ${picked}\n   Đáp án đúng: ${item.correctText}${extra ? `\n   ${extra}` : ''}`
   })
   return [header, ...lines].join('\n\n')
 }
@@ -194,7 +194,7 @@ export function ResultPage({
           <div className="result-hero-meta">
             <ArcadeBadge variant={winnerSide ? 'gold' : 'slate'}>
               {winnerSide
-                ? <><ArcadeIcon name="trophy" size={16} /> {winnerSide}{mode === 'PVE' && winnerSide === 'P2' ? ' (AI)' : ''} 获胜 · {result.reason === 'KO' ? 'Kết thúc bằng tuyệt chiêu / KO' : 'Phân định khi hết giờ'}</>
+                ? <><ArcadeIcon name="trophy" size={16} /> {winnerSide}{mode === 'PVE' && winnerSide === 'P2' ? ' (AI)' : ''} thắng · {result.reason === 'KO' ? 'Kết thúc bằng tuyệt chiêu / KO' : 'Phân định khi hết giờ'}</>
                 : <><ArcadeIcon name="draw-clash" size={16} /> Ngang tài · Hòa</>}
             </ArcadeBadge>
             <h1 className="result-stamp">{heroStamp}</h1>
@@ -207,7 +207,7 @@ export function ResultPage({
                 <ArcadeBadge variant="crimson">Tổng tỷ số BO3 {result.wins.P1} : {result.wins.P2}</ArcadeBadge>
                 {result.rounds.map((r) => (
                   <span key={r.round} className="round-pill">
-                    R{r.round}: {r.winner === 'DRAW' ? '平' : r.winner}
+                    R{r.round}: {r.winner === 'DRAW' ? 'Hòa' : r.winner}
                   </span>
                 ))}
               </div>
@@ -223,13 +223,13 @@ export function ResultPage({
         <div className="result-stats-card">
           <div className="stats-header">
             <span className="stats-side-p1">
-              ● P1 · {CHARACTERS[p1.characterId].name}{result.winner === 'P1' ? ' (胜)' : ''}
+              ● P1 · {CHARACTERS[p1.characterId].name}{result.winner === 'P1' ? ' (Thắng)' : ''}
               <small>{p1.bankName} · {(p1.damageTenths / 10).toFixed(1)}x</small>
             </span>
             <span className="stats-center-title">So sánh kết quả trận đấu · MATCH STATS</span>
             <span className="stats-side-p2">
               <small>{p2.bankName} · {(p2.damageTenths / 10).toFixed(1)}x</small>
-              {mode === 'PVE' ? 'AI' : 'P2'} · {CHARACTERS[p2.characterId].name}{result.winner === 'P2' ? ' (胜)' : ''} ●
+              {mode === 'PVE' ? 'AI' : 'P2'} · {CHARACTERS[p2.characterId].name}{result.winner === 'P2' ? ' (Thắng)' : ''} ●
             </span>
           </div>
 
@@ -240,9 +240,9 @@ export function ResultPage({
               <strong>{p2.hp} HP</strong>
             </div>
             <div className="stats-row">
-              <strong>{p1.answered} 题（对 {p1.correct}）</strong>
+              <strong>{p1.answered} câu (đúng {p1.correct})</strong>
               <span>Tổng số câu / số câu đúng</span>
-              <strong>{p2.answered} 题（对 {p2.correct}）</strong>
+              <strong>{p2.answered} câu (đúng {p2.correct})</strong>
             </div>
             <div className="stats-row">
               <strong className="stat-accent-green">{accuracyText(p1.correct, p1.answered)}</strong>
@@ -260,15 +260,15 @@ export function ResultPage({
               <strong className="stat-accent-gold">× {p2.maxCombo} Combo</strong>
             </div>
             <div className="stats-row">
-              <strong>{p1.ults} 次</strong>
+              <strong>{p1.ults} lần</strong>
               <span>Số lần tung tuyệt chiêu</span>
-              <strong>{p2.ults} 次</strong>
+              <strong>{p2.ults} lần</strong>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="wrongbook-section" aria-label="本局Ôn tập câu sai">
+      <section className="wrongbook-section" aria-label="Ôn tập câu sai của trận này">
         <div className="wrongbook-toolbar">
           <h2>Ôn tập câu sai <span>WRONG ANSWER REVIEW</span></h2>
           <div className="wrongbook-tabs" role="tablist" aria-label="Lọc câu sai theo người chơi">
@@ -300,10 +300,10 @@ export function ResultPage({
                   <h3>
                     {sideLabel} Ôn tập câu sai · {charInfo.name}
                     <ArcadeBadge variant={fighter.wrong.length ? 'crimson' : 'emerald'}>
-                      {fighter.wrong.length ? `${fighter.wrong.length} 道không trùngCâu sai（共错 ${totalMistakes} 次）` : '0 Câu sai'}
+                      {fighter.wrong.length ? `${fighter.wrong.length} câu sai khác nhau (sai tổng cộng ${totalMistakes} lần)` : '0 Câu sai'}
                     </ArcadeBadge>
                   </h3>
-                  <p>Bộ câu hỏi đã dùng：{fighter.bankName}（Câu trùng đã được gộp）</p>
+                  <p>Bộ câu hỏi đã dùng: {fighter.bankName} (Câu trùng đã được gộp)</p>
                 </div>
                 {fighter.wrong.length > 0 && (
                   <button type="button" className="copy-wrong-btn" onClick={() => void handleCopy(side)}>
@@ -315,7 +315,7 @@ export function ResultPage({
 
               {fallbackCopy?.side === side && (
                 <div className="fallback-copy-box">
-                  <small>Trình duyệt chưa cấp quyền clipboard, vui lòng chọn và sao chép thủ công：</small>
+                  <small>Trình duyệt chưa cấp quyền clipboard, vui lòng chọn và sao chép thủ công: </small>
                   <textarea readOnly value={fallbackCopy.text} rows={4} onFocus={(e) => e.currentTarget.select()} />
                 </div>
               )}
@@ -325,7 +325,7 @@ export function ResultPage({
                   <span className="perfect-icon" aria-hidden="true"><ArcadeIcon name="perfect-crown" size={30} /></span>
                   <div>
                     <strong>Không có câu sai · Xuất sắc!</strong>
-                    <p>{fighter.answered > 0 ? `共作答 ${fighter.answered} 题全部命中，保持这份手感！` : 'Trận này không ghi nhận câu sai.'}</p>
+                    <p>{fighter.answered > 0 ? `Đã trả lời ${fighter.answered} câu, đều đúng. Giỏi lắm!` : 'Trận này không ghi nhận câu sai.'}</p>
                   </div>
                 </div>
               ) : (
@@ -355,18 +355,18 @@ export function ResultPage({
                             ><ArcadeIcon name="volume-on" size={14} /> EN</button>
                           )}
                           {item.tag && <ArcadeBadge variant="slate">{item.tag}</ArcadeBadge>}
-                          <ArcadeBadge variant="crimson">错 {item.count} 次</ArcadeBadge>
+                          <ArcadeBadge variant="crimson">Sai {item.count} lần</ArcadeBadge>
                         </div>
                       </div>
                       <div className="wrong-compare">
                         <div className="wrong-picked">
-                          <span>Đáp án bạn đã chọn：</span>
+                          <span>Đáp án bạn đã chọn: </span>
                           <strong>
                             {item.selected.map((s) => `${s.text}${s.count > 1 ? ` (×${s.count})` : ''}`).join('、')}
                           </strong>
                         </div>
                         <div className="wrong-correct">
-                          <span><ArcadeIcon name="check" size={14} /> Đáp án đúng：</span>
+                          <span><ArcadeIcon name="check" size={14} /> Đáp án đúng: </span>
                           <strong>{item.correctText}</strong>
                         </div>
                       </div>
@@ -400,7 +400,7 @@ export function ResultPage({
         className="secondary-button"
         aria-disabled={!secondaryGuardOpen || undefined}
         onClick={() => { if (secondaryGuardOpen) onBackLobby() }}
-      ><ArcadeIcon name="settings" size={16} /> Về phòng chuẩn bị（Đổi nhân vật / câu hỏi）</button>
+      ><ArcadeIcon name="settings" size={16} /> Về phòng chuẩn bị (Đổi nhân vật / câu hỏi)</button>
       <button
         type="button"
         className="secondary-button"

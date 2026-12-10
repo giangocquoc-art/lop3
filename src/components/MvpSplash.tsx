@@ -192,10 +192,10 @@ export function MvpSplash({
       role="region"
       aria-label={
         variant === 'VICTORY'
-          ? `MVP 胜者结算特写：${winnerChar?.name ?? ''}`
+          ? `Vinh danh người thắng MVP: ${winnerChar?.name ?? ''}`
           : variant === 'DEFEAT'
-            ? 'PVE 惜败结算过场'
-            : 'Hòa结算过场'
+            ? 'Kết quả thử thách AI'
+            : 'Kết quả hòa'
       }
       data-variant={variant}
       data-stage={stage}
@@ -253,7 +253,7 @@ export function MvpSplash({
             <div className="mvp-splash-lockup">
               <div className="mvp-splash-top-badges">
                 <ArcadeBadge variant="gold" className="mvp-splash-pill mvp-splash-pill-win">
-                  <ArcadeIcon name="trophy" size={16} /> {winnerSide} WIN · {result.reason === 'KO' ? 'K.O. 终结' : 'TIME OVER 判定'}
+                  <ArcadeIcon name="trophy" size={16} /> {winnerSide} WIN · {result.reason === 'KO' ? 'Kết thúc K.O.' : 'Phân định khi hết giờ'}
                 </ArcadeBadge>
                 {result.matchFormat === 'BO3' && (
                   <ArcadeBadge variant="crimson" className="mvp-splash-pill">
@@ -264,7 +264,7 @@ export function MvpSplash({
                   01 / CRIMSON DISTRICT
                 </ArcadeBadge>
                 <span className="mvp-splash-meta-chip">
-                  用时 {durationSec}s · Còn {winner.hp} HP
+                  Thời gian {durationSec}s · Còn {winner.hp} HP
                 </span>
               </div>
 
@@ -272,7 +272,7 @@ export function MvpSplash({
                 <span className="mvp-splash-kicker-big">MVP</span>
                 <div className="mvp-splash-title-stack">
                   <span className="mvp-splash-victory-word">· VICTORY</span>
-                  <span className="mvp-splash-sub-zh">智 刃 胜 者 特 写</span>
+                  <span className="mvp-splash-sub-zh">VINH DANH NGƯỜI THẮNG</span>
                 </div>
               </div>
 
@@ -288,7 +288,7 @@ export function MvpSplash({
               </div>
 
               {medals.length > 0 && (
-                <div className="mvp-splash-medals" data-count={medals.length} aria-label="本局高光勋章">
+                <div className="mvp-splash-medals" data-count={medals.length} aria-label="Thành tích nổi bật">
                   {medals.map((medal, index) => (
                     <div
                       key={medal.id}
@@ -309,9 +309,9 @@ export function MvpSplash({
               )}
 
               <p className="mvp-splash-context">
-                出战Bộ câu hỏi：{winner.bankName}（{(winner.damageTenths / 10).toFixed(1)}x Hệ số）
+                Bộ câu hỏi đã dùng: {winner.bankName} ({(winner.damageTenths / 10).toFixed(1)}x Hệ số)
                 <span className="mvp-context-sep" aria-hidden="true">｜</span>
-                对手：{opponentTag} {loserChar.name}（{loser.bankName} · {(loser.damageTenths / 10).toFixed(1)}x）
+                Đối thủ: {opponentTag} {loserChar.name} ({loser.bankName} · {(loser.damageTenths / 10).toFixed(1)}x)
               </p>
             </div>
           </div>
@@ -335,7 +335,7 @@ export function MvpSplash({
             <div className="mvp-splash-lockup mvp-splash-lockup-defeat">
               <div className="mvp-splash-top-badges">
                 <ArcadeBadge variant="slate" className="mvp-splash-pill">
-                  PVE {AI_PRESETS[aiDifficulty].shortLabel}挑战 · 惜败
+                  PVE {AI_PRESETS[aiDifficulty].shortLabel}Thử thách · Chưa thắng
                 </ArcadeBadge>
                 {result.matchFormat === 'BO3' && (
                   <ArcadeBadge variant="crimson" className="mvp-splash-pill">
@@ -343,18 +343,18 @@ export function MvpSplash({
                   </ArcadeBadge>
                 )}
                 <span className="mvp-splash-meta-chip">
-                  用时 {durationSec}s · AI Còn {p2.hp} HP
+                  Thời gian {durationSec}s · AI Còn {p2.hp} HP
                 </span>
               </div>
 
               <div className="mvp-splash-title-row mvp-splash-defeat-head">
                 <h1 className="mvp-splash-defeat-title">DEFEAT</h1>
-                <p className="mvp-splash-defeat-sub">再战一局 · 绝地反击</p>
+                <p className="mvp-splash-defeat-sub">Thử lại · Cố gắng hơn nhé!</p>
                 <p className="mvp-splash-defeat-note">{defeatNote}</p>
               </div>
 
               {medals.length > 0 && (
-                <div className="mvp-splash-medals mvp-splash-medals-defeat" data-count={medals.length} aria-label="本局亮点数据">
+                <div className="mvp-splash-medals mvp-splash-medals-defeat" data-count={medals.length} aria-label="Kết quả nổi bật">
                   {medals.map((medal, index) => (
                     <div
                       key={medal.id}
@@ -375,9 +375,9 @@ export function MvpSplash({
               )}
 
               <p className="mvp-splash-context">
-                我方：{p1Char.name}（命中率 {formatAccuracyLabel(p1.correct, p1.answered)}）
+                Bạn: {p1Char.name} (Tỷ lệ đúng {formatAccuracyLabel(p1.correct, p1.answered)})
                 <span className="mvp-context-sep" aria-hidden="true">｜</span>
-                AI 对手：{p2Char.name}（{AI_PRESETS[aiDifficulty].shortLabel} · Còn {p2.hp} HP）
+                AI Đối thủ: {p2Char.name} ({AI_PRESETS[aiDifficulty].shortLabel} · Còn {p2.hp} HP)
               </p>
             </div>
           </div>
@@ -413,10 +413,10 @@ export function MvpSplash({
 
               <div className="mvp-splash-draw-title-wrap">
                 <h1 className="mvp-splash-draw-title">DRAW</h1>
-                <p className="mvp-splash-draw-sub">势 均 力 敌</p>
+                <p className="mvp-splash-draw-sub">NGANG TÀI NGANG SỨC</p>
               </div>
 
-              <div className="mvp-splash-draw-compare" aria-label="双方Máu与命中率对比">
+              <div className="mvp-splash-draw-compare" aria-label="So sánh máu và tỷ lệ đúng hai bên">
                 <div className="mvp-draw-compare-row">
                   <span className="mvp-draw-side-p1">P1 {p1AccLabel} · {p1.hp} HP</span>
                   <strong className="mvp-draw-vs">VS</strong>
@@ -458,7 +458,7 @@ export function MvpSplash({
           data-visible={skipReady}
           aria-hidden={!skipReady}
         >
-          <span>点击任意处或按 [Space / Enter / Esc] 跳过</span>
+          <span>Bấm màn hình hoặc [Space / Enter / Esc] để bỏ qua</span>
           <span className="mvp-skip-arrow" aria-hidden="true">→</span>
         </div>
       </div>

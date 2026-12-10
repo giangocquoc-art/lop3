@@ -44,10 +44,10 @@ export function UltGaugeButton({
       <span className="ult-name">
         <ArcadeIcon name="warning" size="1.15em" className="ult-slot-icon" />
         <span className="ult-name-text">
-          {warnSec ? `AI 必杀预警 · ${warnSec} 后释放「${skill}」` : `AI 必杀就绪！即将释放 · ${skill}`}
+          {warnSec ? `AI sắp tung tuyệt chiêu · ${warnSec} nữa sẽ tung 「${skill}」` : `AI đã sẵn sàng tung chiêu! · ${skill}`}
         </span>
       </span>
-      <span className="ult-damage ult-damage-warn">破盾 {damage} 伤</span>
+      <span className="ult-damage ult-damage-warn">Phá khiên {damage} sát thương</span>
     </button>
   }
   const canCast = full && enabled && !isAi
@@ -60,11 +60,11 @@ export function UltGaugeButton({
       <span className="ult-name-text">
         {full && !isAi
           ? (timedWindow
-            ? `必杀窗口 ${windowSec} [${hotkey}] · ${skill}`
-            : `[${hotkey}] 释放必杀 · ${skill}`)
-          : (isAi ? 'AI · ' : '') + skill + ' · 充能 ' + charge + '/' + RULES.chargeMax}
+            ? `Thời gian tung chiêu ${windowSec} [${hotkey}] · ${skill}`
+            : `[${hotkey}] Tung tuyệt chiêu · ${skill}`)
+          : (isAi ? 'AI · ' : '') + skill + ' · Năng lượng ' + charge + '/' + RULES.chargeMax}
       </span>
     </span>
-    {canCast ? <span className="ult-damage">破盾 {damage} 伤</span> : <EnergySegments charge={charge} />}
+    {canCast ? <span className="ult-damage">Phá khiên {damage} sát thương</span> : <EnergySegments charge={charge} />}
   </button>
 }

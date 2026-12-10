@@ -90,28 +90,28 @@ export const UltBurstOrb = memo(function UltBurstOrb({
     : totalMs > 0 || (isAiWarning && remainingMs > 0)
       ? `${(Math.max(0, remainingMs) / 1000).toFixed(1)}s`
       : isAiWarning
-        ? '预警'
+        ? 'Cảnh báo'
         : 'MAX'
 
   const primaryLabel = isAiWarning
-    ? 'AI 必杀'
+    ? 'AI Tuyệt chiêu'
     : isExpiring
-      ? '已消散'
+      ? 'Đã hết'
       : isUrgent
-        ? '快点!'
-        : '必杀'
+        ? 'Nhanh nào!'
+        : 'Tuyệt chiêu'
 
   const captionContent = isAiWarning
-    ? <><ArcadeIcon name="warning" size={13} /><span>AI 危险预警 · 不可点</span></>
+    ? <><ArcadeIcon name="warning" size={13} /><span>AI sắp tung chiêu · Không bấm</span></>
     : isExpiring
-      ? <span>能量消散 · 归零重充</span>
-      : <><ArcadeIcon name="bolt" size={13} /><span>拍击释放 · {skill}</span></>
+      ? <span>Hết năng lượng · Tích lại từ đầu</span>
+      : <><ArcadeIcon name="bolt" size={13} /><span>Bấm để tung chiêu · {skill}</span></>
 
   const ariaLabel = isAiWarning
-    ? `AI 必杀危险预警，${timeText} 后释放 ${skill}`
+    ? `AI sắp tung tuyệt chiêu, ${timeText} nữa sẽ tung ${skill}`
     : isExpiring
-      ? `${side} 必杀窗口已超时消散`
-      : `${side} 释放必杀 ${skill}，剩余 ${timeText}，快捷键 ${hotkey}`
+      ? `${side} Đã hết thời gian tung chiêu`
+      : `${side} Tung tuyệt chiêu ${skill}, còn ${timeText}, phím ${hotkey}`
 
   const style = {
     '--orb-fighter': characterColor,

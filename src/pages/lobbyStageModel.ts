@@ -36,8 +36,8 @@ export interface MultiplierPreset {
 }
 
 export const LOBBY_MULTIPLIER_PRESETS: readonly MultiplierPreset[] = [
-  { id: '13-8', label: '1.3x vs 0.8x', note: '~1.5倍', p1Tenths: 13, p2Tenths: 8 },
-  { id: '17-7', label: '1.7x vs 0.7x', note: '~2倍', p1Tenths: 17, p2Tenths: 7 },
+  { id: '13-8', label: '1.3x vs 0.8x', note: '~1.5 lần', p1Tenths: 13, p2Tenths: 8 },
+  { id: '17-7', label: '1.7x vs 0.7x', note: '~2 lần', p1Tenths: 17, p2Tenths: 7 },
   { id: '10-10', label: '1.0x vs 1.0x', note: 'Mức cân bằng', p1Tenths: 10, p2Tenths: 10 },
 ] as const
 
@@ -129,7 +129,7 @@ export function formatMultiplierInfo(tenths: number, side: Side): MultiplierDisp
       formatted,
       isDefault: true,
       badgeText: 'Sát thương chuẩn',
-      hintText: side === 'P1' ? 'Mặc địnhMức cân bằng · 跨级可点Tùy chỉnh微调' : 'Điều chỉnh độc lập từ 0,5x đến 2,0x',
+      hintText: side === 'P1' ? 'Mức cân bằng mặc định · Có thể tùy chỉnh' : 'Điều chỉnh độc lập từ 0,5x đến 2,0x',
       popoverBadge: `${formatted} · Sát thương chuẩn`,
     }
   }
@@ -139,7 +139,7 @@ export function formatMultiplierInfo(tenths: number, side: Side): MultiplierDisp
       formatted,
       isDefault: false,
       badgeText: `+${pct}% Sát thương`,
-      hintText: `跨级补偿 +${pct}% · 适合长题/高年级`,
+      hintText: `Hỗ trợ câu khó +${pct}% · phù hợp câu dài`,
       popoverBadge: `${formatted} · +${pct}% Sát thương`,
     }
   }
@@ -148,35 +148,35 @@ export function formatMultiplierInfo(tenths: number, side: Side): MultiplierDisp
     formatted,
     isDefault: false,
     badgeText: `-${pct}% Sát thương`,
-    hintText: `平衡微调 -${pct}% · 适合极速口算`,
+    hintText: `Điều chỉnh cân bằng -${pct}% · phù hợp tính nhẩm nhanh`,
     popoverBadge: `${formatted} · -${pct}% Sát thương`,
   }
 }
 
 export function formatAudioSummary(audio: AudioPreference): { shortText: string; detailText: string } {
   const detailText = [
-    `BGM ${audio.bgm ? '开' : '关'}`,
-    `Âm thanh ${audio.sfx ? '开' : '关'}`,
-    `播报 ${audio.voice ? '开' : '关'}`,
-    `Đọc tiếng Anh ${audio.en ? '开' : '关'}`,
-    `Tự động đọc ${audio.autoRead ? '开' : '关'}`,
+    `BGM ${audio.bgm ? 'Bật' : 'Tắt'}`,
+    `Âm thanh ${audio.sfx ? 'Bật' : 'Tắt'}`,
+    `Giọng thông báo ${audio.voice ? 'Bật' : 'Tắt'}`,
+    `Đọc tiếng Anh ${audio.en ? 'Bật' : 'Tắt'}`,
+    `Tự động đọc ${audio.autoRead ? 'Bật' : 'Tắt'}`,
   ].join(' · ')
 
   const coreOn = Number(audio.bgm) + Number(audio.sfx) + Number(audio.voice) + Number(audio.en)
   if (coreOn === 4 && !audio.autoRead) {
-    return { shortText: '开', detailText }
+    return { shortText: 'Bật', detailText }
   }
   if (coreOn === 4 && audio.autoRead) {
-    return { shortText: '开 · Tự động đọc', detailText }
+    return { shortText: 'Bật · Tự động đọc', detailText }
   }
   if (coreOn === 0 && !audio.autoRead) {
-    return { shortText: '全关', detailText }
+    return { shortText: 'Tắt hết', detailText }
   }
   if (coreOn === 0 && audio.autoRead) {
-    return { shortText: '仅Tự động đọc', detailText }
+    return { shortText: 'Chỉ tự động đọc', detailText }
   }
   return {
-    shortText: `${coreOn}/4 开${audio.autoRead ? ' · Tự động đọc' : ''}`,
+    shortText: `${coreOn}/4 bật${audio.autoRead ? ' · Tự động đọc' : ''}`,
     detailText,
   }
 }
@@ -205,17 +205,17 @@ export function analyzeCustomRules(
     items.push(`Thời lượng ${rules.roundMs === null ? 'Đấu không giới hạn' : `${rules.roundMs / 1000}s`}`)
   }
   if (rules.questionMs !== defaults.questionMs) {
-    items.push(`Thời gian mỗi câu ${rules.questionMs === null ? '关' : `${rules.questionMs / 1000}s`}`)
+    items.push(`Thời gian mỗi câu ${rules.questionMs === null ? 'Tắt' : `${rules.questionMs / 1000}s`}`)
   }
   if (rules.mistakeHeal !== defaults.mistakeHeal) {
     items.push(`Hồi máu khi đối thủ sai ${rules.mistakeHeal === 0 ? 'Đóng' : `+${rules.mistakeHeal} HP`}`)
   }
 
-  if (audio.bgm !== DEFAULT_LOBBY_AUDIO.bgm) items.push(`BGM ${audio.bgm ? '开' : '关'}`)
-  if (audio.sfx !== DEFAULT_LOBBY_AUDIO.sfx) items.push(`Âm thanh arcade ${audio.sfx ? '开' : '关'}`)
-  if (audio.voice !== DEFAULT_LOBBY_AUDIO.voice) items.push(`Giọng thông báo ${audio.voice ? '开' : '关'}`)
-  if (audio.en !== DEFAULT_LOBBY_AUDIO.en) items.push(`Đọc tiếng Anh ${audio.en ? '开' : '关'}`)
-  if (audio.autoRead !== DEFAULT_LOBBY_AUDIO.autoRead) items.push(`Tự đọc tiếng Anh ${audio.autoRead ? '开' : '关'}`)
+  if (audio.bgm !== DEFAULT_LOBBY_AUDIO.bgm) items.push(`BGM ${audio.bgm ? 'Bật' : 'Tắt'}`)
+  if (audio.sfx !== DEFAULT_LOBBY_AUDIO.sfx) items.push(`Âm thanh arcade ${audio.sfx ? 'Bật' : 'Tắt'}`)
+  if (audio.voice !== DEFAULT_LOBBY_AUDIO.voice) items.push(`Giọng thông báo ${audio.voice ? 'Bật' : 'Tắt'}`)
+  if (audio.en !== DEFAULT_LOBBY_AUDIO.en) items.push(`Đọc tiếng Anh ${audio.en ? 'Bật' : 'Tắt'}`)
+  if (audio.autoRead !== DEFAULT_LOBBY_AUDIO.autoRead) items.push(`Tự đọc tiếng Anh ${audio.autoRead ? 'Bật' : 'Tắt'}`)
 
   const customCount = items.length
   if (customCount === 0) {
@@ -231,14 +231,14 @@ export function analyzeCustomRules(
       customCount,
       hasCustom: true,
       items,
-      summaryText: `Đã tùy chỉnh ${customCount} 项：${items.join(' · ')}`,
+      summaryText: `Đã tùy chỉnh ${customCount} mục: ${items.join(' · ')}`,
     }
   }
   return {
     customCount,
     hasCustom: true,
     items,
-    summaryText: `Đã tùy chỉnh ${customCount} 项`,
+    summaryText: `Đã tùy chỉnh ${customCount} mục`,
   }
 }
 

@@ -42,65 +42,65 @@ const GUIDE_SECTIONS: readonly GuideSectionDef[] = [
   {
     id: 'quickstart',
     num: '01',
-    navLabel: '快速上手（在线 / 离线）',
+    navLabel: 'Bắt đầu (online / offline)',
     icon: 'bolt',
-    title: '01. 快速上手：两种运行方式与 3 步开战',
-    desc: '无需注册账号、无需安装客户端，联网或完全断网均可 10 秒进入课堂 / 亲子对决。',
+    title: '01. Bắt đầu chơi trong 3 bước',
+    desc: 'Không cần tài khoản hay ứng dụng. Chơi trên lớp hoặc tại nhà, online hoặc offline.',
   },
   {
     id: 'home',
     num: '02',
-    navLabel: '首页功能与顶栏控制',
+    navLabel: 'Trang chủ và thanh công cụ',
     icon: 'home',
-    title: '02. 首页功能总览与顶栏控制',
-    desc: '首页融合 6 位角色动态展示舞台、顶部快捷控制栏与底部三大核心入口，以及本次新增的「使用指南」直达入口。',
+    title: '02. Trang chủ và các nút điều khiển',
+    desc: 'Trang chủ có 6 nhân vật, thanh công cụ, ba chế độ chính và hướng dẫn.',
   },
   {
     id: 'lobby',
     num: '03',
-    navLabel: '备战大厅：选角与规则',
+    navLabel: 'Phòng chuẩn bị: nhân vật và luật',
     icon: 'shield',
-    title: '03. 备战大厅：选角、跨级题库与赛制规则',
-    desc: '进入 PVP 或 PVE 备战大厅后，自动播放专属电音放克选角 BGM；左上角大号「返回首页」一键回退。',
+    title: '03. Chọn nhân vật, câu hỏi và luật đấu',
+    desc: 'Vào phòng PVP hoặc PVE để chọn nhân vật. Bấm Về trang chủ để quay lại.',
   },
   {
     id: 'battle',
     num: '04',
-    navLabel: '对战机制与双端操作',
+    navLabel: 'Luật đấu và điều khiển',
     icon: 'pvp-swords',
-    title: '04. 对战机制、双端操作与赛后复盘',
-    desc: '所有题目随机洗牌发牌，答对出招、答错受罚、满能必杀，兼顾键盘极速连击与大屏多点触控。',
+    title: '04. Luật đấu, thao tác và ôn câu sai',
+    desc: 'Câu hỏi xáo ngẫu nhiên. Đúng thì ra đòn, sai thì tạm khóa. Đủ năng lượng để tung chiêu. Hỗ trợ bàn phím và cảm ứng.',
   },
   {
     id: 'pve-ai',
     num: '05',
-    navLabel: 'PVE 拟人 AI 深度详解',
+    navLabel: 'Hướng dẫn đấu với AI',
     icon: 'pve-bot',
-    title: '05. PVE 拟人博弈 AI 深度详解（v1.13.0）',
-    desc: 'AI 严格公平不偷看玩家实时按键，具备题目阅读感知、战局心态切换、破盾必杀战术与有界节奏响应。',
+    title: '05. Cơ chế đấu với AI',
+    desc: 'AI có tốc độ suy nghĩ và độ khó khác nhau, không đọc phím của người chơi trước khi trả lời.',
   },
   {
     id: 'banks',
     num: '06',
-    navLabel: '题库管理、编辑与备份',
+    navLabel: 'Quản lý, sửa và sao lưu câu hỏi',
     icon: 'bank-books',
-    title: '06. 题库管理中心全攻略（导入、编辑与备份迁移）',
+    title: '06. Nhập, sửa và sao lưu bộ câu hỏi',
     desc: `内置 ${BUILTIN_BANK_COUNT} 套 ${BUILTIN_QUESTION_TOTAL} 题演示题库，同时支持无限导入自有学科题库、分类整理与跨设备一键迁移。`,
   },
   {
     id: 'ai-skill',
     num: '07',
-    navLabel: 'AI 一键出题 Skill 指南',
+    navLabel: 'Hướng dẫn công cụ AI tạo câu hỏi',
     icon: 'sparkle',
-    title: '07. AI 一键出题指南（quiz-clash-bank-builder Skill）',
+    title: '07. Công cụ AI tạo bộ câu hỏi',
     desc: '不需要手动敲表格！把课本笔记、Word、PDF、PPT 或单词表丢给你的 AI 助手，30 秒生成 100% 过检题库。',
   },
   {
     id: 'faq',
     num: '08',
-    navLabel: '常见问题与开源协议',
+    navLabel: 'Câu hỏi thường gặp và giấy phép',
     icon: 'bulb',
-    title: '08. 常见问题（FAQ）、官方入口与开源协议',
+    title: '08. FAQ, liên kết chính thức và giấy phép',
     desc: '排查教室大屏高频问题，查看国内高速下载通道与 CC BY-NC-SA 4.0 版权边界。',
   },
 ]
@@ -115,12 +115,12 @@ const GUIDE_FIGHTER_IDS: readonly CharacterId[] = [
 ]
 
 const RULE_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [
-  ['赛制模式', 'BO1（一局胜负） / BO3（三局两胜）', 'BO1', '课堂快节奏轮换用 BO1；亲子深度决战用 BO3'],
-  ['初始血量', '600 / 800 / 1000 / 1500 HP', '1000 HP', '想 1 分钟速决选 600；想多刷几轮题选 1500'],
-  ['单局时长', '60s / 90s / 120s / 不限时', '90s', '课堂计时赛选 60–90s；低年级练题选不限时'],
-  ['单题限时', '关闭 / 15s / 20s', '关闭', '开启后超时自动判跳过并断连击，防止卡题拖延'],
-  ['答错回血', '关闭(0) / +50 / +65 / +80 / +100 HP', '+65 HP', '一方答错时对手回血，强化“求稳不乱蒙”的策略'],
-  ['AI 难度（仅 PVE）', '新手 / 进阶 / 宗师', '进阶', '随时在右侧 AI 卡片顶部 3 档胶囊一键切换'],
+  ['Thể thức', 'BO1（一局胜负） / BO3（三局两胜）', 'BO1', '课堂快节奏轮换用 BO1；亲子深度决战用 BO3'],
+  ['Máu ban đầu', '600 / 800 / 1000 / 1500 HP', '1000 HP', '想 1 分钟速决选 600；想多刷几轮题选 1500'],
+  ['Thời lượng mỗi trận', '60s / 90s / 120s / 不限时', '90s', '课堂计时赛选 60–90s；低年级练题选不限时'],
+  ['Thời gian mỗi câu', 'Đóng / 15s / 20s', 'Đóng', '开启后超时自动判跳过并断连击，防止卡题拖延'],
+  ['Hồi máu khi đối phương sai', 'Đóng(0) / +50 / +65 / +80 / +100 HP', '+65 HP', '一方答错时对手回血，强化“求稳不乱蒙”的策略'],
+  ['Độ khó AI (chỉ PVE)', '新手 / 进阶 / 宗师', '进阶', '随时在右侧 AI 卡片顶部 3 档胶囊一键切换'],
 ]
 
 const DIFFICULTY_ROWS: ReadonlyArray<readonly [AiDifficulty, string, string, string]> = [
@@ -340,28 +340,28 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <span>系统完整操作手册 · 在线版 &amp; 离线解压版</span>
             </span>
             <h2 id="guide-modal-title" className="guide-modal-title">
-              《智刃对决 · QUIZ CLASH》系统使用指南（v{__APP_VERSION__}）
+              《智刃对决 · QUIZ CLASH》系统Hướng dẫn（v{__APP_VERSION__}）
             </h2>
           </div>
           <button
             type="button"
             className="guide-close-btn modal-close-pill"
-            aria-label="关闭使用指南"
+            aria-label="ĐóngHướng dẫn"
             onClick={onClose}
           >
             <ArcadeIcon name="close" size={16} />
-            <span>关闭</span>
+            <span>Đóng</span>
           </button>
         </header>
 
         <div className="guide-modal-body">
-          <aside className="guide-toc" aria-label="使用指南目录">
+          <aside className="guide-toc" aria-label="Hướng dẫn目录">
             <div className="guide-toc-brand">
               <span className="guide-toc-mark" aria-hidden="true">
                 <ArcadeIcon name="book-open" size={22} />
               </span>
               <div>
-                <strong>使用指南</strong>
+                <strong>Hướng dẫn</strong>
                 <span>QUIZ CLASH · v{__APP_VERSION__}</span>
               </div>
             </div>
@@ -455,7 +455,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 <span>系统完整操作手册 · 适用 v{__APP_VERSION__} 在线版 &amp; 离线解压版</span>
               </span>
               <h1>
-                《智刃对决 <span>· QUIZ CLASH</span>》使用指南
+                《智刃对决 <span>· QUIZ CLASH</span>》Hướng dẫn
               </h1>
               <p className="guide-hero-desc">
                 一款<strong>纯前端、零后端、断网即玩</strong>的全学科跨级答题格斗网页游戏。专为教室希沃触控大屏、家庭亲子同屏 PK 与电脑单机闯关设计：支持左右独立题库、手动伤害平衡、6 位专属斗士、拟人博弈 AI 与自定义 Excel / CSV / JSON 题库导入。
@@ -492,7 +492,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                     下载 <code>quiz-clash-offline-latest.zip</code>，解压后直接双击 <strong><code>智刃对决-直接双击打开.html</code></strong>（全资源单文件内联，0 外网请求，兼容老旧希沃大屏 Chrome 80+）。
                   </p>
                   <p className="guide-muted">
-                    压缩包顶层另附 <strong><code>使用指南.html</code></strong>，可双击查看图文版完整手册；也可在游戏首页右上角点击「使用指南」随时打开。
+                    压缩包顶层另附 <strong><code>Hướng dẫn.html</code></strong>，可双击查看图文版完整手册；也可在游戏首页右上角点击「Hướng dẫn」随时打开。
                   </p>
                 </article>
               </div>
@@ -539,9 +539,9 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>使用指南</strong>（顶栏 / 底栏）</td>
+                      <td><strong>Hướng dẫn</strong>（顶栏 / 底栏）</td>
                       <td>随时打开本手册，8 大模块图文速查，在线版与 <code>file://</code> 离线版均可使用</td>
-                      <td>按 <code>Esc</code>、点击遮罩或顶栏「返回 / 关闭」都能退出</td>
+                      <td>按 <code>Esc</code>、点击遮罩或顶栏「返回 / Đóng」都能退出</td>
                     </tr>
                     <tr>
                       <td><strong>开源 &amp; 离线版</strong>（顶栏）</td>
@@ -577,7 +577,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 </table>
               </div>
               <p className="guide-muted">
-                6 位斗士舞台与底部 3 张模式卡是首页主视觉：本次仅新增顶栏醒目「使用指南」按钮与底栏快捷入口，绝不挤压舞台与模式卡；1280×720 与 1920×1080 均保持单行不换行。
+                6 位斗士舞台与底部 3 张模式卡是首页主视觉：本次仅新增顶栏醒目「Hướng dẫn」按钮与底栏快捷入口，绝不挤压舞台与模式卡；1280×720 与 1920×1080 均保持单行不换行。
               </p>
             </section>
 
@@ -676,7 +676,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 </article>
               </div>
               <div className="guide-callout guide-callout-tip">
-                <strong>触控大屏 / 平板操作：</strong>双方直接点击各自半屏的 4 个选项大按钮即可抢答，支持<strong>双人同时多点触控</strong>；必杀满能后直接点击舞台上方悬浮的发光必杀能量球即可引爆。按 <code>Esc</code> 或点击顶部中央<strong>「Ⅱ 暂停」</strong>可随时防偷看暂停、返回备战大厅或返回首页。
+                <strong>触控大屏 / 平板操作：</strong>双方直接点击各自半屏的 4 个选项大按钮即可抢答，支持<strong>双人同时多点触控</strong>；必杀满能后直接点击舞台上方悬浮的发光必杀能量球即可引爆。按 <code>Esc</code> 或点击顶部中央<strong>「Ⅱ 暂停」</strong>可随时防偷看暂停、返回备战大厅或Về trang chủ。
               </div>
 
               <h3>核心战斗规则与数值</h3>
@@ -767,7 +767,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <p>
                 <strong>内置 {BUILTIN_BANK_COUNT} 套演示题库：</strong>
                 <code>初一核心英语词汇</code>（35 题）、<code>小学一年级口算</code>（35 题）、<code>古诗词与语文常识</code>（35 题）、<code>生活百科与趣味科学</code>（35 题）。
-                大屏退出时，工作台<strong>左上角「← 返回」与右上角「关闭 ×」</strong>均可一键返回。
+                大屏退出时，工作台<strong>左上角「← 返回」与右上角「Đóng ×」</strong>均可一键返回。
               </p>
 
               <h3>导入自定义题库（支持 .csv / .xlsx / .json）</h3>
@@ -923,7 +923,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   <tbody>
                     <tr><td><strong>在线正式版</strong></td><td><a href={OSS_ONLINE_URL} target="_blank" rel="noopener noreferrer">{OSS_ONLINE_URL}</a></td><td>打开即玩，自动同步最新版</td></tr>
                     <tr><td><strong>国内高速下载中心</strong></td><td><a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">{OSS_DOWNLOAD_CENTER_URL}</a></td><td>免翻墙高速下载离线解压包与源码包</td></tr>
-                    <tr><td><strong>离线解压包直链</strong></td><td><a href={OSS_OFFLINE_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">{OSS_OFFLINE_DOWNLOAD_URL}</a></td><td>下载最新离线 zip（含图文版《使用指南.html》）</td></tr>
+                    <tr><td><strong>离线解压包直链</strong></td><td><a href={OSS_OFFLINE_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">{OSS_OFFLINE_DOWNLOAD_URL}</a></td><td>下载最新离线 zip（含图文版《Hướng dẫn.html》）</td></tr>
                     <tr><td><strong>源码打包直链</strong></td><td><a href={OSS_SOURCE_ZIP_URL} target="_blank" rel="noopener noreferrer">{OSS_SOURCE_ZIP_URL}</a></td><td>下载主分支源码 zip</td></tr>
                     <tr><td><strong>AI 制题技能站</strong></td><td><a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></td><td>AI Agent 自动安装指南与技能压缩包</td></tr>
                     <tr><td><strong>GitHub 开源仓库</strong></td><td><a href={OSS_REPO_URL} target="_blank" rel="noopener noreferrer">{OSS_REPO_URL}</a></td><td>公开源码、Releases 与 Issue 交流</td></tr>
