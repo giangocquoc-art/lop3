@@ -329,8 +329,8 @@ export function LobbyPage({
   }
 
   const formatLabel = rules.matchFormat === 'BO3' ? 'Thắng 2 trong 3 hiệp' : 'Một hiệp'
-  const roundLabel = rules.roundMs === null ? 'Không giới hạn' : `${rules.roundMs / 1000}s`
-  const questionLabel = rules.questionMs === null ? 'Tắt' : `${rules.questionMs / 1000}s`
+  const roundLabel = rules.roundMs === null ? 'Không giới hạn' : `${rules.roundMs / 1000} giây`
+  const questionLabel = rules.questionMs === null ? 'Tắt' : `${rules.questionMs / 1000} giây`
   const healLabel = rules.mistakeHeal === 0 ? 'Tắt' : `+${rules.mistakeHeal} máu`
   const audioSummary = formatAudioSummary(audio)
   const rulesAnalysis = analyzeCustomRules(rules, audio)
@@ -448,7 +448,7 @@ export function LobbyPage({
                                 className={`lobby-ai-pill ${active ? 'active' : ''}`}
                                 data-ai-diff={pill.id}
                                 aria-pressed={active}
-                                title={`${preset.tagline} (khoảng ${(preset.thinkBaseMs / 1000).toFixed(1)}s · ${Math.round(preset.accuracy * 100)}% Tỷ lệ đúng)`}
+                                title={`${preset.tagline} (khoảng ${(preset.thinkBaseMs / 1000).toFixed(1)} giây · Tỷ lệ đúng ${Math.round(preset.accuracy * 100)}%)`}
                                 onClick={() => onUpdatePreferences((current) => ({ ...current, aiDifficulty: pill.id }))}
                               >
                                 {pill.label}

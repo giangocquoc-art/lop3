@@ -205,7 +205,7 @@ export function analyzeCustomRules(
     items.push(`Thời lượng ${rules.roundMs === null ? 'Đấu không giới hạn' : `${rules.roundMs / 1000} giây`}`)
   }
   if (rules.questionMs !== defaults.questionMs) {
-    items.push(`Thời gian mỗi câu ${rules.questionMs === null ? 'Tắt' : `${rules.questionMs / 1000}s`}`)
+    items.push(`Thời gian mỗi câu ${rules.questionMs === null ? 'Tắt' : `${rules.questionMs / 1000} giây`}`)
   }
   if (rules.mistakeHeal !== defaults.mistakeHeal) {
     items.push(`Hồi máu khi đối thủ sai ${rules.mistakeHeal === 0 ? 'Tắt' : `+${rules.mistakeHeal} máu`}`)
