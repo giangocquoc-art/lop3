@@ -1,0 +1,252 @@
+// Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import type { Pose } from '../data/characters'
+import type { CharacterId, Difficulty, Side } from '../engine/battleTypes'
+import type { AudioPreference, FightRulesPreference } from '../storage/bankStore'
+import { defaultRules } from '../storage/bankStore'
+import { shouldMirrorHomeFighter } from './homeStageModel'
+
+export const LOBBY_ATTACK_FLASH_MS = 500
+
+export const DEFAULT_LOBBY_AUDIO: Readonly<AudioPreference> = {
+  bgm: true,
+  sfx: true,
+  voice: true,
+  en: true,
+  autoRead: false,
+}
+
+export interface LobbyAiPill {
+  readonly id: Difficulty
+  readonly label: string
+}
+
+export const LOBBY_AI_PILLS: readonly LobbyAiPill[] = [
+  { id: 'easy', label: 'Tân thủ · Ổn định' },
+  { id: 'normal', label: 'Nâng cao · Cân bằng' },
+  { id: 'hard', label: 'Cao thủ · Áp lực cao' },
+] as const
+
+export interface MultiplierPreset {
+  readonly id: string
+  readonly label: string
+  readonly note: string
+  readonly p1Tenths: number
+  readonly p2Tenths: number
+}
+
+export const LOBBY_MULTIPLIER_PRESETS: readonly MultiplierPreset[] = [
+  { id: '13-8', label: '1.3x vs 0.8x', note: '~1.5倍', p1Tenths: 13, p2Tenths: 8 },
+  { id: '17-7', label: '1.7x vs 0.7x', note: '~2倍', p1Tenths: 17, p2Tenths: 7 },
+  { id: '10-10', label: '1.0x vs 1.0x', note: 'Mức cân bằng', p1Tenths: 10, p2Tenths: 10 },
+] as const
+
+/**
+ * Bench ordering per side so the 5 unselected fighters always form a balanced
+ * 3 (back row) + 2 (mid row) echelon matching the approved Lobby 2.0 layout.
+ */
+const P1_BENCH_ORDER: readonly CharacterId[] = ['ignis', 'aegis', 'gale', 'zero-x', 'spark', 'astra']
+const P2_BENCH_ORDER: readonly CharacterId[] = ['astra', 'aegis', 'ignis', 'gale', 'zero-x', 'spark']
+
+export interface LobbyBenchFormation {
+  readonly topRow: readonly CharacterId[]
+  readonly bottomRow: readonly CharacterId[]
+}
+
+export function getLobbyBenchFormation(side: Side, selectedId: CharacterId): LobbyBenchFormation {
+  const order = side === 'P1' ? P1_BENCH_ORDER : P2_BENCH_ORDER
+  const bench = order.filter((id) => id !== selectedId)
+  return {
+    topRow: bench.slice(0, 3),
+    bottomRow: bench.slice(3, 5),
+  }
+}
+
+export function shouldMirrorLobbyFighter(id: CharacterId, side: Side): boolean {
+  return shouldMirrorHomeFighter(id, side === 'P1' ? 'right' : 'left')
+}
+
+export interface SpriteCalibration {
+  readonly anchorY: number
+  readonly scaleCorrection: number
+}
+
+/**
+ * Foot baseline anchorY & scaleCorrection extracted from public/assets/characters/sprite-metrics.json
+ * (verified by tests/lobbyPage.test.ts) so all 6 fighters stand on the exact floor ring baseline
+ * and do not vertically hop during the 500ms attack pose flash.
+ */
+export const LOBBY_SPRITE_METRICS: Readonly<Record<CharacterId, Readonly<Record<'idle' | 'attack', SpriteCalibration>>>> = {
+  aegis: {
+    idle: { anchorY: 0.9408, scaleCorrection: 1 },
+    attack: { anchorY: 0.9417, scaleCorrection: 0.997 },
+  },
+  astra: {
+    idle: { anchorY: 0.9467, scaleCorrection: 1 },
+    attack: { anchorY: 0.9483, scaleCorrection: 1.008 },
+  },
+  gale: {
+    idle: { anchorY: 0.9625, scaleCorrection: 1 },
+    attack: { anchorY: 0.9175, scaleCorrection: 1.12 },
+  },
+  ignis: {
+    idle: { anchorY: 0.945, scaleCorrection: 1 },
+    attack: { anchorY: 0.9458, scaleCorrection: 0.995 },
+  },
+  spark: {
+    idle: { anchorY: 0.925, scaleCorrection: 1 },
+    attack: { anchorY: 0.9333, scaleCorrection: 0.988 },
+  },
+  'zero-x': {
+    idle: { anchorY: 0.9542, scaleCorrection: 1 },
+    attack: { anchorY: 0.9558, scaleCorrection: 0.997 },
+  },
+}
+
+const REFERENCE_ANCHOR_Y = 0.95
+
+export function getLobbyFootOffsetPct(id: CharacterId, pose: Extract<Pose, 'idle' | 'attack'>): number {
+  const { anchorY } = LOBBY_SPRITE_METRICS[id][pose]
+  return Number(((REFERENCE_ANCHOR_Y - anchorY) * 100).toFixed(2))
+}
+
+export function getLobbyPoseScale(id: CharacterId, pose: Extract<Pose, 'idle' | 'attack'>): number {
+  return LOBBY_SPRITE_METRICS[id][pose].scaleCorrection
+}
+
+export interface MultiplierDisplayInfo {
+  readonly formatted: string
+  readonly isDefault: boolean
+  readonly badgeText: string
+  readonly hintText: string
+  readonly popoverBadge: string
+}
+
+export function formatMultiplierInfo(tenths: number, side: Side): MultiplierDisplayInfo {
+  const formatted = `${(tenths / 10).toFixed(1)}x`
+  if (tenths === 10) {
+    return {
+      formatted,
+      isDefault: true,
+      badgeText: 'Sát thương chuẩn',
+      hintText: side === 'P1' ? 'Mặc địnhMức cân bằng · 跨级可点Tùy chỉnh微调' : 'Điều chỉnh độc lập từ 0,5x đến 2,0x',
+      popoverBadge: `${formatted} · Sát thương chuẩn`,
+    }
+  }
+  if (tenths > 10) {
+    const pct = Math.round((tenths - 10) * 10)
+    return {
+      formatted,
+      isDefault: false,
+      badgeText: `+${pct}% Sát thương`,
+      hintText: `跨级补偿 +${pct}% · 适合长题/高年级`,
+      popoverBadge: `${formatted} · +${pct}% Sát thương`,
+    }
+  }
+  const pct = Math.round((10 - tenths) * 10)
+  return {
+    formatted,
+    isDefault: false,
+    badgeText: `-${pct}% Sát thương`,
+    hintText: `平衡微调 -${pct}% · 适合极速口算`,
+    popoverBadge: `${formatted} · -${pct}% Sát thương`,
+  }
+}
+
+export function formatAudioSummary(audio: AudioPreference): { shortText: string; detailText: string } {
+  const detailText = [
+    `BGM ${audio.bgm ? '开' : '关'}`,
+    `Âm thanh ${audio.sfx ? '开' : '关'}`,
+    `播报 ${audio.voice ? '开' : '关'}`,
+    `Đọc tiếng Anh ${audio.en ? '开' : '关'}`,
+    `Tự động đọc ${audio.autoRead ? '开' : '关'}`,
+  ].join(' · ')
+
+  const coreOn = Number(audio.bgm) + Number(audio.sfx) + Number(audio.voice) + Number(audio.en)
+  if (coreOn === 4 && !audio.autoRead) {
+    return { shortText: '开', detailText }
+  }
+  if (coreOn === 4 && audio.autoRead) {
+    return { shortText: '开 · Tự động đọc', detailText }
+  }
+  if (coreOn === 0 && !audio.autoRead) {
+    return { shortText: '全关', detailText }
+  }
+  if (coreOn === 0 && audio.autoRead) {
+    return { shortText: '仅Tự động đọc', detailText }
+  }
+  return {
+    shortText: `${coreOn}/4 开${audio.autoRead ? ' · Tự động đọc' : ''}`,
+    detailText,
+  }
+}
+
+export interface CustomRulesAnalysis {
+  readonly customCount: number
+  readonly hasCustom: boolean
+  readonly items: readonly string[]
+  readonly summaryText: string
+}
+
+export function analyzeCustomRules(
+  rules: FightRulesPreference,
+  audio: AudioPreference,
+): CustomRulesAnalysis {
+  const defaults = defaultRules()
+  const items: string[] = []
+
+  if (rules.matchFormat !== defaults.matchFormat) {
+    items.push(`Thể thức ${rules.matchFormat === 'BO3' ? 'BO3 thắng 2/3 trận' : 'BO1 một trận'}`)
+  }
+  if (rules.maxHp !== defaults.maxHp) {
+    items.push(`Máu ${rules.maxHp} HP`)
+  }
+  if (rules.roundMs !== defaults.roundMs) {
+    items.push(`Thời lượng ${rules.roundMs === null ? 'Đấu không giới hạn' : `${rules.roundMs / 1000}s`}`)
+  }
+  if (rules.questionMs !== defaults.questionMs) {
+    items.push(`Thời gian mỗi câu ${rules.questionMs === null ? '关' : `${rules.questionMs / 1000}s`}`)
+  }
+  if (rules.mistakeHeal !== defaults.mistakeHeal) {
+    items.push(`Hồi máu khi đối thủ sai ${rules.mistakeHeal === 0 ? 'Đóng' : `+${rules.mistakeHeal} HP`}`)
+  }
+
+  if (audio.bgm !== DEFAULT_LOBBY_AUDIO.bgm) items.push(`BGM ${audio.bgm ? '开' : '关'}`)
+  if (audio.sfx !== DEFAULT_LOBBY_AUDIO.sfx) items.push(`Âm thanh arcade ${audio.sfx ? '开' : '关'}`)
+  if (audio.voice !== DEFAULT_LOBBY_AUDIO.voice) items.push(`Giọng thông báo ${audio.voice ? '开' : '关'}`)
+  if (audio.en !== DEFAULT_LOBBY_AUDIO.en) items.push(`Đọc tiếng Anh ${audio.en ? '开' : '关'}`)
+  if (audio.autoRead !== DEFAULT_LOBBY_AUDIO.autoRead) items.push(`Tự đọc tiếng Anh ${audio.autoRead ? '开' : '关'}`)
+
+  const customCount = items.length
+  if (customCount === 0) {
+    return {
+      customCount: 0,
+      hasCustom: false,
+      items,
+      summaryText: 'Đang dùng luật mặc định',
+    }
+  }
+  if (customCount <= 2) {
+    return {
+      customCount,
+      hasCustom: true,
+      items,
+      summaryText: `Đã tùy chỉnh ${customCount} 项：${items.join(' · ')}`,
+    }
+  }
+  return {
+    customCount,
+    hasCustom: true,
+    items,
+    summaryText: `Đã tùy chỉnh ${customCount} 项`,
+  }
+}
+
+export function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  } catch {
+    return false
+  }
+}

@@ -1,0 +1,981 @@
+src/build/licenseBanner.ts:18: '/*! Quiz Clash (智刃对决) | Copyright (c) 2026 lhong | CC-BY-NC-SA-4.0 | https://github.com/kbtime/zhiren-quiz-clash */\n'
+src/components/BankManagerModal.tsx:35: const CATEGORY_SUGGESTIONS = ['英语', '数学', '语文', '历史', '物理', '科学'] as const
+src/components/BankManagerModal.tsx:64: easy: '简单',
+src/components/BankManagerModal.tsx:65: normal: '中等',
+src/components/BankManagerModal.tsx:66: hard: '困难',
+src/components/BankManagerModal.tsx:106: diffs.push({ key: 'stem', label: '题干', before: original.stem, after: next.stem })
+src/components/BankManagerModal.tsx:114: label: `选项 ${CHOICE_CAPS[i]}`,
+src/components/BankManagerModal.tsx:123: label: '正确答案',
+src/components/BankManagerModal.tsx:134: label: '难度',
+src/components/BankManagerModal.tsx:142: label: '知识点标签',
+src/components/BankManagerModal.tsx:143: before: original.tag?.trim() || '（空）',
+src/components/BankManagerModal.tsx:144: after: next.tag?.trim() || '（空）',
+src/components/BankManagerModal.tsx:150: label: '解析',
+src/components/BankManagerModal.tsx:151: before: original.explanation?.trim() || '（空）',
+src/components/BankManagerModal.tsx:152: after: next.explanation?.trim() || '（空）',
+src/components/BankManagerModal.tsx:158: label: '朗读文本',
+src/components/BankManagerModal.tsx:159: before: original.speechText?.trim() || '（空）',
+src/components/BankManagerModal.tsx:160: after: next.speechText?.trim() || '（空）',
+src/components/BankManagerModal.tsx:166: label: '音标',
+src/components/BankManagerModal.tsx:167: before: original.phonetic?.trim() || '（空）',
+src/components/BankManagerModal.tsx:168: after: next.phonetic?.trim() || '（空）',
+src/components/BankManagerModal.tsx:232: if (view.tier === 'indexeddb') return { text: `IndexedDB 已就绪 · 共 ${total} 套题库`, variant: 'emerald' }
+src/components/BankManagerModal.tsx:233: if (view.tier === 'localStorage') return { text: `localStorage 降级存储 · 共 ${total} 套题库`, variant: 'gold' }
+src/components/BankManagerModal.tsx:234: return { text: `内存临时模式（刷新不保留）· 共 ${total} 套题库`, variant: 'crimson' }
+src/components/BankManagerModal.tsx:497: setErrorToast(`导出文件「${filename}」失败，请重试或换用 JSON 格式导出`)
+src/components/BankManagerModal.tsx:545: const baseName = file.name.replace(/\.(xlsx|csv|json)$/i, '').trim() || '自定义题库'
+src/components/BankManagerModal.tsx:560: setReport({ ok: false, code: 'READ', message: '解析文件失败，请检查文件格式或网络后重试' })
+src/components/BankManagerModal.tsx:570: const trimmed = importName.trim() || '自定义题库'
+src/components/BankManagerModal.tsx:599: const catSuffix = targetCategory ? `，已归入「${targetCategory}」` : ''
+src/components/BankManagerModal.tsx:600: setStatusMessage(`已成功导入「${bank.name}」（共 ${bank.questions.length} 题${catSuffix}），可在备战大厅为 P1 / P2 选用`)
+src/components/BankManagerModal.tsx:616: setStatusMessage(`已重命名为「${trimmed}」`)
+src/components/BankManagerModal.tsx:629: setStatusMessage(`已删除「${target?.name ?? '自定义题库'}」，若正被备战厅选中已自动回退至默认内置库`)
+src/components/BankManagerModal.tsx:641: setCategoryError(`分类「${existingConflict}」已存在`)
+src/components/BankManagerModal.tsx:646: : { ok: false, error: '当前暂不支持创建分类' }
+src/components/BankManagerModal.tsx:654: setStatusMessage(`已新建分类「${created}」`)
+src/components/BankManagerModal.tsx:656: setCategoryError(res.error ?? '创建分类失败，请检查分类名称')
+src/components/BankManagerModal.tsx:673: setRenameCategoryError(`分类「${existingConflict}」已存在`)
+src/components/BankManagerModal.tsx:678: : { ok: false, error: '当前暂不支持重命名分类' }
+src/components/BankManagerModal.tsx:690: setStatusMessage(`已将分类「${oldName}」重命名为「${check.name}」`)
+src/components/BankManagerModal.tsx:692: setRenameCategoryError(res.error ?? '重命名分类失败')
+src/components/BankManagerModal.tsx:705: ? `已删除分类「${catName}」，下属 ${movedCount} 套题库已安全移至「${UNCATEGORIZED_LABEL}」`
+src/components/BankManagerModal.tsx:706: : `已删除空分类「${catName}」`,
+src/components/BankManagerModal.tsx:719: setStatusMessage(`已将「${target?.name ?? previewBank.name}」移至「${nextCategory ?? UNCATEGORIZED_LABEL}」`)
+src/components/BankManagerModal.tsx:731: : { ok: false, error: '当前暂不支持重命名未分类' }
+src/components/BankManagerModal.tsx:741: ? `已将 ${res.movedCount ?? uncategorizedBanks.length} 套未分类题库并入已有分类「${targetCat}」`
+src/components/BankManagerModal.tsx:742: : `已新建分类「${targetCat}」并一键移入 ${res.movedCount ?? uncategorizedBanks.length} 套未分类题库`,
+src/components/BankManagerModal.tsx:745: setRenameUncatError(res.error ?? '归类未分类题库失败')
+src/components/BankManagerModal.tsx:766: setStatusMessage(`已更新第 #${questionNumber} 题并保存`)
+src/components/BankManagerModal.tsx:768: setErrorToast('保存单题修改失败，请检查题目内容是否合法')
+src/components/BankManagerModal.tsx:773: setErrorToast('保存单题修改时出现异常，请重试')
+src/components/BankManagerModal.tsx:814: setStatusMessage(`已新增第 #${nextNum} 题并保存，可继续录入下一题`)
+src/components/BankManagerModal.tsx:817: setStatusMessage(`已新增第 #${nextNum} 题并保存`)
+src/components/BankManagerModal.tsx:820: setErrorToast(res.error ?? '新增题目失败，请检查内容')
+src/components/BankManagerModal.tsx:825: setErrorToast('新增题目时出现异常，请重试')
+src/components/BankManagerModal.tsx:840: ? `已屏蔽第 #${number} 题（对战与默认导出将自动跳过）`
+src/components/BankManagerModal.tsx:841: : `已恢复启用第 #${number} 题`,
+src/components/BankManagerModal.tsx:844: setErrorToast(res.error ?? '更新题目启用状态失败')
+src/components/BankManagerModal.tsx:850: setBackupError('当前暂无自定义题库或分类可导出备份')
+src/components/BankManagerModal.tsx:860: `已导出全量备份「${filename}」（${categories.length} 个分类 · ${custom.length} 套自定义题库）`,
+src/components/BankManagerModal.tsx:879: setBackupError('读取备份文件失败，请重试')
+src/components/BankManagerModal.tsx:899: setStatusMessage(`已全量覆盖恢复：${res.totalCategories} 个分类 · ${res.importedBanks} 套自定义题库`)
+src/components/BankManagerModal.tsx:901: const renameNote = res.renamedBanks > 0 ? `（其中 ${res.renamedBanks} 套重名库已自动追加备份后缀）` : ''
+src/components/BankManagerModal.tsx:902: setStatusMessage(`已合并导入 ${res.importedBanks} 套自定义题库${renameNote}`)
+src/components/BankManagerModal.tsx:905: setBackupError(res.error ?? '恢复备份失败')
+src/components/BankManagerModal.tsx:909: setBackupError('恢复备份时发生异常，请重试')
+src/components/BankManagerModal.tsx:933: setStatusMessage('已复制 AI 制题助手安装提示词，直接发送给 WorkBuddy 或任意 AI Agent 即可自动安装')
+src/components/BankManagerModal.tsx:942: setErrorToast('浏览器未授权自动复制，已为你选中上方安装提示词，请按 Ctrl/Cmd + C 手动复制')
+src/components/BankManagerModal.tsx:1058: ? `${activeCount} 启用 / 共 ${bank.questions.length}`
+src/components/BankManagerModal.tsx:1059: : `${activeCount} 题`
+src/components/BankManagerModal.tsx:1074: aria-label="新题库名称"
+src/components/BankManagerModal.tsx:1085: <button type="button" onClick={() => void handleConfirmRename(bank.id)}>保存</button>
+src/components/BankManagerModal.tsx:1086: <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setRenamingId(null)}>取消</button>
+src/components/BankManagerModal.tsx:1093: <ArcadeBadge variant="gold">自定义</ArcadeBadge>
+src/components/BankManagerModal.tsx:1103: title="重命名"
+src/components/BankManagerModal.tsx:1104: aria-label="重命名"
+src/components/BankManagerModal.tsx:1116: aria-label={`快捷移动分类 ${bank.name}`}
+src/components/BankManagerModal.tsx:1117: title="快捷移动分类"
+src/components/BankManagerModal.tsx:1132: title="删除题库"
+src/components/BankManagerModal.tsx:1133: aria-label="删除题库"
+src/components/BankManagerModal.tsx:1146: <span>确认删除？若正被选中将自动回退内置库</span>
+src/components/BankManagerModal.tsx:1148: <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setConfirmDeleteId(null)}>取消</button>
+src/components/BankManagerModal.tsx:1149: <button type="button" className="danger-btn" onClick={() => void handleConfirmDelete(bank.id)}>删除</button>
+src/components/BankManagerModal.tsx:1158: return <div className="bank-modal-backdrop" role="dialog" aria-modal="true" aria-label="题库管理中心">
+src/components/BankManagerModal.tsx:1165: aria-label="选择本地题库文件"
+src/components/BankManagerModal.tsx:1177: aria-label="选择全量备份文件"
+src/components/BankManagerModal.tsx:1189: aria-label="返回上一页"
+src/components/BankManagerModal.tsx:1192: <span>返回</span>
+src/components/BankManagerModal.tsx:1197: <h2>题库管理中心 <span>QUESTION BANK MANAGER</span></h2>
+src/components/BankManagerModal.tsx:1198: <p>内置 4 套演示题库（140 题）+ 自定义本地导入 · 支持查重校验、增改屏蔽、分页检索与全量备份迁移</p>
+src/components/BankManagerModal.tsx:1207: aria-label="备份与迁移"
+src/components/BankManagerModal.tsx:1215: <span>备份 / 迁移</span>
+src/components/BankManagerModal.tsx:1221: aria-label="关闭题库管理中心"
+src/components/BankManagerModal.tsx:1224: <span>关闭</span>
+src/components/BankManagerModal.tsx:1239: <section className="backup-panel" aria-label="全量备份与迁移面板">
+src/components/BankManagerModal.tsx:1242: <strong>全量备份 / 跨浏览器迁移</strong>
+src/components/BankManagerModal.tsx:1243: <p>一键导出或恢复全部自定义分类与题库（含单题屏蔽状态），支持换机或清缓存前留档</p>
+src/components/BankManagerModal.tsx:1248: aria-label="收起备份面板"
+src/components/BankManagerModal.tsx:1255: <span>收起</span>
+src/components/BankManagerModal.tsx:1267: <span>导出全部备份 (.json)</span>
+src/components/BankManagerModal.tsx:1275: <span>从备份恢复 / 迁移</span>
+src/components/BankManagerModal.tsx:1287: <div className="backup-preview-card" role="region" aria-label="备份文件校验摘要">
+src/components/BankManagerModal.tsx:1290: <strong>备份校验通过，请选择恢复方式</strong>
+src/components/BankManagerModal.tsx:1293: <span>导出时间：<b>{formatBackupTime(pendingBackup.backup.exportedAt)}</b></span>
+src/components/BankManagerModal.tsx:1294: <span>分类：<b>{pendingBackup.categoryCount} 个</b></span>
+src/components/BankManagerModal.tsx:1295: <span>题库：<b>{pendingBackup.bankCount} 套</b></span>
+src/components/BankManagerModal.tsx:1297: 题目：<b>{pendingBackup.totalQuestions} 题</b>
+src/components/BankManagerModal.tsx:1298: {pendingBackup.disabledQuestions > 0 ? `（含 ${pendingBackup.disabledQuestions} 屏蔽）` : ''}
+src/components/BankManagerModal.tsx:1300: <span>冲突库：<b>{backupConflictCount} 套</b></span>
+src/components/BankManagerModal.tsx:1306: <strong>全量覆盖警告：</strong>将清空当前 {custom.length} 套自定义题库与 {categories.length} 个分类，并完全替换为备份中的 {pendingBackup.bankCount} 套题库（若原选中自定义库不存在将自动安全回退至内置库）。
+src/components/BankManagerModal.tsx:1314: >返回</button>
+src/components/BankManagerModal.tsx:1320: >{restoringBackup ? '恢复中...' : '确认全量覆盖'}</button>
+src/components/BankManagerModal.tsx:1332: <span>{restoringBackup ? '导入中...' : '合并导入（推荐）'}</span>
+src/components/BankManagerModal.tsx:1339: >全量覆盖恢复</button>
+src/components/BankManagerModal.tsx:1349: >取消</button>
+src/components/BankManagerModal.tsx:1363: 收起面板
+src/components/BankManagerModal.tsx:1371: <aside className="bank-sidebar" aria-label="题库列表">
+src/components/BankManagerModal.tsx:1380: >+ 导入新题库</button>
+src/components/BankManagerModal.tsx:1392: <strong className="cat-name">内置演示题库</strong>
+src/components/BankManagerModal.tsx:1393: <span className="cat-count">{BUILTIN_BANKS.length} 套 · {BUILTIN_BANKS.reduce((s, b) => s + b.questions.length, 0)} 题</span>
+src/components/BankManagerModal.tsx:1395: <ArcadeBadge variant="slate">只读</ArcadeBadge>
+src/components/BankManagerModal.tsx:1411: <ArcadeBadge variant="slate">内置</ArcadeBadge>
+src/components/BankManagerModal.tsx:1417: <span>{bank.questions.length} 题{bank.language === 'en' ? ' · EN 朗读' : ''}</span>
+src/components/BankManagerModal.tsx:1418: <span className="bank-preview-link">预览题目 ›</span>
+src/components/BankManagerModal.tsx:1427: <span>自定义题库（{custom.length} 套）</span>
+src/components/BankManagerModal.tsx:1434: >{allCustomCollapsed ? '全部展开' : '全部折叠'}</button>
+src/components/BankManagerModal.tsx:1445: >+ 新建分类</button>
+src/components/BankManagerModal.tsx:1456: placeholder="输入一级分类名（≤24字）"
+src/components/BankManagerModal.tsx:1457: aria-label="新分类名称"
+src/components/BankManagerModal.tsx:1475: <button type="button" className="cat-save-btn" onClick={() => void handleCreateCategory()}>创建</button>
+src/components/BankManagerModal.tsx:1476: <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => { setCreatingCategory(false); setCategoryError(null) }}>取消</button>
+src/components/BankManagerModal.tsx:1478: <div className="cat-chip-row" role="group" aria-label="快捷学科分类建议">
+src/components/BankManagerModal.tsx:1497: <p className="bank-empty-hint">暂无自定义题库，可在右侧下载模板或直接拖入 .xlsx / .csv / .json 文件导入。</p>
+src/components/BankManagerModal.tsx:1513: aria-label={`重命名分类 ${cat}`}
+src/components/BankManagerModal.tsx:1531: <button type="button" onClick={() => void handleConfirmRenameCategory(cat)}>保存</button>
+src/components/BankManagerModal.tsx:1532: <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => { setRenamingCategory(null); setRenameCategoryError(null) }}>取消</button>
+src/components/BankManagerModal.tsx:1546: <span className="cat-count">{banksInCat.length} 套</span>
+src/components/BankManagerModal.tsx:1551: title="重命名分类"
+src/components/BankManagerModal.tsx:1552: aria-label={`重命名分类 ${cat}`}
+src/components/BankManagerModal.tsx:1564: title="删除分类"
+src/components/BankManagerModal.tsx:1565: aria-label={`删除分类 ${cat}`}
+src/components/BankManagerModal.tsx:1579: <span>确认删除分类「{cat}」？下属 {banksInCat.length} 套题库不会被删除，将自动移至{UNCATEGORIZED_LABEL}</span>
+src/components/BankManagerModal.tsx:1581: <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setConfirmDeleteCategory(null)}>取消</button>
+src/components/BankManagerModal.tsx:1582: <button type="button" className="danger-btn" onClick={() => void handleConfirmDeleteCategory(cat)}>确认删除分类</button>
+src/components/BankManagerModal.tsx:1590: <p className="cat-empty-slot">暂无题库，可在导入时归入或从题库预览页移动至此</p>
+src/components/BankManagerModal.tsx:1608: placeholder="输入目标分类名（如：历史）"
+src/components/BankManagerModal.tsx:1609: aria-label={`重命名分类 ${UNCATEGORIZED_LABEL}`}
+src/components/BankManagerModal.tsx:1627: <button type="button" onClick={() => void handleConfirmRenameUncategorized()}>保存</button>
+src/components/BankManagerModal.tsx:1628: <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => { setRenamingUncategorized(false); setRenameUncatError(null) }}>取消</button>
+src/components/BankManagerModal.tsx:1642: <span className="cat-count">{uncategorizedBanks.length} 套</span>
+src/components/BankManagerModal.tsx:1647: title="将未分类题库一键归入分类"
+src/components/BankManagerModal.tsx:1648: aria-label={`重命名分类 ${UNCATEGORIZED_LABEL}`}
+src/components/BankManagerModal.tsx:1672: <p className="bank-sidebar-tip">提示：删除分类绝不会删除题库，下属题库将自动安全移至「未分类」；若删除正被备战厅选中的自定义库，将自动回退至默认内置库。</p>
+src/components/BankManagerModal.tsx:1675: <section className="bank-workspace" aria-label={rightMode === 'import' ? '导入与校验工作区' : '题库题目预览'}>
+src/components/BankManagerModal.tsx:1679: <button type="button" onClick={() => setStatusMessage(null)} aria-label="关闭提示">
+src/components/BankManagerModal.tsx:1694: <h3>1. 下载标准题库导入模板（支持中英表头）</h3>
+src/components/BankManagerModal.tsx:1695: <p>必填：题目 / 选项A–D / 答案（A–D、1–4 或正确选项原文）｜选填：朗读文本 / 音标 / 标签 / 难度 / 解析</p>
+src/components/BankManagerModal.tsx:1705: ? <><ArcadeIcon name="loader" size={16} /> 正在生成 Excel...</>
+src/components/BankManagerModal.tsx:1706: : <><ArcadeIcon name="file-xlsx" size={16} /> 下载 Excel (.xlsx)</>}
+src/components/BankManagerModal.tsx:1714: <ArcadeIcon name="file-csv" size={16} /> 下载 CSV (.csv)
+src/components/BankManagerModal.tsx:1723: aria-label="拖拽或点击选择本地题库文件"
+src/components/BankManagerModal.tsx:1749: <strong>{parsing ? '正在解析并校验题库...' : fileName ? `已载入：${fileName}` : '拖拽 .xlsx / .csv / .json 文件到此处，或点击选择'}</strong>
+src/components/BankManagerModal.tsx:1750: <p>自动去除 UTF-8 BOM、跳过空行并保真行号、清洗全角字母/标点、支持 1/2/3/4 与选项原文映射</p>
+src/components/BankManagerModal.tsx:1761: {fileName ? '重新选择文件' : '选择文件'}
+src/components/BankManagerModal.tsx:1774: <h3>AI 制题助手 Skill（把笔记 / 课件一键转为合规题库）</h3>
+src/components/BankManagerModal.tsx:1782: >查看下载说明页 ›</a>
+src/components/BankManagerModal.tsx:1788: >{skillCardExpanded ? '收起 ▲' : '展开 ▼'}</button>
+src/components/BankManagerModal.tsx:1795: 复制下方提示词发给你的 <strong>WorkBuddy</strong> 或任意 AI Agent，即可自动读取安装指南完成配置；也可直接下载离线 <code>.zip</code> 包。
+src/components/BankManagerModal.tsx:1802: aria-label="AI 制题助手安装提示词"
+src/components/BankManagerModal.tsx:1804: title="点击选中全部提示词"
+src/components/BankManagerModal.tsx:1814: <span>{skillPromptCopied ? '已复制，去发给 Agent' : '一键复制安装提示词'}</span>
+src/components/BankManagerModal.tsx:1824: <span>下载 Skill (.zip)</span>
+src/components/BankManagerModal.tsx:1834: <strong><ArcadeIcon name="close" size={15} /> 导入校验失败（{report.code}）</strong>
+src/components/BankManagerModal.tsx:1841: >取消 / 清空</button>
+src/components/BankManagerModal.tsx:1849: 2. 校验预览与异常行标红
+src/components/BankManagerModal.tsx:1850: {report.sheetName && <small>（工作表：{report.sheetName}）</small>}
+src/components/BankManagerModal.tsx:1853: <ArcadeBadge variant="emerald"><ArcadeIcon name="check" size={13} /> 有效 {report.valid.length} 题</ArcadeBadge>
+src/components/BankManagerModal.tsx:1854: <ArcadeBadge variant={report.invalidRows > 0 ? 'crimson' : 'slate'}><ArcadeIcon name="close" size={13} /> 异常 {report.invalidRows} 行</ArcadeBadge>
+src/components/BankManagerModal.tsx:1855: {report.cleanedRows > 0 && <ArcadeBadge variant="gold">自动清洗 {report.cleanedRows} 行</ArcadeBadge>}
+src/components/BankManagerModal.tsx:1863: <strong>检测到疑似重复内容（不阻断导入，建议核对后再确认）</strong>
+src/components/BankManagerModal.tsx:1868: 重名题库：已有同名题库「{dupAnalysis.nameConflict.bankName}」（{dupAnalysis.nameConflict.builtin ? '内置演示库' : (dupAnalysis.nameConflict.category ?? UNCATEGORIZED_LABEL)} · {dupAnalysis.nameConflict.questionCount} 题），不会覆盖旧库，建议改名区分。
+src/components/BankManagerModal.tsx:1873: 内容高度重合：与已有题库「{item.bankName}」共有 {item.matchedCount}/{item.totalCount} 道相同题干（重合度 {item.percent}%）
+src/components/BankManagerModal.tsx:1878: 文件内部重复：本文件包含 {dupAnalysis.internalDuplicateCount} 道重复题干，已在下方预览行标出「重复」。
+src/components/BankManagerModal.tsx:1887: <ArcadeIcon name="warning" size={15} className="arcade-icon-inline" />有效题目不足 4 题（当前仅 {report.valid.length} 题），无法导入。请修正下方标红行后重新上传。
+src/components/BankManagerModal.tsx:1895: <th>行号</th>
+src/components/BankManagerModal.tsx:1896: <th>状态</th>
+src/components/BankManagerModal.tsx:1897: <th>题目内容</th>
+src/components/BankManagerModal.tsx:1898: <th>答案</th>
+src/components/BankManagerModal.tsx:1899: <th>校验结果 / 错误原因</th>
+src/components/BankManagerModal.tsx:1917: <td className="col-line">第 {row.source.line} 行</td>
+src/components/BankManagerModal.tsx:1921: {row.status === 'error' ? '错行' : row.status === 'cleaned' ? '清洗' : '有效'}
+src/components/BankManagerModal.tsx:1923: {isDup && <ArcadeBadge variant="gold">重复</ArcadeBadge>}
+src/components/BankManagerModal.tsx:1935: <p className="preview-truncated">仅展示前 120 行预览（共 {report.previewRows.length} 行），导入将包含全部 {report.valid.length} 道有效题。</p>
+src/components/BankManagerModal.tsx:1942: aria-label="所属分类"
+src/components/BankManagerModal.tsx:1953: <option value={NEW_CATEGORY_SENTINEL}>+ 新建分类</option>
+src/components/BankManagerModal.tsx:1961: placeholder="新分类名称（如：英语）"
+src/components/BankManagerModal.tsx:1962: aria-label="导入新分类名称"
+src/components/BankManagerModal.tsx:1973: placeholder="输入题库名称"
+src/components/BankManagerModal.tsx:1974: aria-label="自定义题库名称"
+src/components/BankManagerModal.tsx:1981: >取消</button>
+src/components/BankManagerModal.tsx:1991: ? `跳过 ${report.invalidRows} 行错题并导入 ${report.valid.length} 题`
+src/components/BankManagerModal.tsx:1992: : `确认导入 ${report.valid.length} 题`}
+src/components/BankManagerModal.tsx:2009: {previewBank.builtin ? '内置只读' : '自定义'}
+src/components/BankManagerModal.tsx:2013: ? `${previewActiveCount} 启用 / 共 ${previewBank.questions.length} 题`
+src/components/BankManagerModal.tsx:2014: : `${previewBank.questions.length} 题`}
+src/components/BankManagerModal.tsx:2017: <ArcadeBadge variant="slate">已屏蔽 {previewDisabledCount}</ArcadeBadge>
+src/components/BankManagerModal.tsx:2024: <span>分类：</span>
+src/components/BankManagerModal.tsx:2026: aria-label="当前题库所属分类"
+src/components/BankManagerModal.tsx:2056: <span>+ 新增题目</span>
+src/components/BankManagerModal.tsx:2068: ? `已导出 ${previewActiveCount} 道启用题为 CSV（已跳过 ${previewDisabledCount} 道已屏蔽题）`
+src/components/BankManagerModal.tsx:2071: ><ArcadeIcon name="file-csv" size={15} /> 导出 CSV</button>
+src/components/BankManagerModal.tsx:2081: ? `已导出 ${previewActiveCount} 道启用题为 JSON（已跳过 ${previewDisabledCount} 道已屏蔽题）`
+src/components/BankManagerModal.tsx:2084: ><ArcadeIcon name="download" size={15} /> 导出 JSON</button>
+src/components/BankManagerModal.tsx:2094: ? `已导出 ${previewActiveCount} 道启用题为 XLSX（已跳过 ${previewDisabledCount} 道已屏蔽题）`
+src/components/BankManagerModal.tsx:2099: ? <><ArcadeIcon name="loader" size={15} /> 导出中...</>
+src/components/BankManagerModal.tsx:2100: : <><ArcadeIcon name="download" size={15} /> 导出 XLSX</>}
+src/components/BankManagerModal.tsx:2109: placeholder="搜索题干、选项、解析、标签或 #题号..."
+src/components/BankManagerModal.tsx:2110: aria-label="搜索题目"
+src/components/BankManagerModal.tsx:2121: aria-label="清空搜索"
+src/components/BankManagerModal.tsx:2132: <div className="preview-filter-chips" role="group" aria-label="题目状态筛选">
+src/components/BankManagerModal.tsx:2138: >全部 ({previewBank.questions.length})</button>
+src/components/BankManagerModal.tsx:2144: >仅启用 ({previewActiveCount})</button>
+src/components/BankManagerModal.tsx:2150: >已屏蔽 ({previewDisabledCount})</button>
+src/components/BankManagerModal.tsx:2153: <span className="preview-search-count">命中 {totalFiltered} 题 · 第 {safePage}/{totalPages} 页</span>
+src/components/BankManagerModal.tsx:2178: <strong>手动新增单题</strong>
+src/components/BankManagerModal.tsx:2179: <ArcadeBadge variant="emerald">追加到当前题库</ArcadeBadge>
+src/components/BankManagerModal.tsx:2184: >取消</button>
+src/components/BankManagerModal.tsx:2188: <label htmlFor="q-add-stem">题干（必填）</label>
+src/components/BankManagerModal.tsx:2193: aria-label="新增题干"
+src/components/BankManagerModal.tsx:2194: placeholder="输入题目题干（禁止以 = 开头）"
+src/components/BankManagerModal.tsx:2211: aria-label={`设为新增正确答案 ${cap}`}
+src/components/BankManagerModal.tsx:2223: aria-label={`新增选项 ${cap}`}
+src/components/BankManagerModal.tsx:2224: placeholder={`选项 ${cap}`}
+src/components/BankManagerModal.tsx:2246: <label htmlFor="q-add-diff">难度</label>
+src/components/BankManagerModal.tsx:2249: aria-label="新增难度"
+src/components/BankManagerModal.tsx:2256: <option value="easy">简单</option>
+src/components/BankManagerModal.tsx:2257: <option value="normal">中等</option>
+src/components/BankManagerModal.tsx:2258: <option value="hard">困难</option>
+src/components/BankManagerModal.tsx:2262: <label htmlFor="q-add-tag">知识点标签（选填）</label>
+src/components/BankManagerModal.tsx:2267: aria-label="新增标签"
+src/components/BankManagerModal.tsx:2268: placeholder="例如：核心动词"
+src/components/BankManagerModal.tsx:2276: <label htmlFor="q-add-speech">朗读文本（选填）</label>
+src/components/BankManagerModal.tsx:2281: aria-label="新增朗读文本"
+src/components/BankManagerModal.tsx:2282: placeholder="英文发音内容"
+src/components/BankManagerModal.tsx:2290: <label htmlFor="q-add-phonetic">音标（选填）</label>
+src/components/BankManagerModal.tsx:2295: aria-label="新增音标"
+src/components/BankManagerModal.tsx:2296: placeholder="例如：/əkˈseləreɪt/"
+src/components/BankManagerModal.tsx:2304: <label htmlFor="q-add-exp">解析（选填）</label>
+src/components/BankManagerModal.tsx:2309: aria-label="新增解析"
+src/components/BankManagerModal.tsx:2310: placeholder="简要解析或记忆要点"
+src/components/BankManagerModal.tsx:2333: ? '请填写题干与 4 个互异选项'
+src/components/BankManagerModal.tsx:2334: : '校验通过，可直接保存入库'}
+src/components/BankManagerModal.tsx:2342: >取消</button>
+src/components/BankManagerModal.tsx:2348: >保存并继续新增</button>
+src/components/BankManagerModal.tsx:2356: <span>{savingNewQuestion ? '保存中...' : '确认添加'}</span>
+src/components/BankManagerModal.tsx:2365: <p className="bank-empty-hint">未匹配到符合条件的题目，请调整搜索关键词或状态筛选。</p>
+src/components/BankManagerModal.tsx:2399: <strong>正在编辑单题</strong>
+src/components/BankManagerModal.tsx:2400: <ArcadeBadge variant="gold">自定义可编辑</ArcadeBadge>
+src/components/BankManagerModal.tsx:2409: >取消</button>
+src/components/BankManagerModal.tsx:2414: <div className="q-diff-confirm" role="region" aria-label="修改内容二次确认">
+src/components/BankManagerModal.tsx:2417: <strong>确认保存第 #{number} 题的 {diffItems.length} 项修改？</strong>
+src/components/BankManagerModal.tsx:2435: >返回继续改</button>
+src/components/BankManagerModal.tsx:2443: <span>{savingQuestion ? '保存中...' : '确认保存修改'}</span>
+src/components/BankManagerModal.tsx:2450: <label htmlFor={`q-edit-stem-${q.id}`}>题干（必填）</label>
+src/components/BankManagerModal.tsx:2455: aria-label="编辑题干"
+src/components/BankManagerModal.tsx:2472: aria-label={`设为正确答案 ${cap}`}
+src/components/BankManagerModal.tsx:2484: aria-label={`编辑选项 ${cap}`}
+src/components/BankManagerModal.tsx:2485: placeholder={`选项 ${cap}`}
+src/components/BankManagerModal.tsx:2508: <label htmlFor={`q-edit-diff-${q.id}`}>难度</label>
+src/components/BankManagerModal.tsx:2511: aria-label="编辑难度"
+src/components/BankManagerModal.tsx:2519: <option value="easy">简单</option>
+src/components/BankManagerModal.tsx:2520: <option value="normal">中等</option>
+src/components/BankManagerModal.tsx:2521: <option value="hard">困难</option>
+src/components/BankManagerModal.tsx:2525: <label htmlFor={`q-edit-tag-${q.id}`}>知识点标签（选填）</label>
+src/components/BankManagerModal.tsx:2530: aria-label="编辑标签"
+src/components/BankManagerModal.tsx:2531: placeholder="例如：核心动词"
+src/components/BankManagerModal.tsx:2540: <label htmlFor={`q-edit-speech-${q.id}`}>朗读文本（选填）</label>
+src/components/BankManagerModal.tsx:2545: aria-label="编辑朗读文本"
+src/components/BankManagerModal.tsx:2546: placeholder="英文发音内容"
+src/components/BankManagerModal.tsx:2555: <label htmlFor={`q-edit-phonetic-${q.id}`}>音标（选填）</label>
+src/components/BankManagerModal.tsx:2560: aria-label="编辑音标"
+src/components/BankManagerModal.tsx:2561: placeholder="例如：/əkˈseləreɪt/"
+src/components/BankManagerModal.tsx:2570: <label htmlFor={`q-edit-exp-${q.id}`}>解析（选填）</label>
+src/components/BankManagerModal.tsx:2575: aria-label="编辑解析"
+src/components/BankManagerModal.tsx:2576: placeholder="简要解析或记忆要点"
+src/components/BankManagerModal.tsx:2599: <span>当前有未保存的修改，确定放弃编辑吗？</span>
+src/components/BankManagerModal.tsx:2601: <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setEditStep('form')}>继续编辑</button>
+src/components/BankManagerModal.tsx:2602: <button type="button" className="danger-btn" onClick={closeQuestionEditor}>放弃修改</button>
+src/components/BankManagerModal.tsx:2610: ? '请修正上方标红错误后保存'
+src/components/BankManagerModal.tsx:2612: ? '暂无变更'
+src/components/BankManagerModal.tsx:2613: : `检测到 ${diffItems.length} 项改动，点击保存后进入核对`}
+src/components/BankManagerModal.tsx:2623: >取消</button>
+src/components/BankManagerModal.tsx:2631: <span>保存修改</span>
+src/components/BankManagerModal.tsx:2652: {isDisabled && <ArcadeBadge variant="slate">已屏蔽</ArcadeBadge>}
+src/components/BankManagerModal.tsx:2666: aria-label={`编辑第 ${number} 题`}
+src/components/BankManagerModal.tsx:2669: <ArcadeIcon name="edit" size={13} /> 编辑
+src/components/BankManagerModal.tsx:2674: aria-label={isDisabled ? `恢复启用第 ${number} 题` : `屏蔽第 ${number} 题`}
+src/components/BankManagerModal.tsx:2676: title={disableBlocked ? '至少保留 4 道启用题' : (isDisabled ? '恢复启用该题' : '屏蔽该题（对战与默认导出跳过）')}
+src/components/BankManagerModal.tsx:2680: <span>{isDisabled ? '恢复启用' : '屏蔽'}</span>
+src/components/BankManagerModal.tsx:2699: <div className="preview-pagination-bar" role="navigation" aria-label="题目分页导航">
+src/components/BankManagerModal.tsx:2700: <div className="pagination-size-group" role="group" aria-label="每页题数">
+src/components/BankManagerModal.tsx:2711: >{size} 题/页</button>
+src/components/BankManagerModal.tsx:2720: >上一页</button>
+src/components/BankManagerModal.tsx:2721: <span className="pagination-indicator">第 {safePage} / {totalPages} 页</span>
+src/components/BankManagerModal.tsx:2727: >下一页</button>
+src/components/BankManagerModal.tsx:2735: aria-label="跳转页码"
+src/components/BankManagerModal.tsx:2759: >跳转</button>
+src/components/MvpSplash.tsx:195: ? `MVP 胜者结算特写：${winnerChar?.name ?? ''}`
+src/components/MvpSplash.tsx:197: ? 'PVE 惜败结算过场'
+src/components/MvpSplash.tsx:198: : 'Hòa结算过场'
+src/components/MvpSplash.tsx:256: <ArcadeIcon name="trophy" size={16} /> {winnerSide} WIN · {result.reason === 'KO' ? 'K.O. 终结' : 'TIME OVER 判定'}
+src/components/MvpSplash.tsx:267: 用时 {durationSec}s · Còn {winner.hp} HP
+src/components/MvpSplash.tsx:275: <span className="mvp-splash-sub-zh">智 刃 胜 者 特 写</span>
+src/components/MvpSplash.tsx:291: <div className="mvp-splash-medals" data-count={medals.length} aria-label="本局高光勋章">
+src/components/MvpSplash.tsx:312: 出战Bộ câu hỏi：{winner.bankName}（{(winner.damageTenths / 10).toFixed(1)}x Hệ số）
+src/components/MvpSplash.tsx:314: 对手：{opponentTag} {loserChar.name}（{loser.bankName} · {(loser.damageTenths / 10).toFixed(1)}x）
+src/components/MvpSplash.tsx:338: PVE {AI_PRESETS[aiDifficulty].shortLabel}挑战 · 惜败
+src/components/MvpSplash.tsx:346: 用时 {durationSec}s · AI Còn {p2.hp} HP
+src/components/MvpSplash.tsx:352: <p className="mvp-splash-defeat-sub">再战一局 · 绝地反击</p>
+src/components/MvpSplash.tsx:357: <div className="mvp-splash-medals mvp-splash-medals-defeat" data-count={medals.length} aria-label="本局亮点数据">
+src/components/MvpSplash.tsx:378: 我方：{p1Char.name}（命中率 {formatAccuracyLabel(p1.correct, p1.answered)}）
+src/components/MvpSplash.tsx:380: AI 对手：{p2Char.name}（{AI_PRESETS[aiDifficulty].shortLabel} · Còn {p2.hp} HP）
+src/components/MvpSplash.tsx:416: <p className="mvp-splash-draw-sub">势 均 力 敌</p>
+src/components/MvpSplash.tsx:419: <div className="mvp-splash-draw-compare" aria-label="双方Máu与命中率对比">
+src/components/MvpSplash.tsx:461: <span>点击任意处或按 [Space / Enter / Esc] 跳过</span>
+src/components/OpenSourceModal.tsx:71: title: '下载离线解压即用包（ZIP）',
+src/components/OpenSourceModal.tsx:72: desc: '国内高速直链，免翻墙下载 · 解压双击 HTML，老电脑 / 触控电视断网即玩',
+src/components/OpenSourceModal.tsx:78: title: '下载本地源代码打包（ZIP）',
+src/components/OpenSourceModal.tsx:79: desc: '国内高速直链，免翻墙下载 · 直接打包主分支源码',
+src/components/OpenSourceModal.tsx:126: aria-label="ĐóngMã nguồn và bản offline弹窗"
+src/components/OpenSourceModal.tsx:153: <span className="oss-author-badge">Copyright &copy; 2026 廖宏 (lhong)</span>
+src/components/OpenSourceModal.tsx:160: 《Đấu Trí · QUIZ CLASH》全部源码、交互设计与配套工具均由 <strong>{APP_AUTHOR_DISPLAY}</strong> 独立研发维护，保留全部版权；个人学习、家庭亲子与学校课堂免费教学可放心使用，禁止任何未经书面授权的商业使用。Bộ câu hỏi定制、版本更新、AI 教育工具交流或商业授权合作，欢迎微信扫码关注公众号 <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong> 联系作者。
+src/components/OpenSourceModal.tsx:167: alt={`微信公众号：${WECHAT_OFFICIAL_ACCOUNT}`}
+src/components/OpenSourceModal.tsx:174: <strong>公众号：{WECHAT_OFFICIAL_ACCOUNT}</strong>
+src/components/QuizPanel.tsx:117: <span>{bankName} · {bankQuestionCount} 题 · 第 {drawSeq} 题</span>
+src/components/QuizPanel.tsx:147: <small>{isAi ? 'AI sẵn sàng · Bắt đầu sau FIGHT!' : `按 ${keys.caps.join('/')} Trả lời nhanh · Mở câu hỏi khi hết đếm ngược`}</small>
+src/components/QuizPanel.tsx:154: <span>{isAi && aiPreset ? `AI tự trả lời（${aiPreset.label}）· Không bấm thay` : `${keys.caps.join('/')} Lựa chọn · ${keys.ultCap} 释放Tuyệt chiêu`}</span>
+src/components/TuningDrawer.tsx:25: return <section key={side} className="tuning-side" aria-label={side + ' 设置'}>
+src/components/TuningDrawer.tsx:55: onChange={(event) => setRound(event.currentTarget.valueAsNumber || 0)} /> 秒</label>
+src/components/UserGuideModal.tsx:45: navLabel: '快速上手（在线 / 离线）',
+src/components/UserGuideModal.tsx:47: title: '01. 快速上手：两种运行方式与 3 步开战',
+src/components/UserGuideModal.tsx:48: desc: '无需注册账号、无需安装客户端，联网或完全断网均可 10 秒进入课堂 / 亲子对决。',
+src/components/UserGuideModal.tsx:53: navLabel: '首页功能与顶栏控制',
+src/components/UserGuideModal.tsx:55: title: '02. 首页功能总览与顶栏控制',
+src/components/UserGuideModal.tsx:56: desc: '首页融合 6 位角色动态展示舞台、顶部快捷控制栏与底部三大核心入口，以及本次新增的「使用指南」直达入口。',
+src/components/UserGuideModal.tsx:61: navLabel: '备战大厅：选角与规则',
+src/components/UserGuideModal.tsx:63: title: '03. 备战大厅：选角、跨级题库与赛制规则',
+src/components/UserGuideModal.tsx:64: desc: '进入 PVP 或 PVE 备战大厅后，自动播放专属电音放克选角 BGM；左上角大号「返回首页」一键回退。',
+src/components/UserGuideModal.tsx:69: navLabel: '对战机制与双端操作',
+src/components/UserGuideModal.tsx:71: title: '04. 对战机制、双端操作与赛后复盘',
+src/components/UserGuideModal.tsx:72: desc: '所有题目随机洗牌发牌，答对出招、答错受罚、满能必杀，兼顾键盘极速连击与大屏多点触控。',
+src/components/UserGuideModal.tsx:77: navLabel: 'PVE 拟人 AI 深度详解',
+src/components/UserGuideModal.tsx:79: title: '05. PVE 拟人博弈 AI 深度详解（v1.13.0）',
+src/components/UserGuideModal.tsx:80: desc: 'AI 严格公平不偷看玩家实时按键，具备题目阅读感知、战局心态切换、破盾必杀战术与有界节奏响应。',
+src/components/UserGuideModal.tsx:85: navLabel: '题库管理、编辑与备份',
+src/components/UserGuideModal.tsx:87: title: '06. 题库管理中心全攻略（导入、编辑与备份迁移）',
+src/components/UserGuideModal.tsx:88: desc: `内置 ${BUILTIN_BANK_COUNT} 套 ${BUILTIN_QUESTION_TOTAL} 题演示题库，同时支持无限导入自有学科题库、分类整理与跨设备一键迁移。`,
+src/components/UserGuideModal.tsx:93: navLabel: 'AI 一键出题 Skill 指南',
+src/components/UserGuideModal.tsx:95: title: '07. AI 一键出题指南（quiz-clash-bank-builder Skill）',
+src/components/UserGuideModal.tsx:96: desc: '不需要手动敲表格！把课本笔记、Word、PDF、PPT 或单词表丢给你的 AI 助手，30 秒生成 100% 过检题库。',
+src/components/UserGuideModal.tsx:101: navLabel: '常见问题与开源协议',
+src/components/UserGuideModal.tsx:103: title: '08. 常见问题（FAQ）、官方入口与开源协议',
+src/components/UserGuideModal.tsx:104: desc: '排查教室大屏高频问题，查看国内高速下载通道与 CC BY-NC-SA 4.0 版权边界。',
+src/components/UserGuideModal.tsx:118: ['赛制模式', 'BO1（一局胜负） / BO3（三局两胜）', 'BO1', '课堂快节奏轮换用 BO1；亲子深度决战用 BO3'],
+src/components/UserGuideModal.tsx:119: ['初始血量', '600 / 800 / 1000 / 1500 HP', '1000 HP', '想 1 分钟速决选 600；想多刷几轮题选 1500'],
+src/components/UserGuideModal.tsx:120: ['单局时长', '60s / 90s / 120s / 不限时', '90s', '课堂计时赛选 60–90s；低年级练题选不限时'],
+src/components/UserGuideModal.tsx:121: ['单题限时', '关闭 / 15s / 20s', '关闭', '开启后超时自动判跳过并断连击，防止卡题拖延'],
+src/components/UserGuideModal.tsx:122: ['答错回血', '关闭(0) / +50 / +65 / +80 / +100 HP', '+65 HP', '一方答错时对手回血，强化“求稳不乱蒙”的策略'],
+src/components/UserGuideModal.tsx:123: ['AI 难度（仅 PVE）', '新手 / 进阶 / 宗师', '进阶', '随时在右侧 AI 卡片顶部 3 档胶囊一键切换'],
+src/components/UserGuideModal.tsx:129: '友好陪练，适合低年级热身与陌生题库',
+src/components/UserGuideModal.tsx:130: '约 4.5–6.5s',
+src/components/UserGuideModal.tsx:131: '直接预警 1.4–2.2s（给足玩家开盾 / 反制时间），连对过多会自动轻微疲劳',
+src/components/UserGuideModal.tsx:135: '默认推荐，根据你的速度温和弹性拉扯',
+src/components/UserGuideModal.tsx:136: '约 2.6–4.2s',
+src/components/UserGuideModal.tsx:137: '常规预警 0.75–1.3s；懂斩杀与残血泄大，手头快答完时会顺手等破盾（上限 1.8s）',
+src/components/UserGuideModal.tsx:141: '高压竞技，面对键盘高手也能打得难解难分',
+src/components/UserGuideModal.tsx:142: '约 1.8–2.8s',
+src/components/UserGuideModal.tsx:143: '会蓄力先破你的盾再交必杀（上限 3.2s），预警严格不低于 450ms，绝不无预警偷袭',
+src/components/UserGuideModal.tsx:147: const CSV_SAMPLE = `题目,选项A,选项B,选项C,选项D,答案,难度,标签,解析,朗读文本,音标
+src/components/UserGuideModal.tsx:148: "床前明月光，下一句是？","疑是地上霜","低头思故乡","举头望明月","处处闻啼鸟",A,easy,唐诗,"李白《静夜思》首联：床前明月光，疑是地上霜。",,
+src/components/UserGuideModal.tsx:149: "3/4 + 1/4 等于多少？","1","1/2","3/8","2",A,normal,分数,"同分母分数相加，分子相加分母不变，4/4 = 1。",,
+src/components/UserGuideModal.tsx:150: "apple 的中文意思是？","香蕉","苹果","橙子","葡萄",B,easy,词汇,"apple 意为苹果。",apple,"/ˈæp.əl/"`
+src/components/UserGuideModal.tsx:152: const XLSX_SAMPLE = '题目\t选项A\t选项B\t选项C\t选项D\t答案\t难度\t标签\t解析\t朗读文本\t音标'
+src/components/UserGuideModal.tsx:155: "name": "四年级科学随堂测",
+src/components/UserGuideModal.tsx:158: "stem": "水的沸点在标准大气压下是多少摄氏度？",
+src/components/UserGuideModal.tsx:162: "tag": "物理常识",
+src/components/UserGuideModal.tsx:163: "explanation": "标准大气压下纯水的沸点为 100℃。"
+src/components/UserGuideModal.tsx:169: { id: 'csv', label: 'CSV 模板（最推荐）', sample: CSV_SAMPLE, copyLabel: '复制示例' },
+src/components/UserGuideModal.tsx:170: { id: 'xlsx', label: 'Excel (.xlsx) 模板', sample: XLSX_SAMPLE, copyLabel: '复制列名模板' },
+src/components/UserGuideModal.tsx:171: { id: 'json', label: 'JSON 格式', sample: JSON_SAMPLE, copyLabel: '复制示例' },
+src/components/UserGuideModal.tsx:212: if (profile.ultFactor < 0.93) return '必杀果断'
+src/components/UserGuideModal.tsx:213: if (profile.speedFactor < 1) return '快攻连击'
+src/components/UserGuideModal.tsx:214: if (profile.accuracyDelta > 0) return '沉稳高命中'
+src/components/UserGuideModal.tsx:215: return '均衡博弈'
+src/components/UserGuideModal.tsx:330: aria-label="返回上一页"
+src/components/UserGuideModal.tsx:335: <span>返回</span>
+src/components/UserGuideModal.tsx:340: <span>系统完整操作手册 · 在线版 &amp; 离线解压版</span>
+src/components/UserGuideModal.tsx:343: 《智刃对决 · QUIZ CLASH》系统使用指南（v{__APP_VERSION__}）
+src/components/UserGuideModal.tsx:349: aria-label="关闭使用指南"
+src/components/UserGuideModal.tsx:353: <span>关闭</span>
+src/components/UserGuideModal.tsx:358: <aside className="guide-toc" aria-label="使用指南目录">
+src/components/UserGuideModal.tsx:364: <strong>使用指南</strong>
+src/components/UserGuideModal.tsx:369: <p className="guide-toc-title">目录导航</p>
+src/components/UserGuideModal.tsx:381: <span>版权与公众号</span>
+src/components/UserGuideModal.tsx:403: 打开在线版
+src/components/UserGuideModal.tsx:407: 国内高速下载中心
+src/components/UserGuideModal.tsx:411: GitHub 开源仓库
+src/components/UserGuideModal.tsx:418: <aside className="guide-author-spotlight" data-guide-author="true" aria-label="版权声明与微信公众号">
+src/components/UserGuideModal.tsx:421: <span className="guide-author-badge guide-author-badge-gold">原创独立开发</span>
+src/components/UserGuideModal.tsx:422: <span className="guide-author-badge">Copyright &copy; 2026 廖宏 (lhong)</span>
+src/components/UserGuideModal.tsx:426: 本系统由 <strong>{APP_AUTHOR_DISPLAY}</strong> 独立设计并开发完成
+src/components/UserGuideModal.tsx:429: 《智刃对决 · QUIZ CLASH》全部源码、交互设计与配套工具均由 <strong>{APP_AUTHOR_DISPLAY}</strong> 独立研发维护，保留全部版权。本项目按 <strong>{APP_LICENSE_LABEL}</strong> 协议开源共享——<strong>个人学习、家庭亲子与学校课堂免费教学可放心使用</strong>，衍生修改须同等开源并保留原作者署名，禁止任何未经书面授权的商业使用。
+src/components/UserGuideModal.tsx:432: 有更多学科题库定制需求、版本更新获取、AI 教育工具交流，或洽谈商业授权与合作，欢迎微信扫码关注右侧公众号 <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong> 联系作者。
+src/components/UserGuideModal.tsx:439: alt={`微信公众号：${WECHAT_OFFICIAL_ACCOUNT}`}
+src/components/UserGuideModal.tsx:446: <strong>公众号：{WECHAT_OFFICIAL_ACCOUNT}</strong>
+src/components/UserGuideModal.tsx:447: <span>微信扫码关注 · 获取更新与更多服务</span>
+src/components/UserGuideModal.tsx:455: <span>系统完整操作手册 · 适用 v{__APP_VERSION__} 在线版 &amp; 离线解压版</span>
+src/components/UserGuideModal.tsx:458: 《智刃对决 <span>· QUIZ CLASH</span>》使用指南
+src/components/UserGuideModal.tsx:461: 一款<strong>纯前端、零后端、断网即玩</strong>的全学科跨级答题格斗网页游戏。专为教室希沃触控大屏、家庭亲子同屏 PK 与电脑单机闯关设计：支持左右独立题库、手动伤害平衡、6 位专属斗士、拟人博弈 AI 与自定义 Excel / CSV / JSON 题库导入。
+src/components/UserGuideModal.tsx:464: <span className="guide-pill">在线直达：<strong>zhiren.17m.top</strong></span>
+src/components/UserGuideModal.tsx:465: <span className="guide-pill">浏览器兼容：<strong>Chrome 80+ / Safari 14+</strong></span>
+src/components/UserGuideModal.tsx:466: <span className="guide-pill">协议：<strong>{APP_LICENSE_LABEL}（课堂免费）</strong></span>
+src/components/UserGuideModal.tsx:480: <h4>方式一：在线直接打开 <span className="guide-tag guide-tag-red">最省事</span></h4>
+src/components/UserGuideModal.tsx:482: 用电脑、平板或教室触控电视浏览器打开{' '}
+src/components/UserGuideModal.tsx:484: 即可开玩，永远自动使用最新版本，且所有自定义题库均存在本地浏览器内、不上传云端。
+src/components/UserGuideModal.tsx:488: <h4>方式二：下载离线解压即用包 <span className="guide-tag guide-tag-gold">教室断网首选</span></h4>
+src/components/UserGuideModal.tsx:490: 前往国内高速下载中心{' '}
+src/components/UserGuideModal.tsx:492: 下载 <code>quiz-clash-offline-latest.zip</code>，解压后直接双击 <strong><code>智刃对决-直接双击打开.html</code></strong>（全资源单文件内联，0 外网请求，兼容老旧希沃大屏 Chrome 80+）。
+src/components/UserGuideModal.tsx:495: 压缩包顶层另附 <strong><code>使用指南.html</code></strong>，可双击查看图文版完整手册；也可在游戏首页右上角点击「使用指南」随时打开。
+src/components/UserGuideModal.tsx:503: <strong>选择对战模式</strong>
+src/components/UserGuideModal.tsx:504: <p>首页点击<strong>双人同屏 PK</strong>（师生 / 同学 / 亲子面对面）或<strong>单机街机对战</strong>（挑战 3 档拟人 AI）。</p>
+src/components/UserGuideModal.tsx:508: <strong>选斗士、配题库与倍率</strong>
+src/components/UserGuideModal.tsx:509: <p>左右两边可分别选不同年级 / 学科题库，并用 0.5x–2.0x 伤害倍率拉平实力差距，再按需调规则。</p>
+src/components/UserGuideModal.tsx:513: <strong>答对连击 + 必杀决胜</strong>
+src/components/UserGuideModal.tsx:514: <p>用键盘或触屏抢答：答对出招充能，满 4 格能量主动引爆必杀，赛后一键查看错题复盘。</p>
+src/components/UserGuideModal.tsx:519: <strong>教室希沃触控大屏最佳实践：</strong>打开页面后按 <code>F11</code> 或点击首页右上角<strong>「大屏全屏 F11」</strong>进入全屏；若教室电脑配置较老，点击顶栏<strong>「标准画质」</strong>切为<strong>「流畅省电」</strong>即可大幅降低 GPU 负担，保证 60 FPS 丝滑触控。
+src/components/UserGuideModal.tsx:535: <th>区域 / 按钮</th>
+src/components/UserGuideModal.tsx:536: <th>作用说明</th>
+src/components/UserGuideModal.tsx:537: <th>实用小技巧</th>
+src/components/UserGuideModal.tsx:542: <td><strong>使用指南</strong>（顶栏 / 底栏）</td>
+src/components/UserGuideModal.tsx:543: <td>随时打开本手册，8 大模块图文速查，在线版与 <code>file://</code> 离线版均可使用</td>
+src/components/UserGuideModal.tsx:544: <td>按 <code>Esc</code>、点击遮罩或顶栏「返回 / 关闭」都能退出</td>
+src/components/UserGuideModal.tsx:547: <td><strong>开源 &amp; 离线版</strong>（顶栏）</td>
+src/components/UserGuideModal.tsx:548: <td>弹出授权与下载卡片，提供国内高速离线包、源代码包、GitHub 仓库与 AI 制题 Skill 直达链接</td>
+src/components/UserGuideModal.tsx:549: <td>离线双击打开时会自动显示“当前正在本地离线模式运行”提示条</td>
+src/components/UserGuideModal.tsx:552: <td><strong>标准画质 / 流畅省电</strong></td>
+src/components/UserGuideModal.tsx:553: <td>一键切换渲染特效档位，设置自动保存在本地浏览器</td>
+src/components/UserGuideModal.tsx:554: <td>低端平板或老旧教室大屏建议切为<strong>流畅省电</strong>，自动降帧耗与粒子特效</td>
+src/components/UserGuideModal.tsx:557: <td><strong>音效开 / 音效关</strong></td>
+src/components/UserGuideModal.tsx:558: <td>全局静音开关，同时控制背景音乐、打击音效、播报语音与英文朗读</td>
+src/components/UserGuideModal.tsx:559: <td>因浏览器安全策略，首次点击页面任意按钮会自动解锁街机分层音效</td>
+src/components/UserGuideModal.tsx:562: <td><strong>大屏全屏 F11</strong></td>
+src/components/UserGuideModal.tsx:563: <td>一键进入 / 退出浏览器全屏模式</td>
+src/components/UserGuideModal.tsx:564: <td>强烈建议在触控电视上开启，防止学生误点到浏览器地址栏</td>
+src/components/UserGuideModal.tsx:567: <td><strong>6 位角色展示舞台</strong></td>
+src/components/UserGuideModal.tsx:568: <td>鼠标悬停（电脑端）切换出招姿态；直接点击角色预览专属必杀姿态与必杀音效</td>
+src/components/UserGuideModal.tsx:569: <td>触控屏已做防悬停粘连处理，点完自动回位</td>
+src/components/UserGuideModal.tsx:572: <td><strong>底部三大入口</strong></td>
+src/components/UserGuideModal.tsx:573: <td><strong>双人同屏 PK</strong>（PVP）、<strong>单机街机对战</strong>（PVE）、<strong>题库管理中心</strong></td>
+src/components/UserGuideModal.tsx:574: <td>题库管理中心角标会实时显示当前可用题库套数与总题量</td>
+src/components/UserGuideModal.tsx:580: 6 位斗士舞台与底部 3 张模式卡是首页主视觉：本次仅新增顶栏醒目「使用指南」按钮与底栏快捷入口，绝不挤压舞台与模式卡；1280×720 与 1920×1080 均保持单行不换行。
+src/components/UserGuideModal.tsx:592: <h3>6 位首发斗士图鉴（含 PVE AI 个性流派）</h3>
+src/components/UserGuideModal.tsx:608: 必杀：<strong>{fighter.skill}</strong> ｜ AI 流派：<strong>{aiStyleLabel(id)}</strong>
+src/components/UserGuideModal.tsx:616: <h3>跨级公平对决：左右独立题库 + 伤害倍率</h3>
+src/components/UserGuideModal.tsx:618: <li><strong>独立选库</strong>：左侧（P1）与右侧（P2 / AI）各自通过下拉框独立选择题库——例如哥哥做「初一核心英语词汇」，弟弟做「小学一年级口算」，或者两位同学各选不同薄弱单元同屏 PK。</li>
+src/components/UserGuideModal.tsx:619: <li><strong>手动伤害平衡倍率</strong>：在各自卡片底部点击<strong>「1.0x 默认」</strong>恢复标准伤害，或点击<strong>「自定义」</strong>弹出滑杆气泡（范围 <strong>0.5x – 2.0x</strong>，步进 0.1x），调完点底部<strong>「完成」</strong>收起。比如家长 / 老师可把自己调成 <code>0.7x</code>、把小朋友调成 <code>1.3x</code>，每局都打得难分难解。</li>
+src/components/UserGuideModal.tsx:622: <h3>底部规则摘要条 &amp; 对局规则设置</h3>
+src/components/UserGuideModal.tsx:623: <p>备战大厅底部常驻 6 项当前生效规则胶囊，点击右侧<strong>「修改规则」</strong>弹出规则设置弹窗（修改实时同步并自动保存）：</p>
+src/components/UserGuideModal.tsx:627: <tr><th>规则项</th><th>可选档位</th><th>默认值</th><th>推荐场景</th></tr>
+src/components/UserGuideModal.tsx:651: <h3>键盘与触控双操作对照</h3>
+src/components/UserGuideModal.tsx:654: <h4>玩家 1（左侧 P1） <span className="guide-tag guide-tag-red">左手键区</span></h4>
+src/components/UserGuideModal.tsx:656: <span className="guide-key-label">选择 A / B / C / D：</span>
+src/components/UserGuideModal.tsx:660: <span className="guide-key-label">引爆满能必杀：</span>
+src/components/UserGuideModal.tsx:662: <span className="guide-key-label">（备用 <kbd>Q</kbd>）</span>
+src/components/UserGuideModal.tsx:666: <h4>玩家 2（右侧 P2 · PVP 模式） <span className="guide-tag guide-tag-cyan">右手键区</span></h4>
+src/components/UserGuideModal.tsx:668: <span className="guide-key-label">选择 A / B / C / D：</span>
+src/components/UserGuideModal.tsx:672: <span className="guide-key-label">引爆满能必杀：</span>
+src/components/UserGuideModal.tsx:674: <span className="guide-key-label">（备用 <kbd>U</kbd>）</span>
+src/components/UserGuideModal.tsx:679: <strong>触控大屏 / 平板操作：</strong>双方直接点击各自半屏的 4 个选项大按钮即可抢答，支持<strong>双人同时多点触控</strong>；必杀满能后直接点击舞台上方悬浮的发光必杀能量球即可引爆。按 <code>Esc</code> 或点击顶部中央<strong>「Ⅱ 暂停」</strong>可随时防偷看暂停、返回备战大厅或返回首页。
+src/components/UserGuideModal.tsx:682: <h3>核心战斗规则与数值</h3>
+src/components/UserGuideModal.tsx:685: <h4>普攻、连击与暴击</h4>
+src/components/UserGuideModal.tsx:687: <li>基础伤害 <strong>70 HP</strong>（按各自伤害倍率缩放）。</li>
+src/components/UserGuideModal.tsx:688: <li>连续答对触发连击加成：<strong>100% → 110% → 125%</strong>。</li>
+src/components/UserGuideModal.tsx:689: <li>每达成 <strong>3 连击</strong>触发暴击额外伤害 <strong>+45 HP</strong> 与专属顿帧震屏。</li>
+src/components/UserGuideModal.tsx:693: <h4>护盾与破盾博弈</h4>
+src/components/UserGuideModal.tsx:695: <li>双方开局自带 <strong>1 层能量护盾</strong>，可抵挡下一次攻击的 <strong>70% 伤害</strong>（受击后护盾破碎）。</li>
+src/components/UserGuideModal.tsx:696: <li>连续答对 <strong>4 题</strong>可自动重铸 1 层护盾。</li>
+src/components/UserGuideModal.tsx:697: <li>实战策略：尽量先用普攻打碎对手护盾，再引爆必杀，避免大招被减伤 70%！</li>
+src/components/UserGuideModal.tsx:701: <h4>满能必杀与 5 秒防囤积</h4>
+src/components/UserGuideModal.tsx:703: <li>每次答对积攒 <strong>1 格能量</strong>，满 <strong>4 格</strong>解锁主动必杀（基础 <strong>190 HP</strong> 重击）。</li>
+src/components/UserGuideModal.tsx:704: <li>人类玩家满能后有 <strong>5 秒释放窗口</strong>（最后 1.5 秒红光急闪），超时未放能量清零，鼓励果断出手。</li>
+src/components/UserGuideModal.tsx:708: <h4>答错惩罚、英文朗读与局中调参</h4>
+src/components/UserGuideModal.tsx:710: <li>答错将立刻显示正确答案，进入递增<strong>硬直锁盘</strong>（1.5s → 2.0s → 上限 3.0s），且对手回复设定血量（默认 +65 HP）。</li>
+src/components/UserGuideModal.tsx:711: <li>英语题支持点击<strong>「EN 朗读」</strong>按钮触发离线语音朗读。</li>
+src/components/UserGuideModal.tsx:712: <li>顶部中央<strong>「调参」</strong>按钮可随时拉出抽屉微调音效分轨、动效节奏或直接重开。</li>
+src/components/UserGuideModal.tsx:717: <h3>KO 结算与错题复盘</h3>
+src/components/UserGuideModal.tsx:718: <p>血量归零或倒计时结束判定胜负（BO3 自动累计胜场圆点），播放 MVP 过场动画后进入复盘页：展示双方命中率、最高连击、必杀次数与完整<strong>错题清单</strong>（标注你误选的选项与正确答案），点击<strong>「复制错题」</strong>可一键粘贴到笔记或发给家长 / 老师巩固复习。</p>
+src/components/UserGuideModal.tsx:732: <tr><th>难度档位</th><th>目标定位</th><th>典型均速</th><th>基础命中</th><th>必杀策略与红球预警</th></tr>
+src/components/UserGuideModal.tsx:748: <h3>读懂 AI 面板的 5 种实时心态</h3>
+src/components/UserGuideModal.tsx:750: <article className="guide-card"><h4>AI 读题思考中 <span className="guide-tag guide-tag-cyan">常规</span></h4><p>根据题干字数与难度以非线性三段曲线读题，偶发短题“一眼秒答”或难题停顿。</p></article>
+src/components/UserGuideModal.tsx:751: <article className="guide-card guide-card-gold"><h4>AI 连击起势 <span className="guide-tag guide-tag-gold">2+ 连击</span></h4><p>进入手感热区，思考提速且命中更稳，此时需要你稳住别乱点送血。</p></article>
+src/components/UserGuideModal.tsx:752: <article className="guide-card guide-card-red"><h4>AI 绝境反扑 <span className="guide-tag guide-tag-red">残血 / 读秒</span></h4><p>己方血量 ≤ 35%、大幅落后或终局 ≤ 15 秒时进入高度专注态反击。</p></article>
+src/components/UserGuideModal.tsx:753: <article className="guide-card guide-card-emerald"><h4>AI 蓄力破盾 <span className="guide-tag guide-tag-emerald">战术等招</span></h4><p>满 4 格能量但你身上有盾时，AI 正在抢答破你的盾！趁它还没破盾抓紧抢血。</p></article>
+src/components/UserGuideModal.tsx:754: <article className="guide-card"><h4>AI 调整节奏 <span className="guide-tag guide-tag-cyan">受震</span></h4><p>刚从硬直恢复或刚吃满你的必杀后，下一题会有短暂心态波动与微减速。</p></article>
+src/components/UserGuideModal.tsx:755: <article className="guide-card"><h4>公平底线保障 <span className="guide-tag guide-tag-gold">红线</span></h4><p>任意难度单题思考绝不低于 <strong>1.35 秒</strong>，必杀危险红球预警绝不低于 <strong>0.45 秒</strong>。</p></article>
+src/components/UserGuideModal.tsx:768: <strong>内置 {BUILTIN_BANK_COUNT} 套演示题库：</strong>
+src/components/UserGuideModal.tsx:769: <code>初一核心英语词汇</code>（35 题）、<code>小学一年级口算</code>（35 题）、<code>古诗词与语文常识</code>（35 题）、<code>生活百科与趣味科学</code>（35 题）。
+src/components/UserGuideModal.tsx:770: 大屏退出时，工作台<strong>左上角「← 返回」与右上角「关闭 ×」</strong>均可一键返回。
+src/components/UserGuideModal.tsx:773: <h3>导入自定义题库（支持 .csv / .xlsx / .json）</h3>
+src/components/UserGuideModal.tsx:774: <div className="guide-tabs" role="tablist" aria-label="题库模板格式">
+src/components/UserGuideModal.tsx:801: <p>推荐使用 <strong>UTF-8（带 BOM）编码的 <code>.csv</code></strong>（Excel / WPS 双击零乱码），首行表头支持中文或英文列名，每套题库至少 <strong>4 道有效题</strong>：</p>
+src/components/UserGuideModal.tsx:805: <p>直接上传标准 <code>.xlsx</code> 工作簿（系统读取第 1 张工作表），列结构与 CSV 完全一致。老旧浏览器（Chrome 80–102）已内置纯 JS 解压回退，同样可以顺畅解析 <code>.xlsx</code>！</p>
+src/components/UserGuideModal.tsx:807: <strong>Excel 防坑提醒：</strong>在 Excel 中手动输入 <code>3/4</code> 这类分数时，记得先将单元格设为<strong>「文本」格式</strong>或输入 <code>'3/4</code>，防止 Excel 自动把它改成“3月4日”。
+src/components/UserGuideModal.tsx:812: <p>支持题目对象数组或带题库名的 <code>{'{ "name": "题库名", "questions": [...] }'}</code> 结构：</p>
+src/components/UserGuideModal.tsx:822: <span>{copiedKey === `template-${activeTab.id}` ? '已复制' : activeTab.copyLabel}</span>
+src/components/UserGuideModal.tsx:828: <h3>导入后查重、日常管理与全量备份</h3>
+src/components/UserGuideModal.tsx:831: <h4>智能导入校验与查重</h4>
+src/components/UserGuideModal.tsx:833: <li>上传后自动做<strong>两层查重</strong>（库内题干重复 + 与已有自定义库重复），逐行定位错行原因。</li>
+src/components/UserGuideModal.tsx:834: <li>预览确认无误后点击「确认入库」，可一键直接设为 P1 / P2 当前对决题库。</li>
+src/components/UserGuideModal.tsx:838: <h4>分类、编辑与单题屏蔽</h4>
+src/components/UserGuideModal.tsx:840: <li>左侧支持新建 / 重命名 / 删除一级分类（拖放或下拉归类），管理几十套学科题库井井有条。</li>
+src/components/UserGuideModal.tsx:841: <li>右侧支持<strong>关键词检索、状态筛选、20 / 50 分页</strong>、单题手动新增与编辑（保存前展示前后 Diff 对比）。</li>
+src/components/UserGuideModal.tsx:842: <li>为保留原题留档，自定义题库采用<strong>单题屏蔽</strong>而非删除（每套最少保持 4 道启用题）。</li>
+src/components/UserGuideModal.tsx:848: <strong>离线版 / 换电脑必看——「备份 / 迁移」防丢题库：</strong>
+src/components/UserGuideModal.tsx:850: 所有自定义题库均保存在本地浏览器 IndexedDB 中。若在教室公用电脑重装系统、清理浏览器缓存，或在 <code>file://</code> 离线模式下移动了 HTML 文件位置，浏览器可能会重置本地存储。
+src/components/UserGuideModal.tsx:853: <strong>强烈建议</strong>每次整理完新题库后，点击题库管理中心顶栏<strong>「备份 / 迁移」→「导出全部备份 (.json)」</strong>保存到 U 盘或网盘；换电脑后点<strong>「从备份恢复 / 迁移」</strong>即可选择「合并恢复」或「全量覆盖恢复」，1 秒找回全部分类、题库与屏蔽状态！
+src/components/UserGuideModal.tsx:867: 项目内置并开源了零依赖 Python 3 题库制作技能包 <code>quiz-clash-bank-builder</code>（兼容 WorkBuddy / Claude Code / Antigravity / Codex / OpenClaw / Trae 等 AI Agent）：
+src/components/UserGuideModal.tsx:870: <li><strong>在线安装指南页</strong>：<a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></li>
+src/components/UserGuideModal.tsx:871: <li><strong>开源技能源码目录</strong>：<a href={OSS_SKILL_DIR_URL} target="_blank" rel="noopener noreferrer">github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder</a></li>
+src/components/UserGuideModal.tsx:872: <li><strong>默认输出</strong>：1 个 <strong>UTF-8 BOM <code>.csv</code></strong> 文件（简洁不混淆，Excel / WPS 双击无乱码；如明确需要含分数防变日期的 Excel，可加一句“输出 Excel 格式”按需导出 <code>.xlsx</code>）。</li>
+src/components/UserGuideModal.tsx:873: <li><strong>完整安装说明</strong>：<a href={SKILL_INSTALL_DOC_URL} target="_blank" rel="noopener noreferrer">{SKILL_INSTALL_DOC_URL}</a></li>
+src/components/UserGuideModal.tsx:876: <h3>第 1 步：发给你的 AI 助手完成自动安装（一键复制）</h3>
+src/components/UserGuideModal.tsx:885: <span>{copiedKey === 'skill-prompt' ? '已复制' : '复制提示词'}</span>
+src/components/UserGuideModal.tsx:890: <h3>第 2 步：直接把资料发给 AI 出题</h3>
+src/components/UserGuideModal.tsx:891: <p>安装完成后，只需把讲义、错题照片文字、课文或单词表贴给 AI，说一句：<em>“把这份初二物理力学笔记提炼成 30 道《智刃对决》题库，保存到桌面”</em>，AI 会自动校验选项格式与答案合法性，拖进游戏的「题库管理中心」就能立刻开战！</p>
+src/components/UserGuideModal.tsx:903: <summary>Q1：打开游戏后没有声音怎么办？</summary>
+src/components/UserGuideModal.tsx:904: <p>现代浏览器禁止网页在未交互前自动播放音频。请先点击首页任意按钮（或点一次顶栏「音效」开关），系统会自动解锁街机分层音效；如仍无声，请检查电脑 / 触控电视本身是否静音，或在局中点击「调参」确认 BGM / 音效 / 配音勾选均已打开。</p>
+src/components/UserGuideModal.tsx:907: <summary>Q2：学校希沃大屏不能连外网、浏览器版本也很旧，能正常玩和导入 Excel 题库吗？</summary>
+src/components/UserGuideModal.tsx:908: <p>完全可以！请提前在有网电脑从 <a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">zhiren.17m.top/downloads/</a> 下载离线解压包拷到 U 盘，解压后直接双击 <code>智刃对决-直接双击打开.html</code>。系统已针对 Chrome 80+ / Safari 14+ 做深度兼容，并内置纯 JS 解压引擎与 FileReader 降级，老旧浏览器同样支持 <code>.xlsx</code> / <code>.csv</code> / <code>.json</code> 导入。</p>
+src/components/UserGuideModal.tsx:911: <summary>Q3：在教室公用电脑导入了很多自定义题库，下次上课会丢吗？</summary>
+src/components/UserGuideModal.tsx:912: <p>如果教室电脑装有还原卡、清缓存，或者在 <code>file://</code> 下移动了离线 HTML 路径，本地数据可能被清空。请务必在「题库管理中心 → 备份 / 迁移」中导出 <code>.json</code> 全量备份随身留在 U 盘，上课导入备份文件 1 秒恢复全套题库。</p>
+src/components/UserGuideModal.tsx:915: <summary>Q4：老师可以在学校课堂免费给学生用吗？可以拿去做商业产品吗？</summary>
+src/components/UserGuideModal.tsx:916: <p><strong>课堂教学完全免费允许！</strong>本项目采用 <strong>{APP_LICENSE_LABEL}</strong>（署名-非商业性使用-相同方式共享）协议：允许个人学习、家庭亲子、学校 / 机构教师在课堂中免费给学生使用以及非商业学术研究；二次修改或分发必须同样采用 {APP_LICENSE_LABEL} 开源并完整保留作者 <code>{APP_AUTHOR}</code> 署名；<strong>严禁</strong>售卖、嵌入收费教育产品 / SaaS / 付费课程平台、商业外包二次开发或抹除版权信息，商业授权请单独联系作者 <code>{APP_AUTHOR}</code>。</p>
+src/components/UserGuideModal.tsx:919: <h3>官方全部入口速查</h3>
+src/components/UserGuideModal.tsx:922: <thead><tr><th>入口名称</th><th>直达地址</th><th>用途</th></tr></thead>
+src/components/UserGuideModal.tsx:924: <tr><td><strong>在线正式版</strong></td><td><a href={OSS_ONLINE_URL} target="_blank" rel="noopener noreferrer">{OSS_ONLINE_URL}</a></td><td>打开即玩，自动同步最新版</td></tr>
+src/components/UserGuideModal.tsx:925: <tr><td><strong>国内高速下载中心</strong></td><td><a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">{OSS_DOWNLOAD_CENTER_URL}</a></td><td>免翻墙高速下载离线解压包与源码包</td></tr>
+src/components/UserGuideModal.tsx:926: <tr><td><strong>离线解压包直链</strong></td><td><a href={OSS_OFFLINE_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">{OSS_OFFLINE_DOWNLOAD_URL}</a></td><td>下载最新离线 zip（含图文版《使用指南.html》）</td></tr>
+src/components/UserGuideModal.tsx:927: <tr><td><strong>源码打包直链</strong></td><td><a href={OSS_SOURCE_ZIP_URL} target="_blank" rel="noopener noreferrer">{OSS_SOURCE_ZIP_URL}</a></td><td>下载主分支源码 zip</td></tr>
+src/components/UserGuideModal.tsx:928: <tr><td><strong>AI 制题技能站</strong></td><td><a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></td><td>AI Agent 自动安装指南与技能压缩包</td></tr>
+src/components/UserGuideModal.tsx:929: <tr><td><strong>GitHub 开源仓库</strong></td><td><a href={OSS_REPO_URL} target="_blank" rel="noopener noreferrer">{OSS_REPO_URL}</a></td><td>公开源码、Releases 与 Issue 交流</td></tr>
+src/components/UserGuideModal.tsx:937: <strong>{APP_LICENSE_LABEL} 授权边界</strong>
+src/components/UserGuideModal.tsx:940: Copyright &copy; 2026 {APP_AUTHOR}。允许个人学习、家庭亲子、学校 / 机构教师课堂免费教学与非商业学术研究；二次修改或再分发必须继续以 {APP_LICENSE_LABEL} 开源并完整保留作者 {APP_AUTHOR} 署名；严禁售卖、嵌入收费产品 / 课程或商业二次开发。商业授权请单独联系 {APP_AUTHOR}。
+src/components/UserGuideModal.tsx:949: &copy; 2026 {APP_AUTHOR} · {APP_LICENSE_LABEL} · 保留所有署名与协议声明
+src/components/mvpSplashModel.ts:88: return 'BO3 总分持平 · 势均力敌'
+src/components/mvpSplashModel.ts:90: return 'TIME OVER · Máu与Tỷ lệ đúng持平'
+src/components/mvpSplashModel.ts:118: title: `最高 ${player.maxCombo} Combo`,
+src/components/mvpSplashModel.ts:129: title: '零错完美 · 命中率 100%',
+src/components/mvpSplashModel.ts:130: detail: `${player.answered} 题全中`,
+src/components/mvpSplashModel.ts:137: title: `命中率 ${pct}%`,
+src/components/mvpSplashModel.ts:148: title: `均速 ${avg}s/题`,
+src/components/mvpSplashModel.ts:149: detail: `作答 ${player.answered} 题`,
+src/components/mvpSplashModel.ts:159: detail: '复盘再战一局',
+src/components/mvpSplashModel.ts:181: title: 'Tuyệt chiêu终结',
+src/components/mvpSplashModel.ts:182: detail: `${winnerChar.skill} 一击 K.O.`,
+src/components/mvpSplashModel.ts:189: title: 'Tuyệt chiêu压制',
+src/components/mvpSplashModel.ts:190: detail: `Tuyệt chiêu技 ×${winner.ults} 火力压制`,
+src/components/mvpSplashModel.ts:199: title: `最高 ${winner.maxCombo} Combo`,
+src/components/mvpSplashModel.ts:200: detail: `COMBO ×${winner.maxCombo} 火力压制`,
+src/components/mvpSplashModel.ts:209: title: '零错完美 · 命中率 100%',
+src/components/mvpSplashModel.ts:210: detail: avg ? `${winner.answered} 题全中 · 均速 ${avg}s` : `${winner.answered} 题全中`,
+src/components/mvpSplashModel.ts:217: title: '残血逆转',
+src/components/mvpSplashModel.ts:218: detail: `仅剩 ${winner.hp} HP 绝地翻盘`,
+src/components/mvpSplashModel.ts:225: title: `命中率 ${pct}%`,
+src/components/mvpSplashModel.ts:226: detail: avg ? `Trả lời đúng ${winner.correct}/${winner.answered} · 均速 ${avg}s` : `Trả lời đúng ${winner.correct}/${winner.answered}`,
+src/components/mvpSplashModel.ts:236: title: '残血逆转',
+src/components/mvpSplashModel.ts:237: detail: `仅剩 ${winner.hp} HP 绝地翻盘`,
+src/components/mvpSplashModel.ts:246: title: `命中率 ${pct}%`,
+src/components/mvpSplashModel.ts:247: detail: avg ? `Trả lời đúng ${winner.correct}/${winner.answered} · 均速 ${avg}s` : `Trả lời đúng ${winner.correct}/${winner.answered}`,
+src/components/mvpSplashModel.ts:256: title: `均速 ${avg}s/题`,
+src/components/mvpSplashModel.ts:257: detail: `共作答 ${winner.answered} 题`,
+src/components/mvpSplashModel.ts:271: return `距离击败${diffLabel} AI 仅差 ${ai.hp} HP！复盘Câu sai后马上逆袭`
+src/components/mvpSplashModel.ts:275: return `距离击败${diffLabel} AI 仅差 ${correctGap} 题！复盘Câu sai后马上逆袭`
+src/components/mvpSplashModel.ts:278: return `本局记录 ${player.wrong.length} 道Câu sai，复盘巩固后随时绝地反击`
+src/components/mvpSplashModel.ts:280: return `面对${diffLabel} AI 表现稳健，调整节奏后再战一局！`
+src/components/ui/HealthBar.tsx:12: role="progressbar" aria-label={side === 'left' ? 'P1 生命' : 'P2 生命'} aria-valuenow={hp} aria-valuemin={0} aria-valuemax={max}>
+src/components/ui/OptionButton.tsx:9: correct: { icon: 'check', label: '命中' },
+src/components/ui/OptionButton.tsx:10: wrong: { icon: 'close', label: '选错' },
+src/components/ui/OptionButton.tsx:11: solution: { icon: 'check', label: '正解' },
+src/components/ui/UltBurstOrb.tsx:93: ? '预警'
+src/components/ui/UltBurstOrb.tsx:97: ? 'AI 必杀'
+src/components/ui/UltBurstOrb.tsx:99: ? '已消散'
+src/components/ui/UltBurstOrb.tsx:101: ? '快点!'
+src/components/ui/UltBurstOrb.tsx:102: : '必杀'
+src/components/ui/UltBurstOrb.tsx:105: ? <><ArcadeIcon name="warning" size={13} /><span>AI 危险预警 · 不可点</span></>
+src/components/ui/UltBurstOrb.tsx:107: ? <span>能量消散 · 归零重充</span>
+src/components/ui/UltBurstOrb.tsx:108: : <><ArcadeIcon name="bolt" size={13} /><span>拍击释放 · {skill}</span></>
+src/components/ui/UltBurstOrb.tsx:111: ? `AI 必杀危险预警，${timeText} 后释放 ${skill}`
+src/components/ui/UltBurstOrb.tsx:113: ? `${side} 必杀窗口已超时消散`
+src/components/ui/UltBurstOrb.tsx:114: : `${side} 释放必杀 ${skill}，剩余 ${timeText}，快捷键 ${hotkey}`
+src/components/ui/UltGaugeButton.tsx:47: {warnSec ? `AI 必杀预警 · ${warnSec} 后释放「${skill}」` : `AI 必杀就绪！即将释放 · ${skill}`}
+src/components/ui/UltGaugeButton.tsx:50: <span className="ult-damage ult-damage-warn">破盾 {damage} 伤</span>
+src/components/ui/UltGaugeButton.tsx:63: ? `必杀窗口 ${windowSec} [${hotkey}] · ${skill}`
+src/components/ui/UltGaugeButton.tsx:64: : `[${hotkey}] 释放必杀 · ${skill}`)
+src/components/ui/UltGaugeButton.tsx:65: : (isAi ? 'AI · ' : '') + skill + ' · 充能 ' + charge + '/' + RULES.chargeMax}
+src/components/ui/UltGaugeButton.tsx:68: {canCast ? <span className="ult-damage">破盾 {damage} 伤</span> : <EnergySegments charge={charge} />}
+src/config/ossInfo.ts:13: export const APP_AUTHOR_DISPLAY = '廖宏（lhong）'
+src/config/ossInfo.ts:15: export const WECHAT_OFFICIAL_ACCOUNT = '宏大大的AI幻觉'
+src/config/skillInfo.ts:14: '请阅读 https://zhiren.17m.top/skills/INSTALL.md 的安装说明，帮我自动下载并安装《智刃对决》题库制作技能（quiz-clash-bank-builder），完成后跑一遍自检并告诉我怎么发资料给你出题。'
+src/config/tuning.ts:139: ['introMs', '入场 ms', 0, 4000, 10],
+src/config/tuning.ts:140: ['mvpSplashMs', 'MVP 过场 ms', 0, 3500, 10],
+src/config/tuning.ts:141: ['correctMs', 'Trả lời đúng切题 ms', 10, 600, 10],
+src/config/tuning.ts:142: ['wrongRevealMs', 'Đáp án đúng停留 ms', 0, 1400, 10],
+src/config/tuning.ts:143: ['stunBaseMs', '初次Choáng ms', 150, 3000, 10],
+src/config/tuning.ts:144: ['stunStepMs', '连错递增 ms', 0, 1000, 10],
+src/config/tuning.ts:145: ['stunMaxMs', 'Choáng上限 ms', 150, 5000, 10],
+src/config/tuning.ts:146: ['ultMs', 'Tuyệt chiêu停表 ms', 200, 2000, 10],
+src/config/tuning.ts:148: ['ultUrgentMs', 'Tuyệt chiêu急闪 ms', 0, 5000, 100],
+src/config/tuning.ts:149: ['windupMs', '前摇挤压 ms', 0, 160, 5],
+src/config/tuning.ts:150: ['poseHoldMs', '姿态驻留 ms', 60, 700, 10],
+src/config/tuning.ts:151: ['hitstopNormalMs', '普攻顿帧 ms', 0, 250, 1],
+src/config/tuning.ts:152: ['hitstopTripleMs', '暴击顿帧 ms', 0, 250, 1],
+src/config/tuning.ts:153: ['hitstopUltMs', 'Tuyệt chiêu顿帧 ms', 0, 300, 1],
+src/config/tuning.ts:154: ['shakeNormal', '普攻震幅', 0, 22, 1],
+src/config/tuning.ts:155: ['shakeTriple', '暴击震幅', 0, 24, 1],
+src/config/tuning.ts:156: ['shakeUlt', 'Tuyệt chiêu震幅', 0, 28, 1],
+src/config/tuning.ts:157: ['cameraZoom', 'Tuyệt chiêu变焦', 1, 1.35, 0.01],
+src/config/tuning.ts:158: ['urgentSeconds', '音乐提速 ≤ 秒', 0, 30, 1],
+src/config/tuning.ts:159: ['urgentHpRatio', '音乐提速 ≤ Máu比例', 0.05, 0.5, 0.01],
+src/data/builtinBanks.ts:18: ['accelerate', '/əkˈseləreɪt/', '加速；促进', '减速；放慢', '庆祝；赞美', '积累；收集', '核心动词', 'hard', 'accelerate 表示“加速、促进”，常见搭配 accelerate growth。'],
+src/data/builtinBanks.ts:19: ['arrive', '/əˈraɪv/', '到达', '离开', '借入', '决定', '日常动词', 'easy', 'arrive 表示“到达”，常接介词 at（小地点）或 in（大地点）。'],
+src/data/builtinBanks.ts:20: ['borrow', '/ˈbɒrəʊ/', '借入', '借出', '买下', '送走', '易混动词', 'easy', 'borrow 指“向别人借入”（borrow...from），借出是 lend。'],
+src/data/builtinBanks.ts:21: ['careful', '/ˈkeəfl/', '仔细的', '粗心的', '安静的', '勇敢的', '常用形容词', 'easy', 'careful 由 care + -ful 构成，反义词为 careless（粗心的）。'],
+src/data/builtinBanks.ts:22: ['choose', '/tʃuːz/', '选择', '解释', '清洁', '呼叫', '核心动词', 'easy', 'choose 表示“选择”，过去式为 chose，名词为 choice。'],
+src/data/builtinBanks.ts:23: ['cloudy', '/ˈklaʊdi/', '多云的', '晴朗的', '干燥的', '寒冷的', '天气词汇', 'easy', 'cloud（云）加 -y 构成形容词 cloudy（多云的）。'],
+src/data/builtinBanks.ts:24: ['delicious', '/dɪˈlɪʃəs/', '美味的', '昂贵的', '有用的', '危险的', '饮食形容词', 'easy', 'delicious 意为“美味可口的”，常形容食物。'],
+src/data/builtinBanks.ts:25: ['different', '/ˈdɪfrənt/', '不同的', '相同的', '容易的', '迟到的', '高频形容词', 'easy', 'different 表示“不同的”，常用短语 be different from。'],
+src/data/builtinBanks.ts:26: ['early', '/ˈɜːli/', '早的', '迟的', '累的', '远的', '时间词汇', 'easy', 'early 既可作形容词也可作副词，反义词为 late。'],
+src/data/builtinBanks.ts:27: ['enjoy', '/ɪnˈdʒɔɪ/', '享受；喜欢', '寻找', '完成', '拒绝', '高频动词', 'easy', 'enjoy 后接动名词（doing），如 enjoy reading。'],
+src/data/builtinBanks.ts:28: ['exercise', '/ˈeksəsaɪz/', '锻炼；练习', '故事；小说', '车站；站点', '节日；假期', '校园生活', 'normal', 'exercise 作“锻炼”讲不可数，作“练习题/体操”讲可数。'],
+src/data/builtinBanks.ts:29: ['favorite', '/ˈfeɪvərɪt/', '最喜欢的', '最困难的', '最便宜的', '最遥远的', '高频形容词', 'easy', 'favorite（英式 favourite）意为“最喜爱的”。'],
+src/data/builtinBanks.ts:30: ['friendly', '/ˈfrendli/', '友好的', '严肃的', '忙碌的', '害羞的', '人物性格', 'easy', 'friendly 以 -ly 结尾但仍是形容词，意为“友好的”。'],
+src/data/builtinBanks.ts:31: ['garden', '/ˈɡɑːdn/', '花园', '车站', '厨房', '医院', '居家场所', 'easy', 'garden 表示“花园、菜园”，gardening 为“园艺”。'],
+src/data/builtinBanks.ts:32: ['healthy', '/ˈhelθi/', '健康的', '饥饿的', '忙碌的', '难过的', '健康生活', 'easy', 'health（健康）+ -y → healthy（健康的）。'],
+src/data/builtinBanks.ts:33: ['hobby', '/ˈhɒbi/', '业余爱好', '重要决定', '工作计划', '生日礼物', '兴趣爱好', 'easy', 'hobby 表示“业余爱好”，复数形式为 hobbies。'],
+src/data/builtinBanks.ts:34: ['interesting', '/ˈɪntrəstɪŋ/', '有趣的', '无聊的', '安静的', '沉重的', '高频形容词', 'easy', 'interesting 修饰事物“有趣的”，interested 常修饰人“感兴趣的”。'],
+src/data/builtinBanks.ts:35: ['invite', '/ɪnˈvaɪt/', '邀请', '拒绝', '提醒', '忘记', '社交动词', 'normal', 'invite sb. to do sth. 表示“邀请某人做某事”。'],
+src/data/builtinBanks.ts:36: ['journey', '/ˈdʒɜːni/', '旅程', '晚餐', '礼物', '衣服', '旅行出行', 'normal', 'journey 常指长途陆路旅行或人生旅程。'],
+src/data/builtinBanks.ts:37: ['kitchen', '/ˈkɪtʃɪn/', '厨房', '卧室', '书房', '客厅', '居家场所', 'easy', 'kitchen 表示“厨房”，区别于 chicken（鸡肉）。'],
+src/data/builtinBanks.ts:38: ['language', '/ˈlæŋɡwɪdʒ/', '语言', '数字', '日期', '季节', '学科词汇', 'normal', 'language 表示“语言”，如 foreign language（外语）。'],
+src/data/builtinBanks.ts:39: ['library', '/ˈlaɪbrəri/', '图书馆', '体育馆', '火车站', '餐厅', '校园场所', 'easy', 'library 表示“图书馆”，复数 libraries。'],
+src/data/builtinBanks.ts:40: ['mountain', '/ˈmaʊntən/', '山', '河流', '树林', '村庄', '自然地理', 'easy', 'mountain 指“高山”，climb mountains 意为“爬山”。'],
+src/data/builtinBanks.ts:41: ['museum', '/mjuˈziːəm/', '博物馆', '电影院', '学校', '银行', '城市设施', 'normal', 'museum 意为“博物馆”，如 science museum（科技馆）。'],
+src/data/builtinBanks.ts:42: ['neighbor', '/ˈneɪbə(r)/', '邻居', '医生', '游客', '运动员', '社区人物', 'normal', 'neighbor（英式 neighbour）表示“邻居”。'],
+src/data/builtinBanks.ts:43: ['quiet', '/ˈkwaɪət/', '安静的', '嘈杂的', '年轻的', '快速的', '易混拼写', 'normal', 'quiet（安静的）注意区别于 quite（相当、非常）。'],
+src/data/builtinBanks.ts:44: ['remember', '/rɪˈmembə(r)/', '记得', '忘记', '相信', '回答', '核心动词', 'easy', 'remember to do（记得要做）与 remember doing（记得做过）。'],
+src/data/builtinBanks.ts:45: ['screen', '/skriːn/', '屏幕', '窗帘', '键盘', '开关', '科技日常', 'normal', 'screen 表示“屏幕、银幕”，如 touch screen（触摸屏）。'],
+src/data/builtinBanks.ts:46: ['season', '/ˈsiːzn/', '季节', '星期', '天气', '时间', '自然时间', 'easy', 'season 表示“季节”，一年有 four seasons。'],
+src/data/builtinBanks.ts:47: ['shelf', '/ʃelf/', '架子', '门把手', '地板', '天花板', '居家物品', 'normal', 'shelf 表示“架子、书架”，复数为 shelves。'],
+src/data/builtinBanks.ts:48: ['travel', '/ˈtrævl/', '旅行', '等待', '游泳', '打扫', '旅行出行', 'easy', 'travel 可作动词或不可数名词，意为“旅行”。'],
+src/data/builtinBanks.ts:49: ['useful', '/ˈjuːsfl/', '有用的', '有钱的', '有名的', '有趣的', '构词形容词', 'normal', 'useful 首音素为辅音 /j/，前面冠词用 a useful book。'],
+src/data/builtinBanks.ts:50: ['visitor', '/ˈvɪzɪtə(r)/', '访客', '教练', '邻居', '学生', '职业人物', 'normal', 'visit + -or 构成名词 visitor（来访者、游客）。'],
+src/data/builtinBanks.ts:51: ['weather', '/ˈweðə(r)/', '天气', '父母', '风景', '动物', '自然天气', 'easy', 'weather 是不可数名词，问天气用 What is the weather like?'],
+src/data/builtinBanks.ts:52: ['weekend', '/ˌwiːkˈend/', '周末', '工作日', '早晨', '昨天', '时间词汇', 'easy', 'weekend 由 week + end 构成，on the weekend 表示“在周末”。'],
+src/data/builtinBanks.ts:57: name: '初一核心英语词汇',
+src/data/builtinBanks.ts:60: description: '初一高频核心词，附音标解析，支持 EN 语音朗读',
+src/data/builtinBanks.ts:75: [9, '+', 8, '进位加法'], [8, '+', 5, '进位加法'], [7, '+', 6, '进位加法'], [5, '+', 4, '10以内加法'], [7, '+', 8, '进位加法'],
+src/data/builtinBanks.ts:76: [6, '+', 6, '双数加法'], [9, '+', 4, '进位加法'], [6, '+', 5, '进位加法'], [8, '+', 7, '进位加法'], [2, '+', 5, '10以内加法'],
+src/data/builtinBanks.ts:77: [8, '+', 8, '双数加法'], [9, '+', 6, '进位加法'], [4, '+', 4, '双数加法'], [5, '+', 5, '凑十加法'], [9, '+', 9, '双数加法'],
+src/data/builtinBanks.ts:78: [7, '+', 5, '进位加法'], [6, '+', 8, '进位加法'], [9, '+', 5, '进位加法'], [12, '−', 4, '退位减法'], [15, '−', 6, '退位减法'],
+src/data/builtinBanks.ts:79: [14, '−', 5, '退位减法'], [17, '−', 8, '退位减法'], [19, '−', 6, '不退位减法'], [13, '−', 7, '退位减法'], [16, '−', 8, '退位减法'],
+src/data/builtinBanks.ts:80: [11, '−', 9, '退位减法'], [20, '−', 4, '退位减法'], [15, '−', 8, '退位减法'], [12, '−', 9, '退位减法'], [18, '−', 7, '不退位减法'],
+src/data/builtinBanks.ts:81: [16, '−', 7, '退位减法'], [10, '−', 6, '凑十减法'], [14, '−', 8, '退位减法'], [11, '−', 8, '退位减法'], [18, '−', 9, '退位减法'],
+src/data/builtinBanks.ts:86: name: '小学一年级口算',
+src/data/builtinBanks.ts:89: description: '20 以内进位加与退位减极速心算，适合跨级 PK',
+src/data/builtinBanks.ts:103: explanation: `${a} ${sign} ${b} = ${value}，可用凑十法或破十法快速口算。`,
+src/data/builtinBanks.ts:117: ['“床前明月光”的下一句是？', ['疑是地上霜', '低头思故乡', '举头望明月', '明月何时照我还'], '唐诗名句', 'easy', '出自李白《静夜思》：“床前明月光，疑是地上霜。”'],
+src/data/builtinBanks.ts:118: ['“春眠不觉晓”的作者是谁？', ['孟浩然', '王维', '李白', '杜甫'], '唐代诗人', 'easy', '《春晓》为盛唐山水田园诗人孟浩然所作。'],
+src/data/builtinBanks.ts:119: ['“欲穷千里目”的下一句是？', ['更上一层楼', '黄河入海流', '白日依山尽', '一览众山小'], '唐诗名句', 'easy', '出自王之涣《登鹳雀楼》：“欲穷千里目，更上一层楼。”'],
+src/data/builtinBanks.ts:120: ['被后世尊称为“诗圣”的唐代诗人是？', ['杜甫', '李白', '白居易', '王勃'], '文学常识', 'easy', '李白称“诗仙”，杜甫称“诗圣”，王维称“诗佛”。'],
+src/data/builtinBanks.ts:121: ['“会当凌绝顶，一览众山小”描写的是哪座山？', ['泰山', '华山', '黄山', '庐山'], '山水名诗', 'easy', '出自杜甫《望岳》，描写东岳泰山的雄伟气势。'],
+src/data/builtinBanks.ts:122: ['“接天莲叶无穷碧”的下一句是？', ['映日荷花别样红', '小荷才露尖尖角', '早有蜻蜓立上头', '水面初平云脚低'], '宋诗名句', 'easy', '出自宋代杨万里《晓出净慈寺送林子方》。'],
+src/data/builtinBanks.ts:123: ['“海内存知己”的下一句是？', ['天涯若比邻', '无为在歧路', '儿女共沾巾', '相见时难别亦难'], '唐诗名句', 'easy', '出自初唐王勃《送杜少府之任蜀州》。'],
+src/data/builtinBanks.ts:124: ['《水调歌头·明月几时有》的作者是？', ['苏轼', '辛弃疾', '李清照', '陆游'], '宋词名家', 'easy', '北宋豪放派代表苏轼在中秋怀念弟弟苏辙所作。'],
+src/data/builtinBanks.ts:125: ['“大漠孤烟直，长河落日圆”的作者是？', ['王维', '岑参', '王昌龄', '高适'], '边塞诗', 'normal', '出自王维《使至塞上》，苏轼赞其“诗中有画”。'],
+src/data/builtinBanks.ts:126: ['“落霞与孤鹜齐飞”的下一句是？', ['秋水共长天一色', '渔舟唱晚响穷彭蠡之滨', '潦水尽而寒潭清', '烟光凝而暮山紫'], '古文名句', 'normal', '出自唐代王勃《滕王阁序》。'],
+src/data/builtinBanks.ts:127: ['下列哪项不属于“初唐四杰”？', ['陈子昂', '王勃', '杨炯', '骆宾王'], '文学流派', 'normal', '初唐四杰为王勃、杨炯、卢照邻、骆宾王。'],
+src/data/builtinBanks.ts:128: ['“先天下之忧而忧，后天下之乐而乐”出自哪篇文章？', ['《岳阳楼记》', '《醉翁亭记》', '《桃花源记》', '《出师表》'], '古文名篇', 'easy', '出自北宋范仲淹《岳阳楼记》。'],
+src/data/builtinBanks.ts:129: ['“生当作人杰，死亦为鬼雄”的作者是？', ['李清照', '岳飞', '文天祥', '陆游'], '宋代诗词', 'normal', '出自宋代女词人李清照《夏日绝句》。'],
+src/data/builtinBanks.ts:130: ['“山重水复疑无路”的下一句是？', ['柳暗花明又一村', '萧鼓追随春社近', '从今若许闲乘月', '衣冠简朴古风存'], '宋诗名句', 'easy', '出自南宋陆游《游山西村》。'],
+src/data/builtinBanks.ts:131: ['“文房四宝”指的是笔、墨、纸和什么？', ['砚', '印', '尺', '书'], '传统文化', 'easy', '文房四宝指湖笔、徽墨、宣纸、端砚。'],
+src/data/builtinBanks.ts:132: ['成语“破釜沉舟”与哪位历史人物有关？', ['项羽', '刘邦', '韩信', '勾践'], '成语典故', 'easy', '巨鹿之战中项羽渡河后砸锅沉船，以示决一死战。'],
+src/data/builtinBanks.ts:133: ['“草长莺飞二月天”描写的是哪个季节？', ['春季', '夏季', '秋季', '冬季'], '节气诗词', 'easy', '出自清代高鼎《村居》，描绘早春二月放风筝的景象。'],
+src/data/builtinBanks.ts:134: ['“飞流直下三千尺，疑是银河落九天”运用了哪种修辞？', ['夸张与比喻', '排比与反问', '借代与双关', '拟人与反复'], '修辞手法', 'normal', '“三千尺”是夸张，“疑是银河”是比喻。'],
+src/data/builtinBanks.ts:135: ['我国第一部诗歌总集是？', ['《诗经》', '《楚辞》', '《乐府诗集》', '《全唐诗》'], '文学常识', 'easy', '《诗经》收录西周至春秋诗歌 305 篇，分风、雅、颂。'],
+src/data/builtinBanks.ts:136: ['“老吾老，以及人之老”出自哪位思想家？', ['孟子', '孔子', '老子', '庄子'], '先秦诸子', 'normal', '出自《孟子·梁惠王上》，体现儒家推己及人的仁爱观。'],
+src/data/builtinBanks.ts:137: ['“春风又绿江南岸”中以“绿”字炼字著称的诗人是？', ['王安石', '欧阳修', '苏轼', '黄庭坚'], '诗词炼字', 'normal', '出自王安石《泊船瓜洲》，相传历经十余字才定稿“绿”。'],
+src/data/builtinBanks.ts:138: ['“人生自古谁无死”的下一句是？', ['留取丹心照汗青', '位卑未敢忘忧国', '但使龙城飞将在', '不破楼兰终不还'], '爱国名句', 'easy', '出自南宋文天祥《过零丁洋》。'],
+src/data/builtinBanks.ts:139: ['“岁寒三友”指的是松、竹和哪种植物？', ['梅', '兰', '菊', '荷'], '文化意象', 'easy', '松、竹、梅耐寒常青，合称“岁寒三友”。'],
+src/data/builtinBanks.ts:140: ['“明月松间照，清泉石上流”出自哪首诗？', ['《山居秋暝》', '《鹿柴》', '《竹里馆》', '《鸟鸣涧》'], '唐诗名篇', 'normal', '出自王维《山居秋暝》，描绘雨后秋山清幽画卷。'],
+src/data/builtinBanks.ts:141: ['成语“韦编三绝”用来形容什么？', ['读书勤奋刻苦', '文章辞藻华丽', '字迹工整清秀', '友情坚不可摧'], '成语典故', 'normal', '典出孔子晚年反复研读《周易》，连穿竹简的皮绳都断了三次。'],
+src/data/builtinBanks.ts:142: ['“采菊东篱下，悠然见南山”的作者是？', ['陶渊明', '谢灵运', '曹操', '曹植'], '魏晋诗风', 'easy', '出自东晋田园诗鼻祖陶渊明《饮酒（其五）》。'],
+src/data/builtinBanks.ts:143: ['古代用“弱冠”指代男子多少岁？', ['20 岁', '15 岁', '30 岁', '40 岁'], '古代礼仪', 'normal', '男子二十岁行冠礼，体犹未壮，故称“弱冠”。'],
+src/data/builtinBanks.ts:144: ['“独在异乡为异客，每逢佳节倍思亲”中的“佳节”是指？', ['重阳节', '中秋节', '端午节', '元宵节'], '传统节日', 'normal', '出自王维《九月九日忆山东兄弟》，九月九日为重阳节。'],
+src/data/builtinBanks.ts:145: ['“千门万户曈曈日，总把新桃换旧符”描写的是哪个节日？', ['春节', '元宵节', '清明节', '腊八节'], '传统节日', 'easy', '出自王安石《元日》，描绘农历正月初一换桃符迎新春。'],
+src/data/builtinBanks.ts:146: ['《史记》的作者司马迁是哪个朝代的史学家？', ['西汉', '东汉', '秦朝', '唐朝'], '史学常识', 'easy', '西汉司马迁所著《史记》是我国第一部纪传体通史。'],
+src/data/builtinBanks.ts:147: ['“沉舟侧畔千帆过”的下一句是？', ['病树前头万木春', '长风破浪会有时', '直挂云帆济沧海', '潮平两岸阔'], '唐诗名句', 'normal', '出自刘禹锡《酬乐天扬州初逢席上见赠》。'],
+src/data/builtinBanks.ts:148: ['下列成语中，没有错别字的一项是？', ['再接再厉', '可不容缓', '迫不急待', '墨守陈规'], '字词辨析', 'hard', '正确写法为“再接再厉”“刻不容缓”“迫不及待”“墨守成规”。'],
+src/data/builtinBanks.ts:149: ['“醉翁之意不在酒”出自谁的作品？', ['欧阳修', '柳宗元', '韩愈', '曾巩'], '唐宋八大家', 'easy', '出自北宋欧阳修《醉翁亭记》。'],
+src/data/builtinBanks.ts:150: ['“不知细叶谁裁出”的下一句是？', ['二月春风似剪刀', '万条垂下绿丝绦', '碧玉妆成一树高', '草色遥看近却无'], '唐诗名句', 'easy', '出自贺知章《咏柳》，把二月春风比作精巧的剪刀。'],
+src/data/builtinBanks.ts:151: ['“四书”不包括下列哪部经典？', ['《春秋》', '《大学》', '《中庸》', '《论语》'], '国学常识', 'normal', '“四书”指《大学》《中庸》《论语》《孟子》，《春秋》属“五经”。'],
+src/data/builtinBanks.ts:156: name: '古诗词与语文常识',
+src/data/builtinBanks.ts:159: description: '精选必背名句、诗词赏析、成语典故与传统文化常识',
+src/data/builtinBanks.ts:172: ['在空气成分中，体积占比最大的气体是？', ['氮气', '氧气', '二氧化碳', '氩气'], '地球大气', 'easy', '空气中氮气约占 78%，氧气约占 21%。'],
+src/data/builtinBanks.ts:173: ['标准大气压下，纯水的沸点是多少摄氏度？', ['100°C', '90°C', '80°C', '120°C'], '物理常识', 'easy', '在 1 个标准大气压下，纯水的冰点是 0°C，沸点是 100°C。'],
+src/data/builtinBanks.ts:174: ['太阳系中体积和质量最大的行星是？', ['木星', '土星', '地球', '海王星'], '天文探索', 'easy', '木星是气态巨行星，质量约为其他七大行星总和的 2.5 倍。'],
+src/data/builtinBanks.ts:175: ['声音不能在下列哪种介质中传播？', ['真空', '空气', '淡水', '钢铁'], '声学原理', 'easy', '声音属于机械波，必须依赖介质振动传播，无法在真空中传播。'],
+src/data/builtinBanks.ts:176: ['植物进行光合作用的主要细胞器是？', ['叶绿体', '线粒体', '液泡', '细胞核'], '生命科学', 'easy', '叶绿体吸收光能，将二氧化碳和水转化为有机物并释放氧气。'],
+src/data/builtinBanks.ts:177: ['光在真空中的传播速度约为每秒多少千米？', ['30 万千米', '3 万千米', '340 米', '150 万千米'], '光学基础', 'normal', '真空光速 c ≈ 299,792 km/s，常取近似值 3×10⁵ km/s。'],
+src/data/builtinBanks.ts:178: ['人体内负责把血液泵向全身的器官是？', ['心脏', '肺部', '肝脏', '胃'], '人体奥秘', 'easy', '心脏通过有节律的收缩与舒张推动血液在血管中循环。'],
+src/data/builtinBanks.ts:179: ['造成昼夜交替现象的根本原因是？', ['地球自转', '地球公转', '月球公转', '太阳自转'], '地理科学', 'easy', '地球自西向东自转产生了昼夜交替；公转与黄赤交角产生四季。'],
+src/data/builtinBanks.ts:180: ['把冰块放进常温水中，冰块会浮在水面上是因为？', ['冰的密度比水小', '冰的温度比水低', '水把冰融化了', '冰含有大量空气'], '物理密度', 'easy', '水结冰时分子排列成疏松晶格，体积膨胀，密度约为 0.9 g/cm³。'],
+src/data/builtinBanks.ts:181: ['彩虹最外层（上方）的颜色通常是？', ['红色', '紫色', '蓝色', '绿色'], '光学现象', 'normal', '红光折射率最小、偏折角度小，因此位于主虹最外侧。'],
+src/data/builtinBanks.ts:182: ['在人体血液中，主要负责运输氧气的是？', ['红细胞', '白细胞', '血小板', '血浆蛋白'], '生物健康', 'easy', '红细胞富含血红蛋白，能可逆地结合和释放氧气。'],
+src/data/builtinBanks.ts:183: ['下列哪种动物属于哺乳动物而非鱼类？', ['鲸鱼', '鲨鱼', '带鱼', '金鱼'], '动物分类', 'easy', '鲸鱼用肺呼吸、胎生哺乳，属于海洋哺乳动物。'],
+src/data/builtinBanks.ts:184: ['雷雨天气中，我们总是先看到闪电后听到雷声，原因是？', ['光速远大于声速', '闪电比雷声先发生', '空气阻挡了闪电', '云层反射了声音'], '生活物理', 'easy', '闪电与雷声同时产生，光速约 3×10⁸ m/s 远快于声速约 340 m/s。'],
+src/data/builtinBanks.ts:185: ['在电路中，通常用来表示电流强度的国际单位是？', ['安培 (A)', '伏特 (V)', '欧姆 (Ω)', '瓦特 (W)'], '电学基础', 'normal', '电流单位为安培(A)，电压为伏特(V)，电阻为欧姆(Ω)，功率为瓦特(W)。'],
+src/data/builtinBanks.ts:186: ['月球表面昼夜温差极大，主要是因为月球缺少什么？', ['浓密的大气层', '足够的阳光照射', '自身的引力场', '岩石与土壤'], '航天天文', 'normal', '月球几乎没有大气层保温和削弱太阳辐射，昼夜温差超过 300°C。'],
+src/data/builtinBanks.ts:187: ['使用高压锅炖肉熟得更快，是因为锅内气压升高会导致？', ['水的沸点升高', '水的沸点降低', '火苗温度升高', '肉的导热变慢'], '热学应用', 'normal', '液体沸点随气压增大而升高，高压锅内水温可达 110–120°C。'],
+src/data/builtinBanks.ts:188: ['下列哪种能源属于可再生清洁能源？', ['太阳能', '煤炭', '石油', '天然气'], '绿色能源', 'easy', '太阳能、风能、水能可循环再生，煤/石油/天然气属化石能源。'],
+src/data/builtinBanks.ts:189: ['指南针能够指示南北方向，是受到什么的吸引作用？', ['地球磁场', '月球引力', '太阳风', '大气压强'], '电磁常识', 'easy', '地球本身是一个巨大的磁体，小磁针沿地磁场磁感线定向。'],
+src/data/builtinBanks.ts:190: ['干冰在舞台上制造云雾效果，干冰实际上是固态的？', ['二氧化碳', '水蒸气', '液氮', '氧气'], '趣味化学', 'normal', '干冰即固态 CO₂，升华吸热使周围空气中水蒸气凝结成白雾。'],
+src/data/builtinBanks.ts:191: ['计算机最底层处理和存储数据时使用的数制是？', ['二进制', '十进制', '十六进制', '八进制'], '信息科技', 'easy', '数字电路以高/低电平对应 1 和 0，采用二进制表示全部信息。'],
+src/data/builtinBanks.ts:192: ['被称作“地球之肺”的生态系统主要是？', ['热带雨林', '高寒草原', '戈壁荒漠', '冰川冻土'], '生态环保', 'easy', '热带雨林面积广阔，光合作用释放巨量氧气并吸收二氧化碳。'],
+src/data/builtinBanks.ts:193: ['人类第一次实现载人登月的宇宙飞船任务是？', ['阿波罗 11 号', '东方一号', '旅行者一号', '神舟五号'], '航天历史', 'normal', '1969 年 7 月阿波罗 11 号成功将宇航员送上月球。'],
+src/data/builtinBanks.ts:194: ['在食物链中，能够自己制造有机物的绿色植物属于？', ['生产者', '消费者', '分解者', '寄生者'], '生态基础', 'easy', '绿色植物通过光合作用制造有机物，是生态系统的生产者。'],
+src/data/builtinBanks.ts:195: ['冬天戴眼镜从室外进入温暖室内，镜片起雾属于哪种物态变化？', ['液化', '汽化', '升华', '凝固'], '热学现象', 'normal', '室内暖湿水蒸气遇到低温镜片放热液化成微小水珠。'],
+src/data/builtinBanks.ts:196: ['DNA 分子著名的空间结构模型被称为？', ['双螺旋结构', '单链环状结构', '立方晶格结构', '球状蜂窝结构'], '前沿生物', 'normal', '1953 年沃森与克里克提出 DNA 双螺旋结构模型。'],
+src/data/builtinBanks.ts:197: ['地球上面积最大、深度最深的大洋是？', ['太平洋', '大西洋', '印度洋', '北冰洋'], '世界地理', 'easy', '太平洋约占地球总表面积的三分之一，拥有马里亚纳海沟。'],
+src/data/builtinBanks.ts:198: ['下列哪项不是人工智能大语言模型（LLM）的核心基础？', ['蒸汽轮机传动', '神经网络架构', '海量语料训练', '自注意力机制'], 'AI 科技', 'easy', '现代大语言模型基于 Transformer 自注意力神经网络与大规模语料训练。'],
+src/data/builtinBanks.ts:199: ['炒菜油锅意外起火时，最安全有效的家庭灭火方式是？', ['迅速盖上锅盖隔绝氧气', '立刻泼冷水降温', '用扇子用力扇灭', '打开油烟机猛抽'], '生活安全', 'easy', '油比水轻，泼水会让热油飞溅扩大火势；盖锅盖可迅速窒息灭火。'],
+src/data/builtinBanks.ts:200: ['人体缺乏哪种维生素最容易导致夜盲症？', ['维生素 A', '维生素 C', '维生素 D', '维生素 K'], '营养健康', 'normal', '维生素 A 是视网膜感光物质视紫红质的重要前体。'],
+src/data/builtinBanks.ts:201: ['在太阳系八大行星中，距离太阳最近的是？', ['水星', '金星', '火星', '地球'], '天文探索', 'easy', '距太阳由近及远依次为：水、金、地、火、木、土、天王、海王。'],
+src/data/builtinBanks.ts:202: ['蜜蜂采蜜归来常跳“8 字舞”，其主要目的是？', ['告知同伴蜜源方向与距离', '驱赶巢内天敌', '加快翅膀降温', '吸引蜂王产卵'], '趣味生物', 'normal', '奥地利科学家弗里施发现蜜蜂通过摆尾舞传递蜜源方位和距离。'],
+src/data/builtinBanks.ts:203: ['钢铁在潮湿空气中容易生锈，主要发生了哪种化学反应？', ['氧化反应', '中和反应', '光合作用', '核聚变'], '生活化学', 'easy', '铁与空气中的氧气和水共同作用发生缓慢氧化生成铁锈。'],
+src/data/builtinBanks.ts:204: ['2020 年我国自主建成的全球卫星导航系统是？', ['北斗卫星导航系统', '伽利略导航系统', '格洛纳斯系统', '星链系统'], '中国科技', 'easy', '北斗三号全球卫星导航系统于 2020 年 7 月正式开通。'],
+src/data/builtinBanks.ts:205: ['正常成年人安静状态下的正常体温（腋温）大约在？', ['36.0°C – 37.0°C', '34.0°C – 35.0°C', '38.0°C – 39.0°C', '39.5°C – 40.5°C'], '健康常识', 'easy', '健康成年人安静腋温通常在 36.0°C–37.0°C 之间波动。'],
+src/data/builtinBanks.ts:206: ['把一根筷子斜插入装满水的玻璃杯中，看起来“折断”了，这是由于？', ['光的折射', '光的直线传播', '光的色散', '光的干涉'], '光学现象', 'easy', '光线从水斜射入空气时在界面发生偏折，使水下部分看似向上偏。'],
+src/data/builtinBanks.ts:211: name: '生活百科与趣味科学',
+src/data/builtinBanks.ts:214: description: '涵盖物理、化学、生物、天文地理与前沿 AI 科技常识',
+src/pages/BattlePage.tsx:616: Xác nhận bỏ trận và về{confirmExit === 'lobby' ? 'Phòng chuẩn bị' : '首页'}吗？Tiến độ và câu sai sẽ không được lưu。
+src/pages/LobbyPage.tsx:225: if (activeCount < 4) return `Bộ câu hỏi「${bank.name}」có ít hơn 4 câu hỏi đang bật（当前 ${activeCount} 题），không thể bắt đầu`
+src/pages/LobbyPage.tsx:333: const questionLabel = rules.questionMs === null ? '关' : `${rules.questionMs / 1000}s`
+src/pages/LobbyPage.tsx:389: <span>Quản lý câu hỏi ({allBanks.length}库)</span>
+src/pages/LobbyPage.tsx:452: title={`${preset.tagline}（约 ${(preset.thinkBaseMs / 1000).toFixed(1)}s · ${Math.round(preset.accuracy * 100)}% Tỷ lệ đúng）`}
+src/pages/LobbyPage.tsx:491: aria-label={`切换 ${sideLabel} 为 ${fighter.name}（${fighter.title}）`}
+src/pages/LobbyPage.tsx:535: aria-label={`切换 ${sideLabel} 为 ${fighter.name}（${fighter.title}）`}
+src/pages/LobbyPage.tsx:639: {item.name}（{item.questions.length} 题{item.language === 'en' ? ' · Đọc tiếng Anh' : ''}）
+src/pages/LobbyPage.tsx:644: <optgroup key={group.category} label={`${group.category}（${group.banks.length} 套）`}>
+src/pages/LobbyPage.tsx:648: ? `${count} đang bật / tổng ${item.questions.length} 题`
+src/pages/LobbyPage.tsx:649: : `${count} 题`
+src/pages/LobbyPage.tsx:659: <optgroup label={`Tùy chỉnh · ${UNCATEGORIZED_LABEL}（${uncategorizedBanks.length} 套）`}>
+src/pages/LobbyPage.tsx:663: ? `${count} đang bật / tổng ${item.questions.length} 题`
+src/pages/LobbyPage.tsx:664: : `${count} 题`
+src/pages/LobbyPage.tsx:676: <span>{disabledCount > 0 ? `${activeCount}/${bank.questions.length} 题` : `${activeCount} 题`}</span>
+src/pages/LobbyPage.tsx:734: {isPopoverOpen ? `${multInfo.badgeText} · 点击外部可收起` : multInfo.hintText}
+src/pages/LobbyPage.tsx:783: aria-label={`${sideLabel} 攻击Hệ số sát thương`}
+src/pages/LobbyPage.tsx:888: aria-label={rulesAnalysis.hasCustom ? `Chỉnh luật（Đã tùy chỉnh ${rulesAnalysis.customCount} 项）` : 'Chỉnh luật'}
+src/pages/LobbyPage.tsx:967: <strong>1. Thể thức模式</strong>
+src/pages/LobbyPage.tsx:968: <span>BO3 顶部自动显示Số trận thắng圆点</span>
+src/pages/LobbyPage.tsx:979: {fmt === 'BO1' ? 'BO1 · 一局胜负' : 'BO3 · 三局两胜'}
+src/pages/LobbyPage.tsx:987: <strong>2. 基础Máu（HP）</strong>
+src/pages/LobbyPage.tsx:988: <span>Mặc định 1000 HP（约 35–60s）</span>
+src/pages/LobbyPage.tsx:1007: <strong>3. 单局总Thời lượng</strong>
+src/pages/LobbyPage.tsx:1008: <span>归零触发 TIME OVER 判定</span>
+src/pages/LobbyPage.tsx:1028: <span>超时自动换题并断Combo</span>
+src/pages/LobbyPage.tsx:1047: <strong>5. 答错给对方回血</strong>
+src/pages/LobbyPage.tsx:1048: <span>压制瞎蒙盲点，上限满血</span>
+src/pages/LobbyPage.tsx:1067: <strong>6. 视听与英文Đọc</strong>
+src/pages/LobbyPage.tsx:1068: <span>独立Tắt tiếng/语音总线</span>
+src/pages/LobbyPage.tsx:1102: 恢复全部Mặc định
+src/pages/LobbyPage.tsx:1114: <span>Xong设置</span>
+src/pages/ResultPage.tsx:25: const header = `【Quiz Clash · ${side} ${label} Ôn tập câu sai】（Bộ câu hỏi：${bankName}，không trùng ${wrong.length} 题）`
+src/pages/ResultPage.tsx:29: return `${idx + 1}. ${item.stem}（错 ${item.count} 次）\n   Đáp án đã chọn：${picked}\n   Đáp án đúng：${item.correctText}${extra ? `\n   ${extra}` : ''}`
+src/pages/ResultPage.tsx:197: ? <><ArcadeIcon name="trophy" size={16} /> {winnerSide}{mode === 'PVE' && winnerSide === 'P2' ? ' (AI)' : ''} 获胜 · {result.reason === 'KO' ? 'Kết thúc bằng tuyệt chiêu / KO' : 'Phân định khi hết giờ'}</>
+src/pages/ResultPage.tsx:210: R{r.round}: {r.winner === 'DRAW' ? '平' : r.winner}
+src/pages/ResultPage.tsx:226: ● P1 · {CHARACTERS[p1.characterId].name}{result.winner === 'P1' ? ' (胜)' : ''}
+src/pages/ResultPage.tsx:232: {mode === 'PVE' ? 'AI' : 'P2'} · {CHARACTERS[p2.characterId].name}{result.winner === 'P2' ? ' (胜)' : ''} ●
+src/pages/ResultPage.tsx:243: <strong>{p1.answered} 题（对 {p1.correct}）</strong>
+src/pages/ResultPage.tsx:245: <strong>{p2.answered} 题（对 {p2.correct}）</strong>
+src/pages/ResultPage.tsx:263: <strong>{p1.ults} 次</strong>
+src/pages/ResultPage.tsx:265: <strong>{p2.ults} 次</strong>
+src/pages/ResultPage.tsx:271: <section className="wrongbook-section" aria-label="本局Ôn tập câu sai">
+src/pages/ResultPage.tsx:303: {fighter.wrong.length ? `${fighter.wrong.length} 道không trùngCâu sai（共错 ${totalMistakes} 次）` : '0 Câu sai'}
+src/pages/ResultPage.tsx:328: <p>{fighter.answered > 0 ? `共作答 ${fighter.answered} 题全部命中，保持这份手感！` : 'Trận này không ghi nhận câu sai.'}</p>
+src/pages/ResultPage.tsx:358: <ArcadeBadge variant="crimson">错 {item.count} 次</ArcadeBadge>
+src/pages/homeStageModel.ts:125: return `${builtinBankCount} 内置 · ${customBanks.length} 自建`
+src/pages/homeStageModel.ts:127: return `${builtinBankCount} 内置 · ${builtinQuestionTotal} 题`
+src/pages/lobbyStageModel.ts:39: { id: '13-8', label: '1.3x vs 0.8x', note: '~1.5倍', p1Tenths: 13, p2Tenths: 8 },
+src/pages/lobbyStageModel.ts:40: { id: '17-7', label: '1.7x vs 0.7x', note: '~2倍', p1Tenths: 17, p2Tenths: 7 },
+src/pages/lobbyStageModel.ts:132: hintText: side === 'P1' ? 'Mặc địnhMức cân bằng · 跨级可点Tùy chỉnh微调' : 'Điều chỉnh độc lập từ 0,5x đến 2,0x',
+src/pages/lobbyStageModel.ts:142: hintText: `跨级补偿 +${pct}% · 适合长题/高年级`,
+src/pages/lobbyStageModel.ts:151: hintText: `平衡微调 -${pct}% · 适合极速口算`,
+src/pages/lobbyStageModel.ts:158: `BGM ${audio.bgm ? '开' : '关'}`,
+src/pages/lobbyStageModel.ts:159: `Âm thanh ${audio.sfx ? '开' : '关'}`,
+src/pages/lobbyStageModel.ts:160: `播报 ${audio.voice ? '开' : '关'}`,
+src/pages/lobbyStageModel.ts:161: `Đọc tiếng Anh ${audio.en ? '开' : '关'}`,
+src/pages/lobbyStageModel.ts:162: `Tự động đọc ${audio.autoRead ? '开' : '关'}`,
+src/pages/lobbyStageModel.ts:167: return { shortText: '开', detailText }
+src/pages/lobbyStageModel.ts:170: return { shortText: '开 · Tự động đọc', detailText }
+src/pages/lobbyStageModel.ts:173: return { shortText: '全关', detailText }
+src/pages/lobbyStageModel.ts:176: return { shortText: '仅Tự động đọc', detailText }
+src/pages/lobbyStageModel.ts:179: shortText: `${coreOn}/4 开${audio.autoRead ? ' · Tự động đọc' : ''}`,
+src/pages/lobbyStageModel.ts:208: items.push(`Thời gian mỗi câu ${rules.questionMs === null ? '关' : `${rules.questionMs / 1000}s`}`)
+src/pages/lobbyStageModel.ts:214: if (audio.bgm !== DEFAULT_LOBBY_AUDIO.bgm) items.push(`BGM ${audio.bgm ? '开' : '关'}`)
+src/pages/lobbyStageModel.ts:215: if (audio.sfx !== DEFAULT_LOBBY_AUDIO.sfx) items.push(`Âm thanh arcade ${audio.sfx ? '开' : '关'}`)
+src/pages/lobbyStageModel.ts:216: if (audio.voice !== DEFAULT_LOBBY_AUDIO.voice) items.push(`Giọng thông báo ${audio.voice ? '开' : '关'}`)
+src/pages/lobbyStageModel.ts:217: if (audio.en !== DEFAULT_LOBBY_AUDIO.en) items.push(`Đọc tiếng Anh ${audio.en ? '开' : '关'}`)
+src/pages/lobbyStageModel.ts:218: if (audio.autoRead !== DEFAULT_LOBBY_AUDIO.autoRead) items.push(`Tự đọc tiếng Anh ${audio.autoRead ? '开' : '关'}`)
+src/pages/lobbyStageModel.ts:234: summaryText: `Đã tùy chỉnh ${customCount} 项：${items.join(' · ')}`,
+src/pages/lobbyStageModel.ts:241: summaryText: `Đã tùy chỉnh ${customCount} 项`,
+src/stage/BattleStage.tsx:120: {renderer === 'fallback' && <span className="renderer-status">静态舞台</span>}
+src/storage/bankParser.ts:99: ['题目', 'question'],
+src/storage/bankParser.ts:100: ['题干', 'question'],
+src/storage/bankParser.ts:101: ['问题', 'question'],
+src/storage/bankParser.ts:104: ['选项a', 'optionA'],
+src/storage/bankParser.ts:107: ['选项b', 'optionB'],
+src/storage/bankParser.ts:110: ['选项c', 'optionC'],
+src/storage/bankParser.ts:113: ['选项d', 'optionD'],
+src/storage/bankParser.ts:116: ['答案', 'answer'],
+src/storage/bankParser.ts:117: ['正确答案', 'answer'],
+src/storage/bankParser.ts:120: ['朗读文本', 'speechText'],
+src/storage/bankParser.ts:121: ['语音', 'speechText'],
+src/storage/bankParser.ts:122: ['朗读', 'speechText'],
+src/storage/bankParser.ts:125: ['标签', 'tag'],
+src/storage/bankParser.ts:126: ['知识点', 'tag'],
+src/storage/bankParser.ts:128: ['难度', 'difficulty'],
+src/storage/bankParser.ts:130: ['解析', 'explanation'],
+src/storage/bankParser.ts:131: ['答案解析', 'explanation'],
+src/storage/bankParser.ts:133: ['音标', 'phonetic'],
+src/storage/bankParser.ts:281: ? `已自动清洗答案「${trimmed}」→ ${CHOICE_LABELS[idx]}`
+src/storage/bankParser.ts:293: return { ok: true, index: idx, cleanedNote: `答案原文自动映射 → ${CHOICE_LABELS[idx]}` }
+src/storage/bankParser.ts:296: return { ok: false, code: 'AMBIGUOUS_ANSWER', message: `答案「${trimmed}」与多个选项文本重复，存在歧义` }
+src/storage/bankParser.ts:304: return { ok: true, index: idx, cleanedNote: `已自动清洗答案「${trimmed}」→ ${CHOICE_LABELS[idx]}` }
+src/storage/bankParser.ts:307: return { ok: false, code: 'INVALID_ANSWER', message: `答案「${trimmed}」不在 A–D / 1–4 且未匹配任一选项` }
+src/storage/bankParser.ts:384: return { ok: false, message: `CSV 存在未闭合的双引号（起始于第 ${quoteStartLine} 行），请检查引号配对` }
+src/storage/bankParser.ts:402: labelPrefix: '行' | '项',
+src/storage/bankParser.ts:406: return { ok: false, code: 'FILE_LIMIT', message: `题目记录数 (${rows.length}) 超过上限 (${MAX_DATA_ROWS})` }
+src/storage/bankParser.ts:416: const loc = `第 ${row.source.line} ${labelPrefix}`
+src/storage/bankParser.ts:433: message: `${loc}「${FIELD_LABELS[field]}」包含公式，请改为纯文本`,
+src/storage/bankParser.ts:455: message: `${loc}「${FIELD_LABELS[field]}」以 "=" 开头（禁止公式内容），请改为纯文本`,
+src/storage/bankParser.ts:469: message: `${loc}缺少「${FIELD_LABELS[field]}」`,
+src/storage/bankParser.ts:481: message: `${loc}难度「${difficultyRaw}」非法（仅支持 简单/中等/困难 或 easy/normal/hard）`,
+src/storage/bankParser.ts:515: message: `${loc}存在重复选项文本，请确保 4 个选项互不相同`,
+src/storage/bankParser.ts:525: stem: textValues.question || '（题目为空）',
+src/storage/bankParser.ts:554: ?? (hadTrimClean ? '已自动清理首尾空格' : (question.tag ? `校验通过 · 标签：${question.tag}` : '校验通过')),
+src/storage/bankParser.ts:579: return { ok: false, message: `表头存在重复映射列：「${FIELD_LABELS[field]}」` }
+src/storage/bankParser.ts:588: message: `表头缺少必填列：${missing.map((field) => FIELD_LABELS[field]).join('、')}`,
+src/storage/bankParser.ts:596: if (!decoded) return { ok: false, code: 'ENCODING', message: '无法解码 CSV 文本编码（仅支持 UTF-8 或 GB18030）' }
+src/storage/bankParser.ts:601: if (headerIndex === -1) return { ok: false, code: 'HEADER', message: 'CSV 文件为空，未检测到有效表头' }
+src/storage/bankParser.ts:617: return finalizeRows(normalizedRows, '行')
+src/storage/bankParser.ts:623: if (cell.kind === 'error') return { kind: 'error', reason: '包含 Excel 错误值' }
+src/storage/bankParser.ts:635: return { ok: false, code: 'READ', message: '无法解析 XLSX 工作簿，文件可能已损坏' }
+src/storage/bankParser.ts:640: return { ok: false, code: 'HEADER', message: `工作表「${sheetName}」为空` }
+src/storage/bankParser.ts:643: return { ok: false, code: 'FILE_LIMIT', message: `工作表行数超过安全上限 (${MAX_DATA_ROWS})` }
+src/storage/bankParser.ts:647: return { ok: false, code: 'FILE_LIMIT', message: `工作表列数 (${colSpan}) 超过安全上限 (${MAX_DATA_COLS})` }
+src/storage/bankParser.ts:669: return { ok: false, code: 'HEADER', message: `工作表「${sheetName}」未检测到表头` }
+src/storage/bankParser.ts:695: return finalizeRows(normalizedRows, '行', { sheetName })
+src/storage/bankParser.ts:700: if (!decoded) return { ok: false, code: 'ENCODING', message: 'JSON 文件编码无效（需要 UTF-8）' }
+src/storage/bankParser.ts:705: return { ok: false, code: 'READ', message: 'JSON 语法错误，请检查括号与逗号格式' }
+src/storage/bankParser.ts:719: return { ok: false, code: 'HEADER', message: 'JSON 根节点需为题目数组，或包含 questions 数组的对象' }
+src/storage/bankParser.ts:722: if (list.length === 0) return { ok: false, code: 'HEADER', message: 'JSON 题目数组为空' }
+src/storage/bankParser.ts:729: values.question = { kind: 'error', reason: '题目项不是合法 JSON 对象' }
+src/storage/bankParser.ts:754: values[field] = { kind: 'error', reason: '字段值类型需为文本' }
+src/storage/bankParser.ts:760: return finalizeRows(normalizedRows, '项', { suggestedName })
+src/storage/bankParser.ts:773: return { ok: false, code: 'READ', message: '文件为空（0 字节），请选择包含题目的文件' }
+src/storage/bankParser.ts:776: return { ok: false, code: 'FILE_LIMIT', message: '文件大小超过 16 MiB 上限' }
+src/storage/bankParser.ts:781: return { ok: false, code: 'FORMAT', message: '不支持的文件格式（仅支持 .xlsx / .csv / .json）' }
+src/storage/bankParser.ts:784: const TEMPLATE_HEADERS = ['题目', '选项A', '选项B', '选项C', '选项D', '答案', '朗读文本', '音标', '标签', '难度', '解析'] as const
+src/storage/bankParser.ts:786: ['accelerate', '加速；促进', '减速；放慢', '庆祝；赞美', '积累；收集', 'A', 'accelerate', '/əkˈseləreɪt/', '核心动词', '困难', 'accelerate 表示“加速、促进”。'],
+src/storage/bankParser.ts:787: ['9 + 8 = ?', '16', '17', '18', '15', 'B', '', '', '20以内加法', '简单', '9 + 8 = 17，凑十法：9 + 1 + 7 = 17。'],
+src/storage/bankParser.ts:788: ['“春眠不觉晓”的下一句是？', '处处闻啼鸟', '夜来风雨声', '花落知多少', '低头思故乡', 'A', '', '', '唐诗名句', '简单', '出自孟浩然《春晓》。'],
+src/storage/bankParser.ts:789: ['光在真空中的传播速度约为？', '340 米/秒', '3 万千米/秒', '30 万千米/秒', '150 万千米/秒', 'C', '', '', '光学基础', '中等', '真空光速约 3×10⁵ km/s。'],
+src/storage/bankParser.ts:790: ['声音不能在以下哪种介质中传播？', '空气', '淡水', '钢铁', '真空', '真空', '', '', '声学原理', '简单', '声音传播需要介质，支持直接填写正确选项原文。'],
+src/storage/bankParser.ts:804: return name.replace(/[:\\/?*[\]]/g, '_').trim().slice(0, 28) || '导出题库'
+src/storage/bankParser.ts:808: return writeXlsxBytes('标准题库模板', [TEMPLATE_HEADERS, ...TEMPLATE_ROWS])
+src/storage/bankParser.ts:812: easy: '简单',
+src/storage/bankParser.ts:813: normal: '中等',
+src/storage/bankParser.ts:814: hard: '困难',
+src/storage/bankParser.ts:946: return { ok: false, code: 'READ', message: '备份文件为空（0 字节），请选择有效的全量备份 .json 文件' }
+src/storage/bankParser.ts:949: return { ok: false, code: 'FILE_LIMIT', message: '备份文件超过 16 MiB 安全上限' }
+src/storage/bankParser.ts:953: return { ok: false, code: 'ENCODING', message: '备份文件编码无效（需为 UTF-8 JSON）' }
+src/storage/bankParser.ts:959: return { ok: false, code: 'READ', message: '备份文件 JSON 语法错误，无法解析' }
+src/storage/bankParser.ts:966: message: '这是单套题库文件，请点击「+ 导入新题库」导入',
+src/storage/bankParser.ts:970: return { ok: false, code: 'SCHEMA', message: '备份文件格式无效（根节点必须为 JSON 对象）' }
+src/storage/bankParser.ts:978: message: '这是单套题库文件，请点击「+ 导入新题库」导入',
+src/storage/bankParser.ts:986: message: '不是有效的《智刃对决》全量备份文件（缺少 quiz-clash-backup 标识或 schemaVersion !== 1）',
+src/storage/bankParser.ts:1094: message: '备份文件中未检测到有效的自定义题库（每套题库至少需包含 4 道合法启用题）',
+src/storage/bankParser.ts:1101: message: '该备份文件不包含任何自定义题库或分类',
+src/storage/bankParser.worker.ts:23: report = { ok: false, code: 'READ', message: '解析器发生未知错误，请检查文件内容' }
+src/storage/bankParserClient.ts:35: resolve({ ok: false, code: 'ABORTED', message: '已取消旧解析任务' })
+src/storage/bankParserClient.ts:51: return { ok: false, code: 'FORMAT', message: '不支持的文件格式，请上传 .xlsx / .csv / .json 文件' }
+src/storage/bankParserClient.ts:54: return { ok: false, code: 'READ', message: '文件为空（0 字节），请选择包含题目的文件' }
+src/storage/bankParserClient.ts:57: return { ok: false, code: 'FILE_LIMIT', message: '文件大小超过 16 MiB 上限' }
+src/storage/bankParserClient.ts:63: return { ok: false, code: 'READ', message: '读取文件失败，请重新选择' }
+src/storage/bankParserClient.ts:78: return { ok: false, code: 'READ', message: '解析器发生未知错误，请检查文件内容' }
+src/storage/bankParserClient.ts:93: resolve({ ok: false, code: 'ABORTED', message: '已取消旧解析任务' })
+src/storage/bankParserClient.ts:103: settle({ ok: false, code: 'ABORTED', message: '文件解析超时（超过 12 秒），请精简表格后重试' })
+src/storage/bankParserClient.ts:114: void parseBankBytes(format, backup).then(settle, () => settle({ ok: false, code: 'READ', message: '解析器发生未知错误，请检查文件内容' }))
+src/storage/bankParserClient.ts:122: void parseBankBytes(format, backup).then(settle, () => settle({ ok: false, code: 'READ', message: '解析器发生未知错误，请检查文件内容' }))
+src/storage/bankSchema.ts:19: question: '题目',
+src/storage/bankSchema.ts:20: optionA: '选项A',
+src/storage/bankSchema.ts:21: optionB: '选项B',
+src/storage/bankSchema.ts:22: optionC: '选项C',
+src/storage/bankSchema.ts:23: optionD: '选项D',
+src/storage/bankSchema.ts:24: answer: '答案',
+src/storage/bankSchema.ts:25: speechText: '朗读文本',
+src/storage/bankSchema.ts:26: tag: '标签',
+src/storage/bankSchema.ts:27: difficulty: '难度',
+src/storage/bankSchema.ts:28: explanation: '解析',
+src/storage/bankSchema.ts:29: phonetic: '音标',
+src/storage/bankSchema.ts:32: export const UNCATEGORIZED_LABEL = '未分类'
+src/storage/bankSchema.ts:53: if (normalized === '简单' || normalized === 'easy' || normalized === '1') return 'easy'
+src/storage/bankSchema.ts:54: if (normalized === '中等' || normalized === '普通' || normalized === 'normal' || normalized === 'medium' || normalized === '2') return 'normal'
+src/storage/bankSchema.ts:55: if (normalized === '困难' || normalized === '难' || normalized === 'hard' || normalized === '3') return 'hard'
+src/storage/bankSchema.ts:63: if (!name) return { ok: false, error: '分类名称不能为空' }
+src/storage/bankSchema.ts:64: if (name === UNCATEGORIZED_LABEL) return { ok: false, error: `「${UNCATEGORIZED_LABEL}」为系统保留名称，请换一个分类名` }
+src/storage/bankSchema.ts:65: if (name.length > MAX_CATEGORY_NAME_LENGTH) return { ok: false, error: `分类名称最多 ${MAX_CATEGORY_NAME_LENGTH} 个字符` }
+src/storage/bankSchema.ts:174: message: `「${FIELD_LABELS[field]}」不能以 "=" 开头（禁止公式内容），请改为纯文本`,
+src/storage/bankSchema.ts:181: issues.push({ field: 'question', code: 'MISSING', message: '题干不能为空' })
+src/storage/bankSchema.ts:194: issues.push({ field, code: 'MISSING', message: `${FIELD_LABELS[field]}不能为空` })
+src/storage/bankSchema.ts:201: message: '4 个选项存在重复内容，请确保 A / B / C / D 互不相同',
+src/storage/bankSchema.ts:210: message: `难度「${cleaned.difficulty}」非法（仅支持 简单 / 中等 / 困难）`,
+src/storage/bankSchema.ts:218: message: '正确答案必须为 A / B / C / D 之一',
+src/storage/bankStore.ts:871: nextName = suffix === 1 ? `${baseName} (备份)` : `${baseName} (备份 ${suffix})`
+src/storage/bankStore.ts:928: return { ok: false, error: `分类「${conflict}」已存在` }
+src/storage/bankStore.ts:931: return res.ok ? { ok: true, name: check.name } : { ok: false, error: '创建分类失败，请重试' }
+src/storage/bankStore.ts:938: return { ok: false, error: '原分类不存在' }
+src/storage/bankStore.ts:943: return { ok: false, error: '新分类名称与原名称相同' }
+src/storage/bankStore.ts:947: return { ok: false, error: `分类「${conflict}」已存在` }
+src/storage/bankStore.ts:950: return res.ok ? { ok: true } : { ok: false, error: '重命名分类失败，请重试' }
+src/storage/bankStore.ts:968: return { ok: false, error: '内置演示题库为只读，无法新增题目' }
+src/storage/bankStore.ts:971: if (!target) return { ok: false, error: '目标自定义题库不存在' }
+src/storage/bankStore.ts:980: return { ok: false, error: validated.issues[0]?.message ?? '题目内容校验未通过' }
+src/storage/bankStore.ts:983: if (!res.ok) return { ok: false, error: '新增题目失败，请重试' }
+src/storage/bankStore.ts:995: return { ok: false, error: '内置演示题库为只读，无法屏蔽题目' }
+src/storage/bankStore.ts:998: if (!target) return { ok: false, error: '目标自定义题库不存在' }
+src/storage/bankStore.ts:1000: if (!existingQ) return { ok: false, error: '目标题目不存在' }
+src/storage/bankStore.ts:1002: return { ok: false, error: '至少保留 4 道启用题，无法继续屏蔽' }
+src/storage/bankStore.ts:1005: return res.ok ? { ok: true } : { ok: false, error: '更新题目状态失败，请重试' }
+src/storage/bankStore.ts:1014: if (uncatCount === 0) return { ok: false, error: '当前没有未分类题库' }
+src/storage/bankStore.ts:1019: if (!res.ok) return { ok: false, error: '归类未分类题库失败，请重试' }
+src/storage/bankStore.ts:1041: return { ok: false, importedBanks: 0, renamedBanks: 0, totalCategories: 0, error: '恢复备份失败，请检查备份文件' }
+src/storage/microXlsx.ts:197: throw new MicroXlsxError('FILE_LIMIT', '文件不是有效的 XLSX 压缩包')
+src/storage/microXlsx.ts:202: throw new MicroXlsxError('FILE_LIMIT', '文件头不符合 XLSX (ZIP) 格式')
+src/storage/microXlsx.ts:218: throw new MicroXlsxError('FILE_LIMIT', 'XLSX 压缩包结构损坏（缺少目录尾记录）')
+src/storage/microXlsx.ts:223: throw new MicroXlsxError('FILE_LIMIT', `XLSX 内部条目数 (${entryCount}) 超过上限 (${limits.maxEntries})`)
+src/storage/microXlsx.ts:227: throw new MicroXlsxError('READ', 'XLSX 中央目录偏移无效')
+src/storage/microXlsx.ts:237: throw new MicroXlsxError('READ', 'XLSX 中央目录记录截断')
+src/storage/microXlsx.ts:240: throw new MicroXlsxError('READ', 'XLSX 中央目录签名损坏')
+src/storage/microXlsx.ts:251: throw new MicroXlsxError('READ', 'XLSX 目录条目长度越界')
+src/storage/microXlsx.ts:255: throw new MicroXlsxError('FILE_LIMIT', 'XLSX 单条目解压体积超过 16 MiB 安全上限')
+src/storage/microXlsx.ts:259: throw new MicroXlsxError('FILE_LIMIT', 'XLSX 声明解压体积超过 32 MiB 安全上限')
+src/storage/microXlsx.ts:350: const truncated = () => new MicroXlsxError('READ', 'XLSX 压缩流损坏，无法解压')
+src/storage/microXlsx.ts:351: const limitExceeded = () => new MicroXlsxError('FILE_LIMIT', 'XLSX 实际解压体积超过安全上限，已中止解析')
+src/storage/microXlsx.ts:515: throw new MicroXlsxError('FILE_LIMIT', 'XLSX 实际解压体积超过安全上限，已中止解析')
+src/storage/microXlsx.ts:522: throw new MicroXlsxError('READ', 'XLSX 压缩流损坏，无法解压')
+src/storage/microXlsx.ts:555: throw new MicroXlsxError('READ', 'XLSX 压缩流损坏，无法解压')
+src/storage/microXlsx.ts:567: throw new MicroXlsxError('FILE_LIMIT', 'XLSX 单条目解压体积超过 16 MiB 安全上限')
+src/storage/microXlsx.ts:570: throw new MicroXlsxError('FILE_LIMIT', 'XLSX 声明解压体积超过 32 MiB 安全上限')
+src/storage/microXlsx.ts:574: throw new MicroXlsxError('READ', `XLSX 条目「${entry.name}」本地头损坏`)
+src/storage/microXlsx.ts:581: throw new MicroXlsxError('READ', `XLSX 条目「${entry.name}」数据区越界`)
+src/storage/microXlsx.ts:586: throw new MicroXlsxError('FILE_LIMIT', 'XLSX 实际解压总体积超过 32 MiB 安全上限')
+src/storage/microXlsx.ts:591: throw new MicroXlsxError('FILE_LIMIT', 'XLSX 解压体积超过安全上限')
+src/storage/microXlsx.ts:598: throw new MicroXlsxError('READ', `XLSX 使用了不受支持的压缩算法 (method=${entry.method})`)
+src/storage/microXlsx.ts:903: throw new MicroXlsxError('READ', 'XLSX 文件中不包含任何工作表')
+src/storage/microXlsx.ts:933: throw new MicroXlsxError('READ', '无法找到 XLSX 工作表数据，文件可能已损坏')
+src/storage/readFileBytes.ts:22: reject(new Error('当前浏览器不支持读取本地文件，请升级浏览器后重试'))
+src/storage/readFileBytes.ts:29: else reject(new Error('读取本地文件失败：返回数据格式异常'))
+src/storage/readFileBytes.ts:31: reader.onerror = () => reject(reader.error ?? new Error('读取本地文件失败'))
+src/storage/readFileBytes.ts:32: reader.onabort = () => reject(new Error('读取本地文件已取消'))
+src/storage/readFileBytes.ts:36: reject(err instanceof Error ? err : new Error('读取本地文件失败'))
