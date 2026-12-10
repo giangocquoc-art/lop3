@@ -85,7 +85,7 @@ const GUIDE_SECTIONS: readonly GuideSectionDef[] = [
     navLabel: 'Quản lý, sửa và sao lưu câu hỏi',
     icon: 'bank-books',
     title: '06. Nhập, sửa và sao lưu bộ câu hỏi',
-    desc: `内置 ${BUILTIN_BANK_COUNT} 套 ${BUILTIN_QUESTION_TOTAL} 题演示题库，同时支持无限导入自有学科题库、分类整理与跨设备一键迁移。`,
+    desc: `Có sẵn ${BUILTIN_BANK_COUNT} bộ đề với ${BUILTIN_QUESTION_TOTAL} lượt câu hỏi. Nhập thêm đề riêng, sắp xếp theo danh mục và sao lưu giữa các thiết bị.`,
   },
   {
     id: 'ai-skill',
@@ -93,7 +93,7 @@ const GUIDE_SECTIONS: readonly GuideSectionDef[] = [
     navLabel: 'Hướng dẫn công cụ AI tạo câu hỏi',
     icon: 'sparkle',
     title: '07. Công cụ AI tạo bộ câu hỏi',
-    desc: '不需要手动敲表格！把课本笔记、Word、PDF、PPT 或单词表丢给你的 AI 助手，30 秒生成 100% 过检题库。',
+    desc: 'Dùng trợ lý AI để tạo câu hỏi từ giáo án, tài liệu hoặc danh sách từ vựng; luôn kiểm tra nội dung và đáp án trước khi nhập.',
   },
   {
     id: 'faq',
@@ -101,7 +101,7 @@ const GUIDE_SECTIONS: readonly GuideSectionDef[] = [
     navLabel: 'Câu hỏi thường gặp và giấy phép',
     icon: 'bulb',
     title: '08. FAQ, liên kết chính thức và giấy phép',
-    desc: '排查教室大屏高频问题，查看国内高速下载通道与 CC BY-NC-SA 4.0 版权边界。',
+    desc: 'Giải đáp các vấn đề thường gặp trên màn hình lớp học, hướng dẫn tải bản gốc và giấy phép CC BY-NC-SA 4.0.',
   },
 ]
 
@@ -115,60 +115,64 @@ const GUIDE_FIGHTER_IDS: readonly CharacterId[] = [
 ]
 
 const RULE_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [
-  ['Thể thức', 'BO1（一局胜负） / BO3（三局两胜）', 'BO1', '课堂快节奏轮换用 BO1；亲子深度决战用 BO3'],
-  ['Máu ban đầu', '600 / 800 / 1000 / 1500 HP', '1000 HP', '想 1 分钟速决选 600；想多刷几轮题选 1500'],
-  ['Thời lượng mỗi trận', '60s / 90s / 120s / 不限时', '90s', '课堂计时赛选 60–90s；低年级练题选不限时'],
-  ['Thời gian mỗi câu', 'Đóng / 15s / 20s', 'Đóng', '开启后超时自动判跳过并断连击，防止卡题拖延'],
-  ['Hồi máu khi đối phương sai', 'Đóng(0) / +50 / +65 / +80 / +100 HP', '+65 HP', '一方答错时对手回血，强化“求稳不乱蒙”的策略'],
-  ['Độ khó AI (chỉ PVE)', '新手 / 进阶 / 宗师', '进阶', '随时在右侧 AI 卡片顶部 3 档胶囊一键切换'],
+  ['Thể thức', 'BO1 (một trận) / BO3 (thắng 2 trên 3 trận)', 'BO1', 'BO1 cho giờ học nhanh; BO3 khi có nhiều thời gian'],
+  ['Máu ban đầu', '600 / 800 / 1000 / 1500 HP', '1000 HP', 'Chọn 600 để chơi nhanh; 1500 để luyện nhiều câu'],
+  ['Thời lượng mỗi trận', '60s / 90s / 120s / Không giới hạn', '90s', 'Thi đấu trên lớp: 60–90 giây; luyện tập: không giới hạn'],
+  ['Thời gian mỗi câu', 'Tắt / 15s / 20s', 'Tắt', 'Nếu bật, hết thời gian sẽ bỏ qua câu và ngắt combo'],
+  ['Hồi máu khi đối phương sai', 'Tắt (0) / +50 / +65 / +80 / +100 HP', '+65 HP', 'Khuyến khích học sinh suy nghĩ kỹ trước khi chọn'],
+  ['Độ khó AI (chỉ PVE)', 'Tân thủ / Nâng cao / Cao thủ', 'Nâng cao', 'Chọn một trong ba mức tại thẻ AI bên phải'],
 ]
 
 const DIFFICULTY_ROWS: ReadonlyArray<readonly [AiDifficulty, string, string, string]> = [
   [
     'easy',
-    '友好陪练，适合低年级热身与陌生题库',
-    '约 4.5–6.5s',
-    '直接预警 1.4–2.2s（给足玩家开盾 / 反制时间），连对过多会自动轻微疲劳',
+    'Luyện tập nhẹ nhàng, thích hợp với học sinh nhỏ tuổi hoặc bộ đề mới',
+    'Khoảng 4.5–6.5 giây',
+    'Cảnh báo trước 1.4–2.2 giây để người chơi kịp phản ứng; AI giảm nhịp nhẹ khi đúng liên tiếp',
   ],
   [
     'normal',
-    '默认推荐，根据你的速度温和弹性拉扯',
-    '约 2.6–4.2s',
-    '常规预警 0.75–1.3s；懂斩杀与残血泄大，手头快答完时会顺手等破盾（上限 1.8s）',
+    'Mức mặc định, linh hoạt theo tốc độ của người chơi',
+    'Khoảng 2.6–4.2 giây',
+    'Cảnh báo 0.75–1.3 giây; AI có thể chờ phá khiên trước khi tung chiêu (tối đa 1.8 giây)',
   ],
   [
     'hard',
-    '高压竞技，面对键盘高手也能打得难解难分',
-    '约 1.8–2.8s',
-    '会蓄力先破你的盾再交必杀（上限 3.2s），预警严格不低于 450ms，绝不无预警偷袭',
+    'Thử thách tốc độ cao dành cho người chơi đã thành thạo',
+    'Khoảng 1.8–2.8 giây',
+    'Có thể chờ phá khiên (tối đa 3.2 giây); luôn có cảnh báo ít nhất 450 ms trước tuyệt chiêu',
   ],
 ]
 
-const CSV_SAMPLE = `题目,选项A,选项B,选项C,选项D,答案,难度,标签,解析,朗读文本,音标
-"床前明月光，下一句是？","疑是地上霜","低头思故乡","举头望明月","处处闻啼鸟",A,easy,唐诗,"李白《静夜思》首联：床前明月光，疑是地上霜。",,
-"3/4 + 1/4 等于多少？","1","1/2","3/8","2",A,normal,分数,"同分母分数相加，分子相加分母不变，4/4 = 1。",,
-"apple 的中文意思是？","香蕉","苹果","橙子","葡萄",B,easy,词汇,"apple 意为苹果。",apple,"/ˈæp.əl/"`
+const CSV_SAMPLE = `Câu hỏi,Đáp án A,Đáp án B,Đáp án C,Đáp án D,Đáp án đúng,Độ khó,Chủ đề,Giải thích,Nội dung đọc,Phiên âm
+"7 × 8 = ?","56","54","48","64",A,easy,Bảng nhân,"7 nhân 8 bằng 56.",,
+"24 : 6 = ?","3","4","5","6",B,easy,Bảng chia,"24 chia 6 bằng 4.",,
+"What is 7 + 5?","11","12","13","15",B,easy,English · Addition,"7 cộng 5 bằng 12.","What is seven plus five?",
+"Triangle nghĩa là gì?","Hình vuông","Hình tròn","Hình tam giác","Hình chữ nhật",C,easy,English · Shapes,"Triangle là hình tam giác.","Triangle",`
 
-const XLSX_SAMPLE = '题目\t选项A\t选项B\t选项C\t选项D\t答案\t难度\t标签\t解析\t朗读文本\t音标'
+const XLSX_SAMPLE = 'Câu hỏi\tĐáp án A\tĐáp án B\tĐáp án C\tĐáp án D\tĐáp án đúng\tĐộ khó\tChủ đề\tGiải thích\tNội dung đọc\tPhiên âm'
 
 const JSON_SAMPLE = `{
-  "name": "四年级科学随堂测",
+  "name": "Toán 3 - Bài luyện tập",
   "questions": [
     {
-      "stem": "水的沸点在标准大气压下是多少摄氏度？",
-      "options": ["50℃", "80℃", "100℃", "120℃"],
+      "stem": "7 × 8 = ?",
+      "options": ["54", "48", "56", "64"],
       "answer": "C",
       "difficulty": "easy",
-      "tag": "物理常识",
-      "explanation": "标准大气压下纯水的沸点为 100℃。"
-    }
+      "tag": "Bảng nhân",
+      "explanation": "7 nhân 8 bằng 56."
+    },
+    {"stem":"24 : 6 = ?","options":["3","4","5","6"],"answer":"B","difficulty":"easy","tag":"Bảng chia"},
+    {"stem":"What is 7 + 5?","options":["11","12","13","15"],"answer":"B","difficulty":"easy","tag":"English · Addition","speechText":"What is seven plus five?"},
+    {"stem":"Triangle nghĩa là gì?","options":["Hình vuông","Hình tròn","Hình tam giác","Hình chữ nhật"],"answer":"C","difficulty":"easy","tag":"English · Shapes","speechText":"Triangle"}
   ]
 }`
 
 export const GUIDE_TEMPLATE_TABS = [
-  { id: 'csv', label: 'CSV 模板（最推荐）', sample: CSV_SAMPLE, copyLabel: '复制示例' },
-  { id: 'xlsx', label: 'Excel (.xlsx) 模板', sample: XLSX_SAMPLE, copyLabel: '复制列名模板' },
-  { id: 'json', label: 'JSON 格式', sample: JSON_SAMPLE, copyLabel: '复制示例' },
+  { id: 'csv', label: 'Mẫu CSV (khuyên dùng)', sample: CSV_SAMPLE, copyLabel: 'Sao chép ví dụ' },
+  { id: 'xlsx', label: 'Mẫu Excel (.xlsx)', sample: XLSX_SAMPLE, copyLabel: 'Sao chép tên cột' },
+  { id: 'json', label: 'Định dạng JSON', sample: JSON_SAMPLE, copyLabel: 'Sao chép ví dụ' },
 ] as const
 
 export type GuideTemplateTabId = (typeof GUIDE_TEMPLATE_TABS)[number]['id']
@@ -209,10 +213,10 @@ export async function copyGuideText(text: string): Promise<boolean> {
 
 function aiStyleLabel(id: CharacterId): string {
   const profile = AI_CHARACTER_PROFILES[id]
-  if (profile.ultFactor < 0.93) return '必杀果断'
-  if (profile.speedFactor < 1) return '快攻连击'
-  if (profile.accuracyDelta > 0) return '沉稳高命中'
-  return '均衡博弈'
+  if (profile.ultFactor < 0.93) return 'Tung chiêu quyết đoán'
+  if (profile.speedFactor < 1) return 'Combo nhanh'
+  if (profile.accuracyDelta > 0) return 'Bình tĩnh và chính xác'
+  return 'Chiến thuật cân bằng'
 }
 
 function difficultyTitle(difficulty: AiDifficulty): string {
@@ -327,20 +331,20 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
           <button
             type="button"
             className="guide-back-btn"
-            aria-label="返回上一页"
+            aria-label="Về trang trước"
             onClick={onClose}
             autoFocus
           >
             <ArcadeIcon name="arrow-left" size={18} />
-            <span>返回</span>
+            <span>Quay lại</span>
           </button>
           <div className="guide-modal-title-wrap">
             <span className="guide-modal-eyebrow">
               <ArcadeIcon name="book-open" size={15} />
-              <span>系统完整操作手册 · 在线版 &amp; 离线解压版</span>
+              <span>Hướng dẫn đầy đủ · Bản trực tuyến &amp; ngoại tuyến</span>
             </span>
             <h2 id="guide-modal-title" className="guide-modal-title">
-              《智刃对决 · QUIZ CLASH》系统Hướng dẫn（v{__APP_VERSION__}）
+              Đấu Trí · QUIZ CLASH — Hướng dẫn (v{__APP_VERSION__})
             </h2>
           </div>
           <button
@@ -355,7 +359,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
         </header>
 
         <div className="guide-modal-body">
-          <aside className="guide-toc" aria-label="Hướng dẫn目录">
+          <aside className="guide-toc" aria-label="Mục lục hướng dẫn">
             <div className="guide-toc-brand">
               <span className="guide-toc-mark" aria-hidden="true">
                 <ArcadeIcon name="book-open" size={22} />
@@ -366,7 +370,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               </div>
             </div>
 
-            <p className="guide-toc-title">目录导航</p>
+            <p className="guide-toc-title">Mục lục</p>
             <ul className="guide-toc-list">
               <li>
                 <button
@@ -378,7 +382,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   onClick={handleJumpSpotlight}
                 >
                   <span className="guide-toc-num">00</span>
-                  <span>版权与公众号</span>
+                  <span>Bản quyền và liên hệ tác giả</span>
                 </button>
               </li>
               {GUIDE_SECTIONS.map((section) => (
@@ -400,51 +404,51 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
 
             <div className="guide-toc-links">
               <a className="guide-toc-link-btn guide-toc-link-red" href={OSS_ONLINE_URL} target="_blank" rel="noopener noreferrer">
-                打开在线版
+                Mở bản trực tuyến gốc
                 <ArcadeIcon name="external-link" size={13} />
               </a>
               <a className="guide-toc-link-btn" href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">
-                国内高速下载中心
+                Trang tải bản gốc
                 <ArcadeIcon name="external-link" size={13} />
               </a>
               <a className="guide-toc-link-btn" href={OSS_REPO_URL} target="_blank" rel="noopener noreferrer">
-                GitHub 开源仓库
+                Kho mã nguồn GitHub gốc
                 <ArcadeIcon name="external-link" size={13} />
               </a>
             </div>
           </aside>
 
           <div className="guide-body" ref={bodyRef} onScroll={handleBodyScroll}>
-            <aside className="guide-author-spotlight" data-guide-author="true" aria-label="版权声明与微信公众号">
+            <aside className="guide-author-spotlight" data-guide-author="true" aria-label="Bản quyền và tài khoản WeChat">
               <div className="guide-author-main">
                 <div className="guide-author-badges">
-                  <span className="guide-author-badge guide-author-badge-gold">原创独立开发</span>
+                  <span className="guide-author-badge guide-author-badge-gold">Tác giả phát triển bản gốc</span>
                   <span className="guide-author-badge">Copyright &copy; 2026 廖宏 (lhong)</span>
                   <span className="guide-author-badge guide-author-badge-license">{APP_LICENSE_LABEL}</span>
                 </div>
                 <h2 className="guide-author-title">
-                  本系统由 <strong>{APP_AUTHOR_DISPLAY}</strong> 独立设计并开发完成
+                  Bản gốc được <strong>{APP_AUTHOR_DISPLAY}</strong> thiết kế và phát triển.
                 </h2>
                 <p className="guide-author-desc">
-                  《智刃对决 · QUIZ CLASH》全部源码、交互设计与配套工具均由 <strong>{APP_AUTHOR_DISPLAY}</strong> 独立研发维护，保留全部版权。本项目按 <strong>{APP_LICENSE_LABEL}</strong> 协议开源共享——<strong>个人学习、家庭亲子与学校课堂免费教学可放心使用</strong>，衍生修改须同等开源并保留原作者署名，禁止任何未经书面授权的商业使用。
+                  Mã nguồn, giao diện và công cụ QUIZ CLASH gốc do <strong>{APP_AUTHOR_DISPLAY}</strong> phát triển, bảo lưu bản quyền theo giấy phép <strong>{APP_LICENSE_LABEL}</strong>. <strong>Được sử dụng miễn phí cho học tập cá nhân, gia đình và giảng dạy trên lớp.</strong> Bản phái sinh phải chia sẻ theo cùng giấy phép, ghi công tác giả; không được sử dụng thương mại khi chưa có sự cho phép.
                 </p>
                 <p className="guide-author-desc">
-                  有更多学科题库定制需求、版本更新获取、AI 教育工具交流，或洽谈商业授权与合作，欢迎微信扫码关注右侧公众号 <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong> 联系作者。
+                  Để trao đổi về bộ đề, bản cập nhật, công cụ AI giáo dục hoặc quyền sử dụng thương mại, quét mã WeChat và liên hệ tác giả qua <strong>【{WECHAT_OFFICIAL_ACCOUNT}】</strong>.
                 </p>
               </div>
               <figure className="guide-author-qr">
                 <span className="guide-author-qr-frame">
                   <img
                     src={wechatQrUrl}
-                    alt={`微信公众号：${WECHAT_OFFICIAL_ACCOUNT}`}
+                    alt={`Tài khoản WeChat: ${WECHAT_OFFICIAL_ACCOUNT}`}
                     width={136}
                     height={136}
                     decoding="async"
                   />
                 </span>
                 <figcaption>
-                  <strong>公众号：{WECHAT_OFFICIAL_ACCOUNT}</strong>
-                  <span>微信扫码关注 · 获取更新与更多服务</span>
+                  <strong>WeChat: {WECHAT_OFFICIAL_ACCOUNT}</strong>
+                  <span>Quét mã WeChat để theo dõi cập nhật và liên hệ</span>
                 </figcaption>
               </figure>
             </aside>
@@ -452,18 +456,18 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
             <header className="guide-hero">
               <span className="guide-hero-eyebrow">
                 <ArcadeIcon name="bolt" size={14} />
-                <span>系统完整操作手册 · 适用 v{__APP_VERSION__} 在线版 &amp; 离线解压版</span>
+                <span>Hướng dẫn đầy đủ · v{__APP_VERSION__} · Trực tuyến &amp; ngoại tuyến</span>
               </span>
               <h1>
-                《智刃对决 <span>· QUIZ CLASH</span>》Hướng dẫn
+                Đấu Trí <span>· QUIZ CLASH</span> — Hướng dẫn
               </h1>
               <p className="guide-hero-desc">
-                一款<strong>纯前端、零后端、断网即玩</strong>的全学科跨级答题格斗网页游戏。专为教室希沃触控大屏、家庭亲子同屏 PK 与电脑单机闯关设计：支持左右独立题库、手动伤害平衡、6 位专属斗士、拟人博弈 AI 与自定义 Excel / CSV / JSON 题库导入。
+                Game <strong>chạy trên trình duyệt, không cần máy chủ riêng</strong>, phù hợp với học sinh lớp 3, chơi trên màn hình lớp học hoặc tại nhà. Hai bên chọn bộ đề riêng, cân bằng sát thương, chọn một trong 6 nhân vật, đấu với AI và nhập đề từ Excel / CSV / JSON.
               </p>
               <div className="guide-hero-pills">
-                <span className="guide-pill">在线直达：<strong>zhiren.17m.top</strong></span>
-                <span className="guide-pill">浏览器兼容：<strong>Chrome 80+ / Safari 14+</strong></span>
-                <span className="guide-pill">协议：<strong>{APP_LICENSE_LABEL}（课堂免费）</strong></span>
+                <span className="guide-pill">Bản gốc: <strong>zhiren.17m.top</strong></span>
+                <span className="guide-pill">Tương thích: <strong>Chrome 80+ / Safari 14+</strong></span>
+                <span className="guide-pill">Giấy phép: <strong>{APP_LICENSE_LABEL} (miễn phí cho lớp học)</strong></span>
               </div>
             </header>
 
@@ -477,22 +481,22 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <SectionHead section={GUIDE_SECTIONS[0]!} />
               <div className="guide-grid-2">
                 <article className="guide-card guide-card-red">
-                  <h4>方式一：在线直接打开 <span className="guide-tag guide-tag-red">最省事</span></h4>
+                  <h4>Cách 1: Mở trực tuyến <span className="guide-tag guide-tag-red">Đơn giản nhất</span></h4>
                   <p>
-                    用电脑、平板或教室触控电视浏览器打开{' '}
+                    Dùng trình duyệt trên máy tính, máy tính bảng hoặc màn hình cảm ứng để mở bản gốc tại {' '}
                     <a href={OSS_ONLINE_URL} target="_blank" rel="noopener noreferrer"><strong>zhiren.17m.top</strong></a>{' '}
-                    即可开玩，永远自动使用最新版本，且所有自定义题库均存在本地浏览器内、不上传云端。
+                    và bắt đầu chơi. Bộ đề tự tạo lưu trên trình duyệt, không tải lên đám mây.
                   </p>
                 </article>
                 <article className="guide-card guide-card-gold">
-                  <h4>方式二：下载离线解压即用包 <span className="guide-tag guide-tag-gold">教室断网首选</span></h4>
+                  <h4>Cách 2: Tải bản gốc ngoại tuyến <span className="guide-tag guide-tag-gold">Khi lớp học không có mạng</span></h4>
                   <p>
-                    前往国内高速下载中心{' '}
+                    Truy cập trang tải bản gốc {' '}
                     <a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer"><strong>zhiren.17m.top/downloads/</strong></a>{' '}
-                    下载 <code>quiz-clash-offline-latest.zip</code>，解压后直接双击 <strong><code>智刃对决-直接双击打开.html</code></strong>（全资源单文件内联，0 外网请求，兼容老旧希沃大屏 Chrome 80+）。
+                    Tải <code>quiz-clash-offline-latest.zip</code>, giải nén và mở tệp <strong><code>智刃对决-直接双击打开.html</code></strong>. Bản HTML gốc chạy ngoại tuyến, tương thích Chrome 80+.
                   </p>
                   <p className="guide-muted">
-                    压缩包顶层另附 <strong><code>Hướng dẫn.html</code></strong>，可双击查看图文版完整手册；也可在游戏首页右上角点击「Hướng dẫn」随时打开。
+                    Trong gói tải có tệp hướng dẫn <strong><code>Hướng dẫn.html</code></strong>; cũng có thể mở hướng dẫn ngay trên trang chủ.
                   </p>
                 </article>
               </div>
@@ -500,23 +504,23 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <div className="guide-steps">
                 <article className="guide-step">
                   <span className="guide-step-num">STEP 1</span>
-                  <strong>选择对战模式</strong>
-                  <p>首页点击<strong>双人同屏 PK</strong>（师生 / 同学 / 亲子面对面）或<strong>单机街机对战</strong>（挑战 3 档拟人 AI）。</p>
+                  <strong>Chọn chế độ chơi</strong>
+                  <p>Chọn <strong>Hai bạn đối kháng</strong> để chơi cùng bạn hoặc <strong>Luyện tập với AI</strong> ở một trong ba mức độ.</p>
                 </article>
                 <article className="guide-step">
                   <span className="guide-step-num">STEP 2</span>
-                  <strong>选斗士、配题库与倍率</strong>
-                  <p>左右两边可分别选不同年级 / 学科题库，并用 0.5x–2.0x 伤害倍率拉平实力差距，再按需调规则。</p>
+                  <strong>Chọn nhân vật, bộ đề và hệ số sát thương</strong>
+                  <p>Hai bên chọn bộ đề độc lập, có thể điều chỉnh sát thương từ 0.5x–2.0x để cân bằng và chỉnh luật chơi theo nhu cầu.</p>
                 </article>
                 <article className="guide-step">
                   <span className="guide-step-num">STEP 3</span>
-                  <strong>答对连击 + 必杀决胜</strong>
-                  <p>用键盘或触屏抢答：答对出招充能，满 4 格能量主动引爆必杀，赛后一键查看错题复盘。</p>
+                  <strong>Trả lời đúng để tích năng lượng và tung chiêu</strong>
+                  <p>Dùng bàn phím hoặc màn hình cảm ứng. Trả lời đúng để tấn công và tích năng lượng; đủ 4 ô có thể tung tuyệt chiêu. Sau trận, xem lại các câu sai.</p>
                 </article>
               </div>
 
               <div className="guide-callout guide-callout-tip">
-                <strong>教室希沃触控大屏最佳实践：</strong>打开页面后按 <code>F11</code> 或点击首页右上角<strong>「大屏全屏 F11」</strong>进入全屏；若教室电脑配置较老，点击顶栏<strong>「标准画质」</strong>切为<strong>「流畅省电」</strong>即可大幅降低 GPU 负担，保证 60 FPS 丝滑触控。
+                <strong>Mẹo khi chơi trên màn hình lớp học:</strong> Bấm <code>F11</code> hoặc nút <strong>Toàn màn hình F11</strong>. Nếu máy cũ, chuyển từ <strong>Chất lượng chuẩn</strong> sang <strong>Tiết kiệm hiệu năng</strong> để giảm tải đồ họa.
               </div>
             </section>
 
@@ -532,52 +536,52 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 <table>
                   <thead>
                     <tr>
-                      <th>区域 / 按钮</th>
-                      <th>作用说明</th>
-                      <th>实用小技巧</th>
+                      <th>Khu vực / nút</th>
+                      <th>Chức năng</th>
+                      <th>Mẹo sử dụng</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>Hướng dẫn</strong>（顶栏 / 底栏）</td>
-                      <td>随时打开本手册，8 大模块图文速查，在线版与 <code>file://</code> 离线版均可使用</td>
-                      <td>按 <code>Esc</code>、点击遮罩或顶栏「返回 / Đóng」都能退出</td>
+                      <td><strong>Hướng dẫn</strong> (thanh trên / dưới)</td>
+                      <td>Mở cẩm nang 8 mục, dùng được cả trực tuyến và ngoại tuyến <code>file://</code></td>
+                      <td>Bấm <code>Esc</code>, vùng nền hoặc nút Quay lại / Đóng để thoát.</td>
                     </tr>
                     <tr>
-                      <td><strong>开源 &amp; 离线版</strong>（顶栏）</td>
-                      <td>弹出授权与下载卡片，提供国内高速离线包、源代码包、GitHub 仓库与 AI 制题 Skill 直达链接</td>
-                      <td>离线双击打开时会自动显示“当前正在本地离线模式运行”提示条</td>
+                      <td><strong>Mã nguồn &amp; bản ngoại tuyến</strong> (thanh trên)</td>
+                      <td>Xem giấy phép, gói tải bản gốc, GitHub và công cụ AI tạo câu hỏi.</td>
+                      <td>Khi mở ngoại tuyến, sẽ có thông báo chế độ ngoại tuyến.</td>
                     </tr>
                     <tr>
-                      <td><strong>标准画质 / 流畅省电</strong></td>
-                      <td>一键切换渲染特效档位，设置自动保存在本地浏览器</td>
-                      <td>低端平板或老旧教室大屏建议切为<strong>流畅省电</strong>，自动降帧耗与粒子特效</td>
+                      <td><strong>Chất lượng chuẩn / Tiết kiệm hiệu năng</strong></td>
+                      <td>Đổi mức hiệu ứng đồ họa; cài đặt tự lưu trên trình duyệt.</td>
+                      <td>Với máy tính bảng yếu hoặc màn hình lớp học cũ, chọn <strong>Tiết kiệm hiệu năng</strong>.</td>
                     </tr>
                     <tr>
-                      <td><strong>音效开 / 音效关</strong></td>
-                      <td>全局静音开关，同时控制背景音乐、打击音效、播报语音与英文朗读</td>
-                      <td>因浏览器安全策略，首次点击页面任意按钮会自动解锁街机分层音效</td>
+                      <td><strong>Bật / tắt âm thanh</strong></td>
+                      <td>Điều khiển nhạc nền, hiệu ứng, giọng thông báo và đọc tiếng Anh.</td>
+                      <td>Bấm một nút trên trang để trình duyệt cho phép phát âm thanh.</td>
                     </tr>
                     <tr>
-                      <td><strong>大屏全屏 F11</strong></td>
-                      <td>一键进入 / 退出浏览器全屏模式</td>
-                      <td>强烈建议在触控电视上开启，防止学生误点到浏览器地址栏</td>
+                      <td><strong>Toàn màn hình F11</strong></td>
+                      <td>Vào / thoát chế độ toàn màn hình.</td>
+                      <td>Nên bật trên màn hình lớp học để tránh chạm nhầm thanh địa chỉ.</td>
                     </tr>
                     <tr>
-                      <td><strong>6 位角色展示舞台</strong></td>
-                      <td>鼠标悬停（电脑端）切换出招姿态；直接点击角色预览专属必杀姿态与必杀音效</td>
-                      <td>触控屏已做防悬停粘连处理，点完自动回位</td>
+                      <td><strong>Sân khấu 6 nhân vật</strong></td>
+                      <td>Di chuột để xem tư thế tấn công; bấm nhân vật để xem tuyệt chiêu và âm thanh.</td>
+                      <td>Trên màn hình cảm ứng, nhân vật tự trở về tư thế ban đầu.</td>
                     </tr>
                     <tr>
-                      <td><strong>底部三大入口</strong></td>
-                      <td><strong>双人同屏 PK</strong>（PVP）、<strong>单机街机对战</strong>（PVE）、<strong>题库管理中心</strong></td>
-                      <td>题库管理中心角标会实时显示当前可用题库套数与总题量</td>
+                      <td><strong>Ba chế độ chính</strong></td>
+                      <td><strong>Hai bạn đối kháng</strong> (PVP), <strong>Luyện tập với AI</strong> (PVE), <strong>Quản lý câu hỏi</strong></td>
+                      <td>Quản lý câu hỏi hiển thị số bộ đề và tổng số câu hiện có.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="guide-muted">
-                6 位斗士舞台与底部 3 张模式卡是首页主视觉：本次仅新增顶栏醒目「Hướng dẫn」按钮与底栏快捷入口，绝不挤压舞台与模式卡；1280×720 与 1920×1080 均保持单行不换行。
+                Sân khấu 6 nhân vật và ba thẻ chế độ là các khu vực chính. Hướng dẫn nằm ở thanh trên và liên kết nhanh ở thanh dưới.
               </p>
             </section>
 
@@ -589,7 +593,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               ref={(element) => { sectionRefs.current.lobby = element }}
             >
               <SectionHead section={GUIDE_SECTIONS[2]!} />
-              <h3>6 位首发斗士图鉴（含 PVE AI 个性流派）</h3>
+              <h3>6 nhân vật và phong cách AI</h3>
               <div className="guide-fighter-grid">
                 {GUIDE_FIGHTER_IDS.map((id) => {
                   const fighter = CHARACTERS[id]
@@ -605,7 +609,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                         <span className="guide-fighter-title">{fighter.title}</span>
                       </div>
                       <div className="guide-fighter-meta">
-                        必杀：<strong>{fighter.skill}</strong> ｜ AI 流派：<strong>{aiStyleLabel(id)}</strong>
+                        Tuyệt chiêu: <strong>{fighter.skill}</strong> ｜ Phong cách AI: <strong>{aiStyleLabel(id)}</strong>
                       </div>
                       <p className="guide-fighter-quote">“{fighter.quote}”</p>
                     </article>
@@ -613,18 +617,18 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 })}
               </div>
 
-              <h3>跨级公平对决：左右独立题库 + 伤害倍率</h3>
+              <h3>Thi đấu công bằng: bộ đề và hệ số sát thương</h3>
               <ul className="guide-list">
-                <li><strong>独立选库</strong>：左侧（P1）与右侧（P2 / AI）各自通过下拉框独立选择题库——例如哥哥做「初一核心英语词汇」，弟弟做「小学一年级口算」，或者两位同学各选不同薄弱单元同屏 PK。</li>
-                <li><strong>手动伤害平衡倍率</strong>：在各自卡片底部点击<strong>「1.0x 默认」</strong>恢复标准伤害，或点击<strong>「自定义」</strong>弹出滑杆气泡（范围 <strong>0.5x – 2.0x</strong>，步进 0.1x），调完点底部<strong>「完成」</strong>收起。比如家长 / 老师可把自己调成 <code>0.7x</code>、把小朋友调成 <code>1.3x</code>，每局都打得难分难解。</li>
+                <li><strong>Chọn bộ đề độc lập</strong>: P1 và P2 / AI có thể chọn các bộ đề khác nhau. Mặc định cả hai dùng Toán 3 + English; cũng có thể chọn đề riêng theo học kỳ.</li>
+                <li><strong>Cân bằng sát thương</strong>: chọn <strong>1.0x mặc định</strong> cho hai học sinh cùng trình độ, hoặc chọn <strong>Tùy chỉnh</strong> (từ <strong>0.5x – 2.0x</strong>, mỗi bước 0.1x) rồi bấm <strong>Hoàn tất</strong>. Giáo viên có thể điều chỉnh khi cần hỗ trợ học sinh.</li>
               </ul>
 
-              <h3>底部规则摘要条 &amp; 对局规则设置</h3>
-              <p>备战大厅底部常驻 6 项当前生效规则胶囊，点击右侧<strong>「修改规则」</strong>弹出规则设置弹窗（修改实时同步并自动保存）：</p>
+              <h3>Tóm tắt và thiết lập luật chơi</h3>
+              <p>Phòng chuẩn bị hiển thị 6 mục luật hiện tại. Bấm <strong>Chỉnh luật</strong> để thay đổi, cài đặt được lưu tự động:</p>
               <div className="guide-table-wrap">
                 <table>
                   <thead>
-                    <tr><th>规则项</th><th>可选档位</th><th>默认值</th><th>推荐场景</th></tr>
+                    <tr><th>Luật</th><th>Lựa chọn</th><th>Mặc định</th><th>Gợi ý sử dụng</th></tr>
                   </thead>
                   <tbody>
                     {RULE_ROWS.map((row) => (
@@ -648,74 +652,74 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               ref={(element) => { sectionRefs.current.battle = element }}
             >
               <SectionHead section={GUIDE_SECTIONS[3]!} />
-              <h3>键盘与触控双操作对照</h3>
+              <h3>Điều khiển bằng bàn phím và màn hình cảm ứng</h3>
               <div className="guide-keymap-grid">
                 <article className="guide-card guide-card-red">
-                  <h4>玩家 1（左侧 P1） <span className="guide-tag guide-tag-red">左手键区</span></h4>
+                  <h4>Người chơi 1 (bên trái P1) <span className="guide-tag guide-tag-red">Phím tay trái</span></h4>
                   <div className="guide-key-row">
-                    <span className="guide-key-label">选择 A / B / C / D：</span>
+                    <span className="guide-key-label">Chọn A / B / C / D: </span>
                     <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd>
                   </div>
                   <div className="guide-key-row">
-                    <span className="guide-key-label">引爆满能必杀：</span>
+                    <span className="guide-key-label">Tung tuyệt chiêu khi đủ năng lượng: </span>
                     <kbd className="guide-ult-key">W</kbd>
-                    <span className="guide-key-label">（备用 <kbd>Q</kbd>）</span>
+                    <span className="guide-key-label">(phím dự phòng <kbd>Q</kbd>)</span>
                   </div>
                 </article>
                 <article className="guide-card guide-card-cyan">
-                  <h4>玩家 2（右侧 P2 · PVP 模式） <span className="guide-tag guide-tag-cyan">右手键区</span></h4>
+                  <h4>Người chơi 2 (bên phải P2 · PVP) <span className="guide-tag guide-tag-cyan">Phím tay phải</span></h4>
                   <div className="guide-key-row">
-                    <span className="guide-key-label">选择 A / B / C / D：</span>
+                    <span className="guide-key-label">Chọn A / B / C / D: </span>
                     <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd>
                   </div>
                   <div className="guide-key-row">
-                    <span className="guide-key-label">引爆满能必杀：</span>
+                    <span className="guide-key-label">Tung tuyệt chiêu khi đủ năng lượng: </span>
                     <kbd className="guide-ult-key">I</kbd>
-                    <span className="guide-key-label">（备用 <kbd>U</kbd>）</span>
+                    <span className="guide-key-label">(phím dự phòng <kbd>U</kbd>)</span>
                   </div>
                 </article>
               </div>
               <div className="guide-callout guide-callout-tip">
-                <strong>触控大屏 / 平板操作：</strong>双方直接点击各自半屏的 4 个选项大按钮即可抢答，支持<strong>双人同时多点触控</strong>；必杀满能后直接点击舞台上方悬浮的发光必杀能量球即可引爆。按 <code>Esc</code> 或点击顶部中央<strong>「Ⅱ 暂停」</strong>可随时防偷看暂停、返回备战大厅或Về trang chủ。
+                <strong>Chơi trên màn hình cảm ứng:</strong> Hai bạn bấm một trong 4 đáp án ở nửa màn hình của mình. Hỗ trợ <strong>chạm đồng thời</strong>. Khi đủ năng lượng, bấm quả cầu tuyệt chiêu trên sân khấu. Bấm <code>Esc</code> hoặc <strong>Ⅱ Tạm dừng</strong> để dừng, về phòng chuẩn bị hoặc trang chủ.
               </div>
 
-              <h3>核心战斗规则与数值</h3>
+              <h3>Luật và thông số chiến đấu</h3>
               <div className="guide-grid-2">
                 <article className="guide-card">
-                  <h4>普攻、连击与暴击</h4>
+                  <h4>Đòn thường, combo và đòn mạnh</h4>
                   <ul className="guide-list">
-                    <li>基础伤害 <strong>70 HP</strong>（按各自伤害倍率缩放）。</li>
-                    <li>连续答对触发连击加成：<strong>100% → 110% → 125%</strong>。</li>
-                    <li>每达成 <strong>3 连击</strong>触发暴击额外伤害 <strong>+45 HP</strong> 与专属顿帧震屏。</li>
+                    <li>Sát thương cơ bản <strong>70 HP</strong> (theo hệ số riêng từng bên).</li>
+                    <li>Trả lời đúng liên tiếp tăng sức mạnh combo: <strong>100% → 110% → 125%</strong>.</li>
+                    <li>Mỗi <strong>3 combo</strong> kích hoạt đòn mạnh thêm <strong>+45 HP</strong> và hiệu ứng rung.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
-                  <h4>护盾与破盾博弈</h4>
+                  <h4>Khiên và phá khiên</h4>
                   <ul className="guide-list">
-                    <li>双方开局自带 <strong>1 层能量护盾</strong>，可抵挡下一次攻击的 <strong>70% 伤害</strong>（受击后护盾破碎）。</li>
-                    <li>连续答对 <strong>4 题</strong>可自动重铸 1 层护盾。</li>
-                    <li>实战策略：尽量先用普攻打碎对手护盾，再引爆必杀，避免大招被减伤 70%！</li>
+                    <li>Hai bên bắt đầu với <strong>1 khiên năng lượng</strong>, giảm <strong>70% sát thương</strong> của đòn tiếp theo rồi vỡ.</li>
+                    <li>Trả lời đúng liên tiếp <strong>4 câu</strong> để tự tạo lại khiên.</li>
+                    <li>Mẹo: dùng đòn thường phá khiên đối phương trước khi tung tuyệt chiêu.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
-                  <h4>满能必杀与 5 秒防囤积</h4>
+                  <h4>Tuyệt chiêu và thời gian 5 giây</h4>
                   <ul className="guide-list">
-                    <li>每次答对积攒 <strong>1 格能量</strong>，满 <strong>4 格</strong>解锁主动必杀（基础 <strong>190 HP</strong> 重击）。</li>
-                    <li>人类玩家满能后有 <strong>5 秒释放窗口</strong>（最后 1.5 秒红光急闪），超时未放能量清零，鼓励果断出手。</li>
+                    <li>Mỗi câu đúng tích <strong>1 ô năng lượng</strong>; đủ <strong>4 ô</strong> mở tuyệt chiêu (sát thương cơ bản <strong>190 HP</strong>).</li>
+                    <li>Khi đủ năng lượng, bạn có <strong>5 giây để tung chiêu</strong>; 1.5 giây cuối có cảnh báo đỏ. Hết giờ, năng lượng trở về 0.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
-                  <h4>答错惩罚、英文朗读与局中调参</h4>
+                  <h4>Khi trả lời sai, đọc tiếng Anh và điều chỉnh</h4>
                   <ul className="guide-list">
-                    <li>答错将立刻显示正确答案，进入递增<strong>硬直锁盘</strong>（1.5s → 2.0s → 上限 3.0s），且对手回复设定血量（默认 +65 HP）。</li>
-                    <li>英语题支持点击<strong>「EN 朗读」</strong>按钮触发离线语音朗读。</li>
-                    <li>顶部中央<strong>「调参」</strong>按钮可随时拉出抽屉微调音效分轨、动效节奏或直接重开。</li>
+                    <li>Khi trả lời sai, game hiện đáp án đúng và <strong>tạm khóa trả lời</strong> (1.5s → 2.0s → tối đa 3.0s). Đối phương được hồi máu theo cài đặt (mặc định +65 HP).</li>
+                    <li>Với câu tiếng Anh, bấm <strong>Đọc tiếng Anh</strong> để nghe bằng giọng có sẵn trên thiết bị.</li>
+                    <li>Nút <strong>Chỉnh thông số</strong> ở phía trên cho phép điều chỉnh âm thanh, hiệu ứng hoặc chơi lại.</li>
                   </ul>
                 </article>
               </div>
 
-              <h3>KO 结算与错题复盘</h3>
-              <p>血量归零或倒计时结束判定胜负（BO3 自动累计胜场圆点），播放 MVP 过场动画后进入复盘页：展示双方命中率、最高连击、必杀次数与完整<strong>错题清单</strong>（标注你误选的选项与正确答案），点击<strong>「复制错题」</strong>可一键粘贴到笔记或发给家长 / 老师巩固复习。</p>
+              <h3>Kết quả và ôn tập câu sai</h3>
+              <p>Trận kết thúc khi một bên hết máu hoặc hết thời gian (BO3 tự cộng số trận thắng). Sau hoạt ảnh MVP, trang kết quả hiển thị độ chính xác, combo cao nhất, số lần tung chiêu và <strong>danh sách câu sai</strong> cùng đáp án đúng. Bấm <strong>Sao chép câu sai</strong> để gửi cho giáo viên hoặc phụ huynh.</p>
             </section>
 
             {/* 05 PVE AI */}
@@ -729,7 +733,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <div className="guide-table-wrap">
                 <table>
                   <thead>
-                    <tr><th>难度档位</th><th>目标定位</th><th>典型均速</th><th>基础命中</th><th>必杀策略与红球预警</th></tr>
+                    <tr><th>Độ khó</th><th>Đặc điểm</th><th>Tốc độ</th><th>Độ chính xác</th><th>Chiến thuật và cảnh báo</th></tr>
                   </thead>
                   <tbody>
                     {DIFFICULTY_ROWS.map((row) => (
@@ -745,14 +749,14 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 </table>
               </div>
 
-              <h3>读懂 AI 面板的 5 种实时心态</h3>
+              <h3>5 trạng thái của AI trong trận</h3>
               <div className="guide-mood-grid">
-                <article className="guide-card"><h4>AI 读题思考中 <span className="guide-tag guide-tag-cyan">常规</span></h4><p>根据题干字数与难度以非线性三段曲线读题，偶发短题“一眼秒答”或难题停顿。</p></article>
-                <article className="guide-card guide-card-gold"><h4>AI 连击起势 <span className="guide-tag guide-tag-gold">2+ 连击</span></h4><p>进入手感热区，思考提速且命中更稳，此时需要你稳住别乱点送血。</p></article>
-                <article className="guide-card guide-card-red"><h4>AI 绝境反扑 <span className="guide-tag guide-tag-red">残血 / 读秒</span></h4><p>己方血量 ≤ 35%、大幅落后或终局 ≤ 15 秒时进入高度专注态反击。</p></article>
-                <article className="guide-card guide-card-emerald"><h4>AI 蓄力破盾 <span className="guide-tag guide-tag-emerald">战术等招</span></h4><p>满 4 格能量但你身上有盾时，AI 正在抢答破你的盾！趁它还没破盾抓紧抢血。</p></article>
-                <article className="guide-card"><h4>AI 调整节奏 <span className="guide-tag guide-tag-cyan">受震</span></h4><p>刚从硬直恢复或刚吃满你的必杀后，下一题会有短暂心态波动与微减速。</p></article>
-                <article className="guide-card"><h4>公平底线保障 <span className="guide-tag guide-tag-gold">红线</span></h4><p>任意难度单题思考绝不低于 <strong>1.35 秒</strong>，必杀危险红球预警绝不低于 <strong>0.45 秒</strong>。</p></article>
+                <article className="guide-card"><h4>AI đang suy nghĩ <span className="guide-tag guide-tag-cyan">Bình thường</span></h4><p>AI đọc câu hỏi theo độ dài và độ khó, có thể trả lời nhanh hoặc chậm tùy câu.</p></article>
+                <article className="guide-card guide-card-gold"><h4>AI đang tạo combo <span className="guide-tag guide-tag-gold">Combo 2+</span></h4><p>AI trả lời nhanh và ổn định hơn. Bạn hãy bình tĩnh suy nghĩ.</p></article>
+                <article className="guide-card guide-card-red"><h4>AI đang phản công <span className="guide-tag guide-tag-red">Ít máu / gần hết giờ</span></h4><p>Khi còn ≤ 35% máu, bị dẫn xa hoặc còn ≤ 15 giây, AI tập trung phản công.</p></article>
+                <article className="guide-card guide-card-emerald"><h4>AI đang tích lực phá khiên <span className="guide-tag guide-tag-emerald">Chiến thuật</span></h4><p>AI đã có 4 ô năng lượng và đang tìm cách phá khiên của bạn trước khi tung chiêu.</p></article>
+                <article className="guide-card"><h4>AI đang điều chỉnh nhịp <span className="guide-tag guide-tag-cyan">Hồi phục</span></h4><p>Sau khi bị choáng hoặc trúng tuyệt chiêu, AI chậm lại trong thời gian ngắn.</p></article>
+                <article className="guide-card"><h4>Đảm bảo công bằng <span className="guide-tag guide-tag-gold">Giới hạn</span></h4><p>Mỗi câu AI suy nghĩ ít nhất <strong>1.35 giây</strong> và có cảnh báo tuyệt chiêu ít nhất <strong>0.45 giây</strong>.</p></article>
               </div>
             </section>
 
@@ -765,13 +769,13 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
             >
               <SectionHead section={GUIDE_SECTIONS[5]!} />
               <p>
-                <strong>内置 {BUILTIN_BANK_COUNT} 套演示题库：</strong>
-                <code>初一核心英语词汇</code>（35 题）、<code>小学一年级口算</code>（35 题）、<code>古诗词与语文常识</code>（35 题）、<code>生活百科与趣味科学</code>（35 题）。
-                大屏退出时，工作台<strong>左上角「← 返回」与右上角「Đóng ×」</strong>均可一键返回。
+                <strong>{BUILTIN_BANK_COUNT} bộ đề có sẵn:</strong>
+                <code>Toán 3 + English</code> (400 câu), <code>Toán 3 – Học kỳ I</code> (160 câu), <code>Toán 3 – Học kỳ II</code> (160 câu), <code>Toán 3 – Thuần tiếng Việt</code> (320 câu).
+                Để thoát, bấm <strong>← Quay lại ở góc trái hoặc Đóng × ở góc phải</strong>.
               </p>
 
-              <h3>导入自定义题库（支持 .csv / .xlsx / .json）</h3>
-              <div className="guide-tabs" role="tablist" aria-label="题库模板格式">
+              <h3>Nhập bộ đề riêng (.csv / .xlsx / .json)</h3>
+              <div className="guide-tabs" role="tablist" aria-label="Định dạng mẫu bộ đề">
                 {GUIDE_TEMPLATE_TABS.map((tab) => (
                   <button
                     key={tab.id}
@@ -798,18 +802,18 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 data-guide-panel={activeTab.id}
               >
                 {activeTab.id === 'csv' && (
-                  <p>推荐使用 <strong>UTF-8（带 BOM）编码的 <code>.csv</code></strong>（Excel / WPS 双击零乱码），首行表头支持中文或英文列名，每套题库至少 <strong>4 道有效题</strong>：</p>
+                  <p>Khuyên dùng <strong>CSV UTF-8 có BOM</strong> để mở bằng Excel / WPS. Hỗ trợ tiêu đề cột tiếng Việt, Anh và Trung. Mỗi bộ đề cần ít nhất <strong>4 câu hợp lệ</strong>:</p>
                 )}
                 {activeTab.id === 'xlsx' && (
                   <>
-                    <p>直接上传标准 <code>.xlsx</code> 工作簿（系统读取第 1 张工作表），列结构与 CSV 完全一致。老旧浏览器（Chrome 80–102）已内置纯 JS 解压回退，同样可以顺畅解析 <code>.xlsx</code>！</p>
+                    <p>Tải lên tệp <code>.xlsx</code> (đọc trang tính đầu tiên), có các cột giống CSV. Trình đọc hỗ trợ trình duyệt cũ Chrome 80–102.</p>
                     <div className="guide-callout guide-callout-warn">
-                      <strong>Excel 防坑提醒：</strong>在 Excel 中手动输入 <code>3/4</code> 这类分数时，记得先将单元格设为<strong>「文本」格式</strong>或输入 <code>'3/4</code>，防止 Excel 自动把它改成“3月4日”。
+                      <strong>Lưu ý Excel:</strong> Khi nhập phân số <code>3/4</code>, hãy đặt ô ở <strong>định dạng văn bản</strong> hoặc nhập <code>'3/4</code> để tránh bị đổi thành ngày tháng.
                     </div>
                   </>
                 )}
                 {activeTab.id === 'json' && (
-                  <p>支持题目对象数组或带题库名的 <code>{'{ "name": "题库名", "questions": [...] }'}</code> 结构：</p>
+                  <p>Hỗ trợ mảng câu hỏi hoặc đối tượng <code>{'{ "name": "Tên bộ đề", "questions": [...] }'} </code>:</p>
                 )}
                 <div className="guide-code-box">
                   <button
@@ -819,38 +823,38 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                     onClick={() => void handleCopy(`template-${activeTab.id}`, activeTab.sample)}
                   >
                     <ArcadeIcon name={copiedKey === `template-${activeTab.id}` ? 'check' : 'copy'} size={14} />
-                    <span>{copiedKey === `template-${activeTab.id}` ? '已复制' : activeTab.copyLabel}</span>
+                    <span>{copiedKey === `template-${activeTab.id}` ? 'Đã sao chép' : activeTab.copyLabel}</span>
                   </button>
                   <pre className="guide-code"><code>{activeTab.sample}</code></pre>
                 </div>
               </div>
 
-              <h3>导入后查重、日常管理与全量备份</h3>
+              <h3>Kiểm tra trùng, quản lý và sao lưu</h3>
               <div className="guide-grid-2">
                 <article className="guide-card">
-                  <h4>智能导入校验与查重</h4>
+                  <h4>Kiểm tra dữ liệu và câu trùng</h4>
                   <ul className="guide-list">
-                    <li>上传后自动做<strong>两层查重</strong>（库内题干重复 + 与已有自定义库重复），逐行定位错行原因。</li>
-                    <li>预览确认无误后点击「确认入库」，可一键直接设为 P1 / P2 当前对决题库。</li>
+                    <li>Khi tải lên, game <strong>kiểm tra trùng trong bộ đề và với bộ tự tạo hiện có</strong>, đồng thời chỉ ra từng dòng lỗi.</li>
+                    <li>Xem trước dữ liệu, xác nhận nhập rồi chọn bộ đề cho P1 / P2.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
-                  <h4>分类、编辑与单题屏蔽</h4>
+                  <h4>Danh mục, chỉnh sửa và tắt câu hỏi</h4>
                   <ul className="guide-list">
-                    <li>左侧支持新建 / 重命名 / 删除一级分类（拖放或下拉归类），管理几十套学科题库井井有条。</li>
-                    <li>右侧支持<strong>关键词检索、状态筛选、20 / 50 分页</strong>、单题手动新增与编辑（保存前展示前后 Diff 对比）。</li>
-                    <li>为保留原题留档，自定义题库采用<strong>单题屏蔽</strong>而非删除（每套最少保持 4 道启用题）。</li>
+                    <li>Tạo, đổi tên hoặc xóa danh mục ở bên trái; sắp xếp các bộ đề bằng kéo thả hoặc danh sách chọn.</li>
+                    <li>Bên phải có <strong>tìm kiếm, lọc trạng thái, phân trang 20 / 50 câu</strong>, thêm và chỉnh sửa câu hỏi, xem thay đổi trước khi lưu.</li>
+                    <li>Để giữ câu hỏi gốc, có thể <strong>tắt câu</strong> thay vì xóa; mỗi bộ giữ ít nhất 4 câu đang bật.</li>
                   </ul>
                 </article>
               </div>
 
               <div className="guide-callout guide-callout-danger">
-                <strong>离线版 / 换电脑必看——「备份 / 迁移」防丢题库：</strong>
+                <strong>Khi đổi máy hoặc chơi ngoại tuyến, hãy sao lưu để không mất bộ đề:</strong>
                 <p>
-                  所有自定义题库均保存在本地浏览器 IndexedDB 中。若在教室公用电脑重装系统、清理浏览器缓存，或在 <code>file://</code> 离线模式下移动了 HTML 文件位置，浏览器可能会重置本地存储。
+                  Bộ đề tự tạo lưu trong IndexedDB của trình duyệt. Nếu cài lại máy, xóa bộ nhớ trình duyệt hoặc di chuyển tệp HTML chạy bằng <code>file://</code>, dữ liệu có thể bị xóa.
                 </p>
                 <p>
-                  <strong>强烈建议</strong>每次整理完新题库后，点击题库管理中心顶栏<strong>「备份 / 迁移」→「导出全部备份 (.json)」</strong>保存到 U 盘或网盘；换电脑后点<strong>「从备份恢复 / 迁移」</strong>即可选择「合并恢复」或「全量覆盖恢复」，1 秒找回全部分类、题库与屏蔽状态！
+                  <strong>Nên</strong> chọn <strong>Sao lưu / chuyển dữ liệu → Xuất toàn bộ bản sao lưu (.json)</strong> sau khi chuẩn bị bộ đề. Lưu trên USB hoặc ổ đĩa đám mây. Khi đổi máy, chọn <strong>Khôi phục từ bản sao lưu</strong> rồi gộp hoặc ghi đè dữ liệu.
                 </p>
               </div>
             </section>
@@ -864,16 +868,16 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
             >
               <SectionHead section={GUIDE_SECTIONS[6]!} />
               <p>
-                项目内置并开源了零依赖 Python 3 题库制作技能包 <code>quiz-clash-bank-builder</code>（兼容 WorkBuddy / Claude Code / Antigravity / Codex / OpenClaw / Trae 等 AI Agent）：
+                Dự án gốc có công cụ Python 3 tạo bộ đề <code>quiz-clash-bank-builder</code>, tương thích WorkBuddy / Claude Code / Antigravity / Codex / OpenClaw / Trae và các trợ lý AI:
               </p>
               <ul className="guide-list">
-                <li><strong>在线安装指南页</strong>：<a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></li>
-                <li><strong>开源技能源码目录</strong>：<a href={OSS_SKILL_DIR_URL} target="_blank" rel="noopener noreferrer">github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder</a></li>
-                <li><strong>默认输出</strong>：1 个 <strong>UTF-8 BOM <code>.csv</code></strong> 文件（简洁不混淆，Excel / WPS 双击无乱码；如明确需要含分数防变日期的 Excel，可加一句“输出 Excel 格式”按需导出 <code>.xlsx</code>）。</li>
-                <li><strong>完整安装说明</strong>：<a href={SKILL_INSTALL_DOC_URL} target="_blank" rel="noopener noreferrer">{SKILL_INSTALL_DOC_URL}</a></li>
+                <li><strong>Hướng dẫn cài đặt trực tuyến</strong>: <a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></li>
+                <li><strong>Mã nguồn công cụ</strong>: <a href={OSS_SKILL_DIR_URL} target="_blank" rel="noopener noreferrer">github.com/kbtime/zhiren-quiz-clash/tree/main/skills/quiz-clash-bank-builder</a></li>
+                <li><strong>Định dạng mặc định</strong>: <strong>CSV UTF-8 có BOM</strong>. Nếu cần giữ định dạng phân số trong Excel, yêu cầu xuất <code>.xlsx</code>.</li>
+                <li><strong>Hướng dẫn đầy đủ</strong>: <a href={SKILL_INSTALL_DOC_URL} target="_blank" rel="noopener noreferrer">{SKILL_INSTALL_DOC_URL}</a></li>
               </ul>
 
-              <h3>第 1 步：发给你的 AI 助手完成自动安装（一键复制）</h3>
+              <h3>Bước 1: Gửi lệnh cho trợ lý AI để cài đặt</h3>
               <div className="guide-code-box">
                 <button
                   type="button"
@@ -882,13 +886,13 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   onClick={() => void handleCopy('skill-prompt', SKILL_INSTALL_PROMPT)}
                 >
                   <ArcadeIcon name={copiedKey === 'skill-prompt' ? 'check' : 'copy'} size={14} />
-                  <span>{copiedKey === 'skill-prompt' ? '已复制' : '复制提示词'}</span>
+                  <span>{copiedKey === 'skill-prompt' ? 'Đã sao chép' : 'Sao chép lệnh'}</span>
                 </button>
                 <pre className="guide-code"><code>{SKILL_INSTALL_PROMPT}</code></pre>
               </div>
 
-              <h3>第 2 步：直接把资料发给 AI 出题</h3>
-              <p>安装完成后，只需把讲义、错题照片文字、课文或单词表贴给 AI，说一句：<em>“把这份初二物理力学笔记提炼成 30 道《智刃对决》题库，保存到桌面”</em>，AI 会自动校验选项格式与答案合法性，拖进游戏的「题库管理中心」就能立刻开战！</p>
+              <h3>Bước 2: Gửi tài liệu cho AI tạo câu hỏi</h3>
+              <p>Gửi giáo án, bài tập hoặc từ vựng và yêu cầu: <em>“Tạo 30 câu Toán lớp 3, xen kẽ 20% câu tiếng Anh đơn giản, có 4 đáp án và lời giải bằng tiếng Việt.”</em> Giáo viên kiểm tra kiến thức và đáp án trước khi nhập vào Quản lý câu hỏi.</p>
             </section>
 
             {/* 08 FAQ & license */}
@@ -900,33 +904,33 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
             >
               <SectionHead section={GUIDE_SECTIONS[7]!} />
               <details className="guide-faq" open>
-                <summary>Q1：打开游戏后没有声音怎么办？</summary>
-                <p>现代浏览器禁止网页在未交互前自动播放音频。请先点击首页任意按钮（或点一次顶栏「音效」开关），系统会自动解锁街机分层音效；如仍无声，请检查电脑 / 触控电视本身是否静音，或在局中点击「调参」确认 BGM / 音效 / 配音勾选均已打开。</p>
+                <summary>Q1: Vì sao game không có âm thanh?</summary>
+                <p>Trình duyệt không cho tự phát âm thanh trước khi tương tác. Bấm một nút hoặc bật âm thanh trên trang chủ. Nếu vẫn không nghe, kiểm tra âm lượng thiết bị và các tùy chọn nhạc, hiệu ứng, giọng thông báo trong trận.</p>
               </details>
               <details className="guide-faq">
-                <summary>Q2：学校希沃大屏不能连外网、浏览器版本也很旧，能正常玩和导入 Excel 题库吗？</summary>
-                <p>完全可以！请提前在有网电脑从 <a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">zhiren.17m.top/downloads/</a> 下载离线解压包拷到 U 盘，解压后直接双击 <code>智刃对决-直接双击打开.html</code>。系统已针对 Chrome 80+ / Safari 14+ 做深度兼容，并内置纯 JS 解压引擎与 FileReader 降级，老旧浏览器同样支持 <code>.xlsx</code> / <code>.csv</code> / <code>.json</code> 导入。</p>
+                <summary>Q2: Máy lớp học cũ hoặc không có mạng có chơi và nhập Excel được không?</summary>
+                <p>Với bản gốc, tải gói ngoại tuyến tại <a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">zhiren.17m.top/downloads/</a>, giải nén và mở <code>智刃对决-直接双击打开.html</code>. Game hỗ trợ Chrome 80+ / Safari 14+ và nhập <code>.xlsx</code> / <code>.csv</code> / <code>.json</code>. Gói tải này là bản gốc, không phải bản Việt hóa.</p>
               </details>
               <details className="guide-faq">
-                <summary>Q3：在教室公用电脑导入了很多自定义题库，下次上课会丢吗？</summary>
-                <p>如果教室电脑装有还原卡、清缓存，或者在 <code>file://</code> 下移动了离线 HTML 路径，本地数据可能被清空。请务必在「题库管理中心 → 备份 / 迁移」中导出 <code>.json</code> 全量备份随身留在 U 盘，上课导入备份文件 1 秒恢复全套题库。</p>
+                <summary>Q3: Bộ đề tự tạo trên máy dùng chung có bị mất không?</summary>
+                <p>Nếu máy có phần mềm khôi phục, xóa bộ nhớ trình duyệt hoặc thay đổi đường dẫn tệp HTML chạy bằng <code>file://</code>, dữ liệu có thể mất. Xuất bản sao lưu <code>.json</code> trong Quản lý câu hỏi và lưu vào USB để nhập lại khi cần.</p>
               </details>
               <details className="guide-faq">
-                <summary>Q4：老师可以在学校课堂免费给学生用吗？可以拿去做商业产品吗？</summary>
-                <p><strong>课堂教学完全免费允许！</strong>本项目采用 <strong>{APP_LICENSE_LABEL}</strong>（署名-非商业性使用-相同方式共享）协议：允许个人学习、家庭亲子、学校 / 机构教师在课堂中免费给学生使用以及非商业学术研究；二次修改或分发必须同样采用 {APP_LICENSE_LABEL} 开源并完整保留作者 <code>{APP_AUTHOR}</code> 署名；<strong>严禁</strong>售卖、嵌入收费教育产品 / SaaS / 付费课程平台、商业外包二次开发或抹除版权信息，商业授权请单独联系作者 <code>{APP_AUTHOR}</code>。</p>
+                <summary>Q4: Giáo viên có thể dùng miễn phí trên lớp hoặc dùng thương mại không?</summary>
+                <p><strong>Được sử dụng miễn phí trong giảng dạy.</strong> Giấy phép <strong>{APP_LICENSE_LABEL}</strong> cho phép học tập cá nhân, gia đình, lớp học miễn phí và nghiên cứu phi thương mại. Bản sửa đổi hoặc phân phối lại phải theo cùng giấy phép, ghi công <code>{APP_AUTHOR}</code>. <strong>Không được</strong> bán, tích hợp vào sản phẩm thu phí hoặc xóa thông tin bản quyền nếu chưa có sự cho phép. Liên hệ <code>{APP_AUTHOR}</code> khi cần quyền thương mại.</p>
               </details>
 
-              <h3>官方全部入口速查</h3>
+              <h3>Liên kết chính thức của dự án gốc</h3>
               <div className="guide-table-wrap">
                 <table>
-                  <thead><tr><th>入口名称</th><th>直达地址</th><th>用途</th></tr></thead>
+                  <thead><tr><th>Tên</th><th>Địa chỉ</th><th>Mục đích</th></tr></thead>
                   <tbody>
-                    <tr><td><strong>在线正式版</strong></td><td><a href={OSS_ONLINE_URL} target="_blank" rel="noopener noreferrer">{OSS_ONLINE_URL}</a></td><td>打开即玩，自动同步最新版</td></tr>
-                    <tr><td><strong>国内高速下载中心</strong></td><td><a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">{OSS_DOWNLOAD_CENTER_URL}</a></td><td>免翻墙高速下载离线解压包与源码包</td></tr>
-                    <tr><td><strong>离线解压包直链</strong></td><td><a href={OSS_OFFLINE_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">{OSS_OFFLINE_DOWNLOAD_URL}</a></td><td>下载最新离线 zip（含图文版《Hướng dẫn.html》）</td></tr>
-                    <tr><td><strong>源码打包直链</strong></td><td><a href={OSS_SOURCE_ZIP_URL} target="_blank" rel="noopener noreferrer">{OSS_SOURCE_ZIP_URL}</a></td><td>下载主分支源码 zip</td></tr>
-                    <tr><td><strong>AI 制题技能站</strong></td><td><a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></td><td>AI Agent 自动安装指南与技能压缩包</td></tr>
-                    <tr><td><strong>GitHub 开源仓库</strong></td><td><a href={OSS_REPO_URL} target="_blank" rel="noopener noreferrer">{OSS_REPO_URL}</a></td><td>公开源码、Releases 与 Issue 交流</td></tr>
+                    <tr><td><strong>Bản gốc trực tuyến</strong></td><td><a href={OSS_ONLINE_URL} target="_blank" rel="noopener noreferrer">{OSS_ONLINE_URL}</a></td><td>Chơi bản gốc mới nhất</td></tr>
+                    <tr><td><strong>Trang tải bản gốc</strong></td><td><a href={OSS_DOWNLOAD_CENTER_URL} target="_blank" rel="noopener noreferrer">{OSS_DOWNLOAD_CENTER_URL}</a></td><td>Tải bản ngoại tuyến và mã nguồn gốc</td></tr>
+                    <tr><td><strong>Gói ngoại tuyến gốc</strong></td><td><a href={OSS_OFFLINE_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">{OSS_OFFLINE_DOWNLOAD_URL}</a></td><td>Tải ZIP ngoại tuyến gốc</td></tr>
+                    <tr><td><strong>Mã nguồn gốc ZIP</strong></td><td><a href={OSS_SOURCE_ZIP_URL} target="_blank" rel="noopener noreferrer">{OSS_SOURCE_ZIP_URL}</a></td><td>Tải mã nguồn nhánh chính</td></tr>
+                    <tr><td><strong>Công cụ AI tạo câu hỏi</strong></td><td><a href={SKILL_PAGE_URL} target="_blank" rel="noopener noreferrer">{SKILL_PAGE_URL}</a></td><td>Hướng dẫn và gói công cụ gốc</td></tr>
+                    <tr><td><strong>GitHub gốc</strong></td><td><a href={OSS_REPO_URL} target="_blank" rel="noopener noreferrer">{OSS_REPO_URL}</a></td><td>Mã nguồn, phiên bản và trao đổi</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -934,10 +938,10 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <div className="guide-license-card">
                 <div className="guide-license-head">
                   <ArcadeIcon name="shield" size={18} />
-                  <strong>{APP_LICENSE_LABEL} 授权边界</strong>
+                  <strong>Giấy phép {APP_LICENSE_LABEL}</strong>
                 </div>
                 <p>
-                  Copyright &copy; 2026 {APP_AUTHOR}。允许个人学习、家庭亲子、学校 / 机构教师课堂免费教学与非商业学术研究；二次修改或再分发必须继续以 {APP_LICENSE_LABEL} 开源并完整保留作者 {APP_AUTHOR} 署名；严禁售卖、嵌入收费产品 / 课程或商业二次开发。商业授权请单独联系 {APP_AUTHOR}。
+                  Copyright &copy; 2026 {APP_AUTHOR}. Cho phép học tập cá nhân, gia đình, giảng dạy miễn phí và nghiên cứu phi thương mại. Mọi bản sửa đổi hoặc phân phối lại phải giữ giấy phép {APP_LICENSE_LABEL} và ghi công {APP_AUTHOR}. Không bán, tích hợp vào sản phẩm thu phí hoặc dùng thương mại khi chưa được phép. Liên hệ {APP_AUTHOR} để xin quyền thương mại.
                 </p>
               </div>
             </section>
@@ -946,7 +950,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
 
         <footer className="guide-modal-foot">
           <span className="guide-modal-copy">
-            &copy; 2026 {APP_AUTHOR} · {APP_LICENSE_LABEL} · 保留所有署名与协议声明
+            &copy; 2026 {APP_AUTHOR} · {APP_LICENSE_LABEL} · Giữ nguyên thông tin tác giả và giấy phép
           </span>
         </footer>
       </section>
