@@ -27,11 +27,11 @@ const UserGuideModal = lazy(() =>
 )
 
 const LOGO_SPARKS = [
-  { id: 's1', x: '2%', y: '10%', size: 9, color: '#FACC15', delay: '0s' },
+  { id: 's1', x: '2%', y: '10%', size: 9, color: '#1eebf1', delay: '0s' },
   { id: 's2', x: '46%', y: '-4%', size: 11, color: '#FFFFFF', delay: '0.6s' },
-  { id: 's3', x: '98%', y: '8%', size: 10, color: '#EF4444', delay: '1.1s' },
-  { id: 's4', x: '22%', y: '88%', size: 8, color: '#F87171', delay: '1.7s' },
-  { id: 's5', x: '73%', y: '84%', size: 9, color: '#FACC15', delay: '2.2s' },
+  { id: 's3', x: '98%', y: '8%', size: 10, color: '#6344ef', delay: '1.1s' },
+  { id: 's4', x: '22%', y: '88%', size: 8, color: '#8b73f6', delay: '1.7s' },
+  { id: 's5', x: '73%', y: '84%', size: 9, color: '#1eebf1', delay: '2.2s' },
   { id: 's6', x: '101%', y: '56%', size: 7, color: '#FFFFFF', delay: '2.8s' },
 ] as const
 
@@ -263,7 +263,7 @@ export function HomePage({
 
       <header className="page-topbar home-topbar">
         <div className="topbar-left">
-          <span className="district-pill"><i aria-hidden="true" /> 01 / CRIMSON DISTRICT</span>
+          <span className="district-pill"><i aria-hidden="true" /> ĐẤU TRƯỜNG SỬ VIỆT</span>
           <span className="feature-pill">Chơi offline trên web · 60 FPS · Cảm ứng / bàn phím đôi</span>
         </div>
         <div className="topbar-right">
@@ -313,7 +313,7 @@ export function HomePage({
         <div className="hero-center">
           <span className="hero-eyebrow">
             <ArcadeIcon name="bolt" size={14} />
-            <span>TOÁN LỚP 3 · MATH & ENGLISH</span>
+            <span>LỚP 3 · KẾT NỐI TRI THỨC</span>
           </span>
 
           <div
@@ -369,7 +369,7 @@ export function HomePage({
             <span className="hero-line" aria-hidden="true" />
           </div>
 
-          <p className="hero-tagline">Luyện Toán · Làm quen tiếng Anh · Trả lời đúng để tung chiêu</p>
+          <p className="hero-tagline">Chọn danh nhân Việt · Trả lời đúng để tung chiêu</p>
         </div>
 
         <div className="hero-stage-fighters" aria-label="Sân khấu 6 người bạn đồng hành">

@@ -1195,7 +1195,7 @@ export function BankManagerModal({
           <span className="bank-head-icon" aria-hidden="true"><ArcadeIcon name="bank-books" size={26} /></span>
           <div>
             <h2>Quản lý câu hỏi <span>QUESTION BANK MANAGER</span></h2>
-            <p>4 bộ Toán 3 và English · Nhập câu hỏi riêng, kiểm tra trùng, chỉnh sửa, tìm kiếm và sao lưu</p>
+            <p>4 bộ luyện tập lớp 3 · Nhập câu hỏi riêng, kiểm tra trùng, chỉnh sửa, tìm kiếm và sao lưu</p>
           </div>
         </div>
         <div className="bank-head-actions">

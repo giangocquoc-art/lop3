@@ -619,7 +619,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
 
               <h3>Thi đấu công bằng: bộ đề và hệ số sát thương</h3>
               <ul className="guide-list">
-                <li><strong>Chọn bộ đề độc lập</strong>: P1 và P2 / AI có thể chọn các bộ đề khác nhau. Mặc định cả hai dùng Toán 3 + English; cũng có thể chọn đề riêng theo học kỳ.</li>
+                <li><strong>Chọn bộ đề độc lập</strong>: P1 và P2 / AI có thể chọn các bộ đề khác nhau. Mặc định cả hai dùng Kết nối tri thức · Tổng hợp; cũng có thể chọn đề riêng theo học kỳ.</li>
                 <li><strong>Cân bằng sát thương</strong>: chọn <strong>1.0x mặc định</strong> cho hai học sinh cùng trình độ, hoặc chọn <strong>Tùy chỉnh</strong> (từ <strong>0.5x – 2.0x</strong>, mỗi bước 0.1x) rồi bấm <strong>Hoàn tất</strong>. Giáo viên có thể điều chỉnh khi cần hỗ trợ học sinh.</li>
               </ul>
 
@@ -770,7 +770,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <SectionHead section={GUIDE_SECTIONS[5]!} />
               <p>
                 <strong>{BUILTIN_BANK_COUNT} bộ đề có sẵn:</strong>
-                <code>Toán 3 + English</code> (400 câu), <code>Toán 3 – Học kỳ I</code> (160 câu), <code>Toán 3 – Học kỳ II</code> (160 câu), <code>Toán 3 – Thuần tiếng Việt</code> (320 câu).
+                <code>Kết nối tri thức · Tổng hợp</code> (416 câu), <code>Toán 3 – Học kỳ I</code> (160 câu), <code>Toán 3 – Học kỳ II</code> (160 câu), <code>Toán 3 – Thuần tiếng Việt</code> (320 câu).
                 Để thoát, bấm <strong>← Quay lại ở góc trái hoặc Đóng × ở góc phải</strong>.
               </p>
 

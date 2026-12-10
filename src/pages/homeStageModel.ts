@@ -124,5 +124,5 @@ export function formatHomeBankBadge(
   if (customBanks.length > 0) {
     return `${builtinBankCount} bộ có sẵn · ${customBanks.length} bộ tự tạo`
   }
-  return `${builtinBankCount} bộ có sẵn · ${builtinQuestionTotal} câu`
+  return `${builtinBankCount} bộ có sẵn · ${builtinQuestionTotal} lượt câu`
 }

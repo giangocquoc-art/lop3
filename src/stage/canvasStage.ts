@@ -282,8 +282,8 @@ export async function openCanvasStage(
   const popups: Popup[] = Array.from({ length: 16 }, () => ({
     text: '',
     detail: '',
-    fill: '#FDE047',
-    detailFill: '#FDE047',
+    fill: '#50f4ee',
+    detailFill: '#50f4ee',
     start: -Infinity,
     side: 'P1',
   }))
@@ -427,12 +427,12 @@ export async function openCanvasStage(
     const popup = chosen ?? oldest
     popup.start = time
     popup.side = target
-    popup.fill = kind === 'NORMAL' ? '#fff4dc' : '#FDE047'
+    popup.fill = kind === 'NORMAL' ? '#def7fd' : '#50f4ee'
     const tag = kind === 'TRIPLE' ? 'TRIPLE' : kind === 'ULT' ? 'Tuyệt chiêu' : ''
     const shield = event.shieldBroken && kind !== 'ULT' ? 'Chắn đòn −70%' : ''
     popup.text = '−' + event.hpLost
     popup.detail = tag && shield ? `${tag} · ${shield}` : tag || shield
-    popup.detailFill = shield ? '#7dd3fc' : '#FDE047'
+    popup.detailFill = shield ? '#7dd3fc' : '#50f4ee'
   }
 
   function isActionActive(actor: ActorState, tuning: Tuning): boolean {
@@ -783,7 +783,7 @@ export async function openCanvasStage(
       ctx.scale(labelScale, labelScale)
       ctx.font = 'italic 900 42px Impact, "Arial Narrow", sans-serif'
       ctx.lineWidth = 5
-      ctx.strokeStyle = '#401219'
+      ctx.strokeStyle = '#251240'
       ctx.strokeText(popup.text, 0, 0)
       ctx.fillStyle = popup.fill
       ctx.fillText(popup.text, 0, 0)

@@ -160,13 +160,13 @@ export function MvpSplash({
   const themePrimary = variant === 'DEFEAT'
     ? '#38BDF8'
     : variant === 'DRAW'
-      ? '#FACC15'
+      ? '#1eebf1'
       : (winnerChar?.color ?? '#A855F7')
   const themeAccent = variant === 'DEFEAT'
-    ? '#991B1B'
+    ? '#321b99'
     : variant === 'DRAW'
-      ? '#F59E0B'
-      : (winnerChar?.accent ?? '#F59E0B')
+      ? '#10b3f0'
+      : (winnerChar?.accent ?? '#10b3f0')
 
   const cssVars = {
     '--splash-primary': themePrimary,
@@ -261,7 +261,7 @@ export function MvpSplash({
                   </ArcadeBadge>
                 )}
                 <ArcadeBadge variant="crimson" className="mvp-splash-pill mvp-splash-pill-sector">
-                  01 / CRIMSON DISTRICT
+                  ĐẤU TRƯỜNG SỬ VIỆT
                 </ArcadeBadge>
                 <span className="mvp-splash-meta-chip">
                   Thời gian {durationSec}s · Còn {winner.hp} HP

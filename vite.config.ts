@@ -151,7 +151,7 @@ function bankParserWorkerPlugin(isOffline: boolean): Plugin {
 const OFFLINE_FAVICON_SVG =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0d111b"/><path d="M18 3L7 17h7l-2 12 13-15h-7z" fill="#ef4444"/><path d="M18 5l-8 10h6l-1.5 9.5L23 15h-5.5z" fill="#facc15"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0d111b"/><path d="M18 3L7 17h7l-2 12 13-15h-7z" fill="#6344ef"/><path d="M18 5l-8 10h6l-1.5 9.5L23 15h-5.5z" fill="#1eebf1"/></svg>',
   )
 
 function offlineCharacterAssetsPlugin(isOffline: boolean): Plugin {

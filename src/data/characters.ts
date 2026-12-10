@@ -22,16 +22,28 @@ export interface FighterIdentity {
 }
 
 export const CHARACTERS: Record<CharacterId, FighterIdentity> = {
-  astra: { name: 'Tinh Ngữ', title: 'Học giả tinh giới', color: '#A855F7', accent: '#F59E0B',
-    skill: 'Tinh Vân Bùng Nổ', intro: 'Điểm yếu của bạn đã được ghi trong sách.', quote: 'Các vì sao trở về quỹ đạo — trận đấu kết thúc!' },
-  gale: { name: 'Lăng Phong', title: 'Lãng khách bóng xanh', color: '#10B981', accent: '#E2E8F0',
-    skill: 'Thanh Minh Tuyệt Ảnh', intro: 'Ra đòn đi, đừng chậm một nhịp.', quote: 'Gió lướt không bóng — một đòn quyết định!' },
-  ignis: { name: 'Xích Diễm', title: 'Võ sĩ hỏa quyền', color: '#EF4444', accent: '#FB923C',
-    skill: 'Xích Diễm Thăng Long', intro: 'Khởi động xong rồi, đỡ đòn nào!', quote: 'Bùng cháy nào — Xích Diễm Thăng Long!' },
-  aegis: { name: 'Lôi Thuẫn', title: 'Kỹ sư giáp thép', color: '#38BDF8', accent: '#CBD5E1',
-    skill: 'Pháo điện từ Thiên Khung', intro: 'Phòng tuyến đã sẵn sàng, hãy tấn công đi.', quote: 'Quá tải năng lượng — Pháo Thiên Khung!' },
-  'zero-x': { name: 'Robot số 0', title: 'Chiến binh xung điện', color: '#FACC15', accent: '#64748B',
-    skill: 'Quá tải độ không', intro: 'Đã khóa mục tiêu, đang tính tỷ lệ thắng… 99,8%.', quote: 'Kích hoạt giao thức kết thúc — Quá tải độ không!' },
-  spark: { name: 'Tia Chớp Nhỏ', title: 'Thiếu niên tốc điện', color: '#EC4899', accent: '#22D3EE',
-    skill: 'Liên kích siêu quang', intro: 'Đừng xem thường mình nhỏ bé, bạn chưa chắc trả lời nhanh bằng mình đâu!', quote: 'Siêu tích lực — ánh sáng bùng nổ!' },
+  'astra': {
+    name: 'Trưng Trắc', title: 'Trưng Vương • Mê Linh', color: '#8b9dff', accent: '#cde1ff',
+    skill: 'Cờ hội Mê Linh', intro: 'Năm 40, Trưng Trắc cùng em là Trưng Nhị phất cờ khởi nghĩa.', quote: 'Cờ hội tung bay!',
+  },
+  'gale': {
+    name: 'Trưng Nhị', title: 'Nữ tướng • Mê Linh', color: '#45d9aa', accent: '#c4fff3',
+    skill: 'Vòng khiên đoàn kết', intro: 'Trưng Nhị sát cánh cùng chị trong cuộc khởi nghĩa Hai Bà Trưng.', quote: 'Cùng nhau tiến bước!',
+  },
+  'ignis': {
+    name: 'Quang Trung', title: 'Hoàng đế • Tây Sơn', color: '#53aaff', accent: '#d7eeff',
+    skill: 'Nhịp trống Tây Sơn', intro: 'Xuân Kỷ Dậu 1789, Quang Trung dẫn quân tiến vào Thăng Long.', quote: 'Nhịp trống vang xa!',
+  },
+  'aegis': {
+    name: 'Ngô Quyền', title: 'Bạch Đằng • Năm 938', color: '#35cbe9', accent: '#bef7ff',
+    skill: 'Sóng Bạch Đằng', intro: 'Năm 938, Ngô Quyền chỉ huy trận thắng trên sông Bạch Đằng.', quote: 'Sóng sông dâng cao!',
+  },
+  'zero-x': {
+    name: 'Nguyễn Trãi', title: 'Nhà văn • Lam Sơn', color: '#98a6ff', accent: '#e2ddff',
+    skill: 'Nét bút Lam Sơn', intro: 'Nguyễn Trãi giúp nghĩa quân Lam Sơn và viết Bình Ngô đại cáo.', quote: 'Nét bút mở trang sử!',
+  },
+  'spark': {
+    name: 'Chu Văn An', title: 'Nhà giáo • Thời Trần', color: '#65dfc5', accent: '#d8fff4',
+    skill: 'Trang sách mở', intro: 'Thầy Chu Văn An từng dạy học ở Quốc Tử Giám.', quote: 'Mở sách, khám phá điều hay!',
+  },
 }

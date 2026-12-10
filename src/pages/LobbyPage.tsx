@@ -633,7 +633,7 @@ export function LobbyPage({
                       onChange={(event) => updateSide(side, { bankId: event.currentTarget.value })}
                     >
                       {!bank && <option value=""> (Bộ câu hỏi không khả dụng)</option>}
-                      <optgroup label="4 bộ Toán lớp 3 · Math & English">
+                      <optgroup label="4 bộ luyện tập lớp 3">
                         {BUILTIN_BANKS.map((item) => (
                           <option key={item.id} value={item.id}>
                             {item.name} ({item.questions.length} câu{item.language === 'en' ? ' · Đọc tiếng Anh' : ''})

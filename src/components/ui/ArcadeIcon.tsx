@@ -64,13 +64,13 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     viewBox: '0 0 32 32',
     defaultSize: 28,
     paths: [
-      { d: 'M5 4l5.5 0 13.5 13.5-3 3-13.5-13.5z', fill: '#EF4444', stroke: '#FCA5A5', strokeWidth: 0.9 },
-      { d: 'M27 4l-5.5 0-13.5 13.5 3 3 13.5-13.5z', fill: '#DC2626', stroke: '#FFFFFF', strokeWidth: 1.1 },
+      { d: 'M5 4l5.5 0 13.5 13.5-3 3-13.5-13.5z', fill: '#6344ef', stroke: '#b7a8f9', strokeWidth: 0.9 },
+      { d: 'M27 4l-5.5 0-13.5 13.5 3 3 13.5-13.5z', fill: '#4726dc', stroke: '#FFFFFF', strokeWidth: 1.1 },
       { d: 'M5 19l8 8-2 2-8-8z', fill: '#E2E8F0' },
       { d: 'M6.5 23.5l-3 3 2 2 3-3z', fill: '#94A3B8' },
       { d: 'M27 19l-8 8 2 2 8-8z', fill: '#E2E8F0' },
       { d: 'M25.5 23.5l3 3-2 2-3-3z', fill: '#94A3B8' },
-      { d: 'M16 7.5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', fill: '#FACC15', stroke: '#FFFFFF', strokeWidth: 0.8 },
+      { d: 'M16 7.5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', fill: '#1eebf1', stroke: '#FFFFFF', strokeWidth: 0.8 },
     ],
   },
   'pve-bot': {
@@ -92,25 +92,25 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     viewBox: '0 0 32 32',
     defaultSize: 28,
     paths: [
-      { d: 'M9.5 4l16 0 2 2.5 0 17-4 0 0-15.5-14 0z', fill: '#FB923C44', stroke: '#FB923C', strokeWidth: 1.5 },
-      { d: 'M5 8l16.5 0 2 2.5 0 17.5-16.5 0-2-2z', fill: '#F59E0B2B', stroke: '#FACC15', strokeWidth: 1.8 },
-      { d: 'M5 8l4.2 0 0 20-2.4 0-1.8-2z', fill: '#F59E0B' },
-      { d: 'M16.5 12.5l3.5 3.5-3.5 3.5-3.5-3.5z', fill: '#FEF08A', stroke: '#FFFFFF', strokeWidth: 0.7 },
-      { d: 'M12.5 22.5l8 0', stroke: '#FB923C', strokeWidth: 1.8 },
-      { d: 'M12.5 25l5.5 0', stroke: '#FDE047', strokeWidth: 1.4 },
+      { d: 'M9.5 4l16 0 2 2.5 0 17-4 0 0-15.5-14 0z', fill: '#4496f344', stroke: '#4496f3', strokeWidth: 1.5 },
+      { d: 'M5 8l16.5 0 2 2.5 0 17.5-16.5 0-2-2z', fill: '#10b3f02B', stroke: '#1eebf1', strokeWidth: 1.8 },
+      { d: 'M5 8l4.2 0 0 20-2.4 0-1.8-2z', fill: '#10b3f0' },
+      { d: 'M16.5 12.5l3.5 3.5-3.5 3.5-3.5-3.5z', fill: '#90f8ee', stroke: '#FFFFFF', strokeWidth: 0.7 },
+      { d: 'M12.5 22.5l8 0', stroke: '#4496f3', strokeWidth: 1.8 },
+      { d: 'M12.5 25l5.5 0', stroke: '#50f4ee', strokeWidth: 1.4 },
     ],
   },
   trophy: {
     viewBox: '0 0 32 32',
     defaultSize: 28,
     paths: [
-      { d: 'M8.5 7l-5 0 1 7.5 5 2', stroke: '#F59E0B', strokeWidth: 1.9 },
-      { d: 'M23.5 7l5 0-1 7.5-5 2', stroke: '#F59E0B', strokeWidth: 1.9 },
-      { d: 'M8 5l16 0-1.8 12-6.2 4-6.2-4z', fill: '#FACC1533', stroke: '#FACC15', strokeWidth: 1.9 },
-      { d: 'M9.8 6.8l5.4 0 0 11.8-3.8-2.6z', fill: '#FEF08A55' },
+      { d: 'M8.5 7l-5 0 1 7.5 5 2', stroke: '#10b3f0', strokeWidth: 1.9 },
+      { d: 'M23.5 7l5 0-1 7.5-5 2', stroke: '#10b3f0', strokeWidth: 1.9 },
+      { d: 'M8 5l16 0-1.8 12-6.2 4-6.2-4z', fill: '#1eebf133', stroke: '#1eebf1', strokeWidth: 1.9 },
+      { d: 'M9.8 6.8l5.4 0 0 11.8-3.8-2.6z', fill: '#90f8ee55' },
       { d: 'M16 8.2l2.8 3.3-2.8 3.3-2.8-3.3z', fill: '#FFFFFF' },
-      { d: 'M14 21l4 0 0 3.5-4 0z', fill: '#F59E0B' },
-      { d: 'M9 24.5l14 0 2 4-18 0z', fill: '#FACC15', stroke: '#FEF08A', strokeWidth: 1 },
+      { d: 'M14 21l4 0 0 3.5-4 0z', fill: '#10b3f0' },
+      { d: 'M9 24.5l14 0 2 4-18 0z', fill: '#1eebf1', stroke: '#90f8ee', strokeWidth: 1 },
     ],
   },
   'draw-clash': {
@@ -119,8 +119,8 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     paths: [
       { d: 'M3.5 8.5l9.5-3 0 16-5.5 5-4-5.5z', fill: '#E2E8F02B', stroke: '#E2E8F0', strokeWidth: 1.8 },
       { d: 'M28.5 8.5l-9.5-3 0 16 5.5 5 4-5.5z', fill: '#38BDF829', stroke: '#7DD3FC', strokeWidth: 1.8 },
-      { d: 'M16 3.5l0 25', stroke: '#F59E0B88', strokeWidth: 1.4 },
-      { d: 'M16 8.5l2.4 5.1 5.1 2.4-5.1 2.4-2.4 5.1-2.4-5.1-5.1-2.4 5.1-2.4z', fill: '#FACC15', stroke: '#FFFFFF', strokeWidth: 0.9 },
+      { d: 'M16 3.5l0 25', stroke: '#10b3f088', strokeWidth: 1.4 },
+      { d: 'M16 8.5l2.4 5.1 5.1 2.4-5.1 2.4-2.4 5.1-2.4-5.1-5.1-2.4 5.1-2.4z', fill: '#1eebf1', stroke: '#FFFFFF', strokeWidth: 0.9 },
     ],
   },
   'perfect-crown': {
@@ -128,8 +128,8 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     defaultSize: 28,
     paths: [
       { d: 'M4.5 22.5l-1-12 7 5 5.5-9 5.5 9 7-5-1 12z', fill: '#10B98138', stroke: '#10B981', strokeWidth: 1.9 },
-      { d: 'M4.5 22.5l23 0-1 4.5-21 0z', fill: '#F59E0B', stroke: '#FDE047', strokeWidth: 1.1 },
-      { d: 'M16 12.8l2.8 3.4-2.8 3.4-2.8-3.4z', fill: '#FDE047', stroke: '#FFFFFF', strokeWidth: 0.7 },
+      { d: 'M4.5 22.5l23 0-1 4.5-21 0z', fill: '#10b3f0', stroke: '#50f4ee', strokeWidth: 1.1 },
+      { d: 'M16 12.8l2.8 3.4-2.8 3.4-2.8-3.4z', fill: '#50f4ee', stroke: '#FFFFFF', strokeWidth: 0.7 },
       { d: 'M16 1.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z', fill: '#FFFFFF' },
     ],
   },
@@ -140,7 +140,7 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     defaultSize: 16,
     paths: [
       { d: 'M20 12l-13.5 0', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M10.5 5.5l-6.5 6.5 6.5 6.5', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M10.5 5.5l-6.5 6.5 6.5 6.5', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
     ],
   },
   'volume-on': {
@@ -157,8 +157,8 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     defaultSize: 16,
     paths: [
       { d: 'M3.5 9l4.5 0 5.5-4.5 0 15-5.5-4.5-4.5 0z', fill: '#64748B29', stroke: '#94A3B8', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M16.8 9.2l4.7 5.6', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M21.5 9.2l-4.7 5.6', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M16.8 9.2l4.7 5.6', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M21.5 9.2l-4.7 5.6', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
     ],
   },
   fullscreen: {
@@ -169,7 +169,7 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
       { d: 'M15 4l5 0 0 5', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M20 15l0 5-5 0', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M9 20l-5 0 0-5', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M12 9.5l2.5 2.5-2.5 2.5-2.5-2.5z', fill: '#EF444466', stroke: '#EF4444', strokeWidth: 1.2, strokeLinecap: 'square' },
+      { d: 'M12 9.5l2.5 2.5-2.5 2.5-2.5-2.5z', fill: '#6344ef66', stroke: '#6344ef', strokeWidth: 1.2, strokeLinecap: 'square' },
     ],
   },
   'exit-fullscreen': {
@@ -187,7 +187,7 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     defaultSize: 16,
     paths: [
       { d: 'M9 3l6 0 1.8 3.4 3.7 1.6 0 8-3.7 1.6-1.8 3.4-6 0-1.8-3.4-3.7-1.6 0-8 3.7-1.6z', fill: '#CBD5E12B', stroke: '#CBD5E1', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M10 8.8l4 0 1.8 3.2-1.8 3.2-4 0-1.8-3.2z', fill: '#0A0C12', stroke: '#FACC15', strokeWidth: 1.6, strokeLinecap: 'square' },
+      { d: 'M10 8.8l4 0 1.8 3.2-1.8 3.2-4 0-1.8-3.2z', fill: '#0A0C12', stroke: '#1eebf1', strokeWidth: 1.6, strokeLinecap: 'square' },
     ],
   },
   home: {
@@ -195,7 +195,7 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     defaultSize: 16,
     paths: [
       { d: 'M5.5 10.5l6.5-5.5 6.5 5.5 0 9.5-13 0z', fill: '#CBD5E12B', stroke: '#CBD5E1', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M3 11.2l9-7.7 9 7.7', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M3 11.2l9-7.7 9 7.7', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M10 20l0-6 4 0 0 6', stroke: '#CBD5E1', strokeWidth: 1.6, strokeLinecap: 'square' },
     ],
   },
@@ -203,15 +203,15 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M13.5 2.5l-8.5 10.5 6 0-1.5 8.5 9.5-11-6 0z', fill: '#FACC1544', stroke: '#FACC15', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M13.5 2.5l-8.5 10.5 6 0-1.5 8.5 9.5-11-6 0z', fill: '#1eebf144', stroke: '#1eebf1', strokeWidth: 1.9, strokeLinecap: 'square' },
     ],
   },
   flame: {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M12 2.5l5.5 6.7 1.5 5.6-3.8 6-6.4 0-3.8-6 2.4-5.3 2.2 2.5z', fill: '#EF444438', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M12 11.2l2.6 4.3-2.6 3.1-2.6-3.1z', fill: '#FACC15' },
+      { d: 'M12 2.5l5.5 6.7 1.5 5.6-3.8 6-6.4 0-3.8-6 2.4-5.3 2.2 2.5z', fill: '#6344ef38', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M12 11.2l2.6 4.3-2.6 3.1-2.6-3.1z', fill: '#1eebf1' },
     ],
   },
   shield: {
@@ -226,18 +226,18 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M12 3.2l9.2 16.3-18.4 0z', fill: '#EF44442E', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M12 9l0 5.2', stroke: '#FACC15', strokeWidth: 2.1, strokeLinecap: 'square' },
-      { d: 'M12 16.1l1.2 1.2-1.2 1.2-1.2-1.2z', fill: '#FACC15' },
+      { d: 'M12 3.2l9.2 16.3-18.4 0z', fill: '#6344ef2E', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M12 9l0 5.2', stroke: '#1eebf1', strokeWidth: 2.1, strokeLinecap: 'square' },
+      { d: 'M12 16.1l1.2 1.2-1.2 1.2-1.2-1.2z', fill: '#1eebf1' },
     ],
   },
   timer: {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M9 2.5l6 0', stroke: '#FACC15', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M9 2.5l6 0', stroke: '#1eebf1', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M8.5 5.5l7 0 4.3 4.3 0 7-4.3 4.3-7 0-4.3-4.3 0-7z', fill: '#38BDF82B', stroke: '#38BDF8', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M12 13.3l4-4', stroke: '#FACC15', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M12 13.3l4-4', stroke: '#1eebf1', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M12 12l1.3 1.3-1.3 1.3-1.3-1.3z', fill: '#FFFFFF' },
     ],
   },
@@ -245,7 +245,7 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M10.5 3l2.1 5.4 5.4 2.1-5.4 2.1-2.1 5.4-2.1-5.4-5.4-2.1 5.4-2.1z', fill: '#FACC153D', stroke: '#FACC15', strokeWidth: 1.7, strokeLinecap: 'square' },
+      { d: 'M10.5 3l2.1 5.4 5.4 2.1-5.4 2.1-2.1 5.4-2.1-5.4-5.4-2.1 5.4-2.1z', fill: '#1eebf13D', stroke: '#1eebf1', strokeWidth: 1.7, strokeLinecap: 'square' },
       { d: 'M18.5 14.5l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1z', fill: '#FFFFFF' },
     ],
   },
@@ -261,7 +261,7 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M15.2 3.8l4.6 4.6-10.2 10.2-5.1 0.6 0.6-5.1z', fill: '#FACC152B', stroke: '#FACC15', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M15.2 3.8l4.6 4.6-10.2 10.2-5.1 0.6 0.6-5.1z', fill: '#1eebf12B', stroke: '#1eebf1', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M13.2 5.8l4.6 4.6', stroke: '#FFFFFF', strokeWidth: 1.6, strokeLinecap: 'square' },
       { d: 'M4.5 21.2l15.3 0', stroke: '#94A3B8', strokeWidth: 1.6, strokeLinecap: 'square' },
     ],
@@ -270,11 +270,11 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M4 6.8l16 0', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M9 6.8l1-3 4 0 1 3', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M6 6.8l1.6 13.7 8.8 0 1.6-13.7z', fill: '#EF44442B', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M10 10.5l0.5 6.5', stroke: '#FCA5A5', strokeWidth: 1.6, strokeLinecap: 'square' },
-      { d: 'M14 10.5l-0.5 6.5', stroke: '#FCA5A5', strokeWidth: 1.6, strokeLinecap: 'square' },
+      { d: 'M4 6.8l16 0', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M9 6.8l1-3 4 0 1 3', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M6 6.8l1.6 13.7 8.8 0 1.6-13.7z', fill: '#6344ef2B', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M10 10.5l0.5 6.5', stroke: '#b7a8f9', strokeWidth: 1.6, strokeLinecap: 'square' },
+      { d: 'M14 10.5l-0.5 6.5', stroke: '#b7a8f9', strokeWidth: 1.6, strokeLinecap: 'square' },
     ],
   },
   'file-xlsx': {
@@ -304,8 +304,8 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     defaultSize: 16,
     paths: [
       { d: 'M4 14.5l0 5 1.8 1.3 12.4 0 1.8-1.3 0-5', stroke: '#94A3B8', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M12 15.8l0-11.3', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M7.5 9l4.5-4.5 4.5 4.5', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M12 15.8l0-11.3', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M7.5 9l4.5-4.5 4.5 4.5', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
     ],
   },
   download: {
@@ -331,12 +331,12 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M8.5 15l-2-3.8 2-4.7 7 0 2 4.7-2 3.8z', fill: '#FACC1533', stroke: '#FACC15', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M8.5 15l-2-3.8 2-4.7 7 0 2 4.7-2 3.8z', fill: '#1eebf133', stroke: '#1eebf1', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M9.2 17.8l5.6 0', stroke: '#CBD5E1', strokeWidth: 1.7, strokeLinecap: 'square' },
       { d: 'M10.4 20.4l3.2 0', stroke: '#94A3B8', strokeWidth: 1.7, strokeLinecap: 'square' },
-      { d: 'M12 2.4l0 1.8', stroke: '#FEF08A', strokeWidth: 1.6, strokeLinecap: 'square' },
-      { d: 'M4.6 5.4l1.4 1.4', stroke: '#FEF08A', strokeWidth: 1.6, strokeLinecap: 'square' },
-      { d: 'M19.4 5.4l-1.4 1.4', stroke: '#FEF08A', strokeWidth: 1.6, strokeLinecap: 'square' },
+      { d: 'M12 2.4l0 1.8', stroke: '#90f8ee', strokeWidth: 1.6, strokeLinecap: 'square' },
+      { d: 'M4.6 5.4l1.4 1.4', stroke: '#90f8ee', strokeWidth: 1.6, strokeLinecap: 'square' },
+      { d: 'M19.4 5.4l-1.4 1.4', stroke: '#90f8ee', strokeWidth: 1.6, strokeLinecap: 'square' },
     ],
   },
   loader: {
@@ -360,8 +360,8 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M5.5 5.5l13 13', stroke: '#EF4444', strokeWidth: 2.4, strokeLinecap: 'square' },
-      { d: 'M18.5 5.5l-13 13', stroke: '#EF4444', strokeWidth: 2.4, strokeLinecap: 'square' },
+      { d: 'M5.5 5.5l13 13', stroke: '#6344ef', strokeWidth: 2.4, strokeLinecap: 'square' },
+      { d: 'M18.5 5.5l-13 13', stroke: '#6344ef', strokeWidth: 2.4, strokeLinecap: 'square' },
     ],
   },
   'code-repo': {
@@ -370,7 +370,7 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
     paths: [
       { d: 'M7 7l0 10', stroke: '#94A3B8', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M7 12l8 0 0-2', stroke: '#38BDF8', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M5 3l4 0 0 4-4 0z', fill: '#FACC152B', stroke: '#FACC15', strokeWidth: 1.7, strokeLinecap: 'square' },
+      { d: 'M5 3l4 0 0 4-4 0z', fill: '#1eebf12B', stroke: '#1eebf1', strokeWidth: 1.7, strokeLinecap: 'square' },
       { d: 'M5 17l4 0 0 4-4 0z', fill: '#38BDF82B', stroke: '#38BDF8', strokeWidth: 1.7, strokeLinecap: 'square' },
       { d: 'M15 6l4 0 0 4-4 0z', fill: '#F8FAFC2B', stroke: '#F8FAFC', strokeWidth: 1.7, strokeLinecap: 'square' },
     ],
@@ -382,17 +382,17 @@ const ICONS: Readonly<Record<ArcadeIconName, IconSpec>> = {
       { d: 'M19.5 4.5l0 5-5 0', stroke: '#38BDF8', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M19.5 4.5l-8 8', stroke: '#38BDF8', strokeWidth: 1.9, strokeLinecap: 'square' },
       { d: 'M18 13.5l0 6-12.5 0 0-12.5 6 0', stroke: '#CBD5E1', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M15.5 8.5l4 0 0 4-4 0z', fill: '#FACC1533', stroke: '#FACC15', strokeWidth: 1.4, strokeLinecap: 'square' },
+      { d: 'M15.5 8.5l4 0 0 4-4 0z', fill: '#1eebf133', stroke: '#1eebf1', strokeWidth: 1.4, strokeLinecap: 'square' },
     ],
   },
   'book-open': {
     viewBox: '0 0 24 24',
     defaultSize: 16,
     paths: [
-      { d: 'M3 5.5l8-3 0 15.5-8 3z', fill: '#EF44442B', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M21 5.5l-8-3 0 15.5 8 3z', fill: '#FACC152B', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M12 2.5l0 15.5', stroke: '#EF4444', strokeWidth: 1.9, strokeLinecap: 'square' },
-      { d: 'M5.6 8.6l3.3-1.2M5.6 12.4l3.3-1.2M5.6 16.2l3.3-1.2', stroke: '#FACC15', strokeWidth: 1.5, strokeLinecap: 'square' },
+      { d: 'M3 5.5l8-3 0 15.5-8 3z', fill: '#6344ef2B', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M21 5.5l-8-3 0 15.5 8 3z', fill: '#1eebf12B', stroke: '#F8FAFC', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M12 2.5l0 15.5', stroke: '#6344ef', strokeWidth: 1.9, strokeLinecap: 'square' },
+      { d: 'M5.6 8.6l3.3-1.2M5.6 12.4l3.3-1.2M5.6 16.2l3.3-1.2', stroke: '#1eebf1', strokeWidth: 1.5, strokeLinecap: 'square' },
       { d: 'M15.1 7.4l3.3 1.2M15.1 11.2l3.3 1.2M15.1 15l3.3 1.2', stroke: '#F8FAFC', strokeWidth: 1.5, strokeLinecap: 'square' },
     ],
   },
