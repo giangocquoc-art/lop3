@@ -136,8 +136,8 @@ export function defaultPreferences(): Preferences {
   return {
     picks: {
       PVP: {
-        P1: { characterId: 'astra', bankId: DEFAULT_BANK_IDS.P1, damageTenths: 17 },
-        P2: { characterId: 'spark', bankId: DEFAULT_BANK_IDS.P2, damageTenths: 7 },
+        P1: { characterId: 'astra', bankId: DEFAULT_BANK_IDS.P1, damageTenths: 10 },
+        P2: { characterId: 'spark', bankId: DEFAULT_BANK_IDS.P2, damageTenths: 10 },
       },
       PVE: {
         P1: { characterId: 'astra', bankId: DEFAULT_BANK_IDS.P1, damageTenths: 10 },

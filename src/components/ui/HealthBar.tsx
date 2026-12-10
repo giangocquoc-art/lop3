@@ -9,7 +9,7 @@ export function HealthBar({ side, hp, max, critical, trailMs, healSeq }: {
   const percent = Math.ceil(fill)
   const variables = { '--fill': fill + '%', '--trail-ms': trailMs + 'ms' } as CSSProperties
   return <div className="health-bar" data-side={side} data-critical={critical} style={variables}
-    role="progressbar" aria-label={side === 'left' ? 'P1 生命' : 'P2 生命'} aria-valuenow={hp} aria-valuemin={0} aria-valuemax={max}>
+    role="progressbar" aria-label={side === 'left' ? 'P1 Máu' : 'P2 Máu'} aria-valuenow={hp} aria-valuemin={0} aria-valuemax={max}>
     <span className="health-trail" key={healSeq} aria-hidden="true" />
     <span className="health-fill" aria-hidden="true" />
     <span className="health-value">{hp} / {max} HP</span>

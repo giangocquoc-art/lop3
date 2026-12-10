@@ -229,9 +229,9 @@ function triggerDownload(filename: string, content: BlobPart, mime: string) {
 
 function tierLabel(view: BankStoreView): { text: string; variant: 'emerald' | 'gold' | 'crimson' } {
   const total = BUILTIN_BANKS.length + view.snapshot.custom.length
-  if (view.tier === 'indexeddb') return { text: `IndexedDB 已就绪 · 共 ${total} bộBộ câu hỏi`, variant: 'emerald' }
-  if (view.tier === 'localStorage') return { text: `localStorage 降级存储 · 共 ${total} bộBộ câu hỏi`, variant: 'gold' }
-  return { text: `内存临时模式（刷新不保留）· 共 ${total} bộBộ câu hỏi`, variant: 'crimson' }
+  if (view.tier === 'indexeddb') return { text: `IndexedDB sẵn sàng · Tổng ${total} bộ câu hỏi`, variant: 'emerald' }
+  if (view.tier === 'localStorage') return { text: `localStorage lưu trữ dự phòng · Tổng ${total} bộ câu hỏi`, variant: 'gold' }
+  return { text: `Lưu tạm (mất khi tải lại) · Tổng ${total} bộ câu hỏi`, variant: 'crimson' }
 }
 
 export function BankManagerModal({
@@ -494,7 +494,7 @@ export function BankManagerModal({
       if (successToast) setStatusMessage(successToast)
     } catch {
       if (mountedRef.current) {
-        setErrorToast(`导出文件「${filename}」失败，请重试或换用 JSON 格式导出`)
+        setErrorToast(`Xuất tệp 「${filename}」 thất bại. Thử lại hoặc xuất JSON.`)
       }
     } finally {
       downloadingRef.current = false
@@ -557,7 +557,7 @@ export function BankManagerModal({
       setReport(result)
     } catch {
       if (!mountedRef.current || seq !== handleSeqRef.current) return
-      setReport({ ok: false, code: 'READ', message: 'Giải thích文件失败，请检查文件格式或网络后重试' })
+      setReport({ ok: false, code: 'READ', message: 'Không đọc được tệp. Kiểm tra định dạng và thử lại.' })
     } finally {
       if (mountedRef.current && seq === handleSeqRef.current) {
         setParsing(false)
@@ -596,8 +596,8 @@ export function BankManagerModal({
       if (targetCategory) {
         setCollapsedCategories((prev) => ({ ...prev, [targetCategory!]: false }))
       }
-      const catSuffix = targetCategory ? `，已归入「${targetCategory}」` : ''
-      setStatusMessage(`已成功导入「${bank.name}」（共 ${bank.questions.length} câu${catSuffix}），可在备战大厅为 P1 / P2 选用`)
+      const catSuffix = targetCategory ? `, đã đưa vào 「${targetCategory}」` : ''
+      setStatusMessage(`Đã nhập 「${bank.name}」 (tổng ${bank.questions.length} câu${catSuffix}), có thể chọn cho P1 hoặc P2 trong phòng chuẩn bị`)
       setSelectedBankId(bank.id)
       setReport(null)
       setFileName('')
@@ -613,7 +613,7 @@ export function BankManagerModal({
     const ok = await onRenameBank(bankId, trimmed)
     if (ok) {
       setRenamingId(null)
-      setStatusMessage(`已Đổi tên为「${trimmed}」`)
+      setStatusMessage(`Đã đổi tên thành 「${trimmed}」`)
     }
   }
 
@@ -626,7 +626,7 @@ export function BankManagerModal({
         closeQuestionEditor()
         setSelectedBankId(BUILTIN_BANKS[0]!.id)
       }
-      setStatusMessage(`已Xóa「${target?.name ?? 'Bộ câu hỏi tự tạo'}」，若正被备战厅选中已自动回退至默认Có sẵn库`)
+      setStatusMessage(`Đã xóa 「${target?.name ?? 'Bộ câu hỏi tự tạo'}」, nếu đang được dùng sẽ chuyển về bộ mặc định`)
     }
   }
 
@@ -638,12 +638,12 @@ export function BankManagerModal({
     }
     const existingConflict = categories.find((cat) => cat.toLowerCase() === check.name.toLowerCase())
     if (existingConflict) {
-      setCategoryError(`分类「${existingConflict}」已存在`)
+      setCategoryError(`Danh mục「${existingConflict}」 đã tồn tại`)
       return
     }
     const res = onCreateCategory
       ? await onCreateCategory(check.name)
-      : { ok: false, error: '当前暂不支持Tạo分类' }
+      : { ok: false, error: '当前暂不支持TạoDanh mục' }
     if (!mountedRef.current) return
     if (res.ok) {
       const created = res.name ?? check.name
@@ -651,9 +651,9 @@ export function BankManagerModal({
       setNewCategoryDraft('')
       setCategoryError(null)
       setCollapsedCategories((prev) => ({ ...prev, [created]: false }))
-      setStatusMessage(`已Tạo danh mục「${created}」`)
+      setStatusMessage(`Đã tạo danh mục 「${created}」`)
     } else {
-      setCategoryError(res.error ?? 'Tạo分类失败，请检查分类名称')
+      setCategoryError(res.error ?? 'TạoDanh mụcthất bại, 请检查Danh mục名称')
     }
   }
 
@@ -670,12 +670,12 @@ export function BankManagerModal({
     }
     const existingConflict = categories.find((cat) => cat !== oldName && cat.toLowerCase() === check.name.toLowerCase())
     if (existingConflict) {
-      setRenameCategoryError(`分类「${existingConflict}」已存在`)
+      setRenameCategoryError(`Danh mục「${existingConflict}」 đã tồn tại`)
       return
     }
     const res = onRenameCategory
       ? await onRenameCategory(oldName, check.name)
-      : { ok: false, error: '当前暂不支持Đổi tên danh mục' }
+      : { ok: false, error: 'Chưa hỗ trợ đổi tên danh mục' }
     if (!mountedRef.current) return
     if (res.ok) {
       setRenamingCategory(null)
@@ -687,9 +687,9 @@ export function BankManagerModal({
         delete next[oldName]
         return next
       })
-      setStatusMessage(`已将分类「${oldName}」Đổi tên为「${check.name}」`)
+      setStatusMessage(`Đã chuyển Danh mục「${oldName}」 thành 「${check.name}」`)
     } else {
-      setRenameCategoryError(res.error ?? 'Đổi tên danh mục失败')
+      setRenameCategoryError(res.error ?? 'Không đổi được tên danh mục')
     }
   }
 
@@ -702,8 +702,8 @@ export function BankManagerModal({
       if (importCategory === catName) setImportCategory('')
       setStatusMessage(
         movedCount > 0
-          ? `已Xóa danh mục「${catName}」，下属 ${movedCount} bộBộ câu hỏi已安全移至「${UNCATEGORIZED_LABEL}」`
-          : `已Xóa空分类「${catName}」`,
+          ? `Đã xóa  danh mục「${catName}」, gồm ${movedCount} bộ câu hỏi đã chuyển an toàn tới 「${UNCATEGORIZED_LABEL}」`
+          : `Đã xóa 空Danh mục「${catName}」`,
       )
     }
   }
@@ -716,7 +716,7 @@ export function BankManagerModal({
     if (ok) {
       const groupKey = nextCategory ?? UNCATEGORIZED_LABEL
       setCollapsedCategories((prev) => ({ ...prev, [groupKey]: false }))
-      setStatusMessage(`已将「${target?.name ?? previewBank.name}」移至「${nextCategory ?? UNCATEGORIZED_LABEL}」`)
+      setStatusMessage(`Đã chuyển 「${target?.name ?? previewBank.name}」 đến 「${nextCategory ?? UNCATEGORIZED_LABEL}」`)
     }
   }
 
@@ -728,7 +728,7 @@ export function BankManagerModal({
     }
     const res = onRenameUncategorized
       ? await onRenameUncategorized(check.name)
-      : { ok: false, error: '当前暂不支持Đổi tên未分类' }
+      : { ok: false, error: 'Chưa hỗ trợ đổi tên 未Danh mục' }
     if (!mountedRef.current) return
     if (res.ok) {
       const targetCat = res.targetCategory ?? check.name
@@ -738,11 +738,11 @@ export function BankManagerModal({
       setCollapsedCategories((prev) => ({ ...prev, [targetCat]: false }))
       setStatusMessage(
         res.merged
-          ? `已将 ${res.movedCount ?? uncategorizedBanks.length} bộ未分类Bộ câu hỏi并入已有分类「${targetCat}」`
-          : `已Tạo danh mục「${targetCat}」并一键移入 ${res.movedCount ?? uncategorizedBanks.length} bộ未分类Bộ câu hỏi`,
+          ? `Đã chuyển  ${res.movedCount ?? uncategorizedBanks.length} bộ未Danh mụcBộ câu hỏi并入Đã 有Danh mục「${targetCat}」`
+          : `Đã tạo danh mục 「${targetCat}」 và chuyển ${res.movedCount ?? uncategorizedBanks.length} bộ未Danh mụcBộ câu hỏi`,
       )
     } else {
-      setRenameUncatError(res.error ?? '归类未分类Bộ câu hỏi失败')
+      setRenameUncatError(res.error ?? 'Phân loại 未Danh mụcBộ câu hỏithất bại')
     }
   }
 
@@ -763,14 +763,14 @@ export function BankManagerModal({
       if (!mountedRef.current) return
       if (ok) {
         closeQuestionEditor()
-        setStatusMessage(`已更新第 #${questionNumber} câu并Lưu`)
+        setStatusMessage(`Đã cập nhật câu #${questionNumber} câu và lưu`)
       } else {
-        setErrorToast('Lưu单题修改失败，请检查Nội dung câu hỏi是否合法')
+        setErrorToast('Không lưu được câu hỏi. Kiểm tra nội dung.')
         setSavingQuestion(false)
       }
     } catch {
       if (mountedRef.current) {
-        setErrorToast('Lưu单题修改时出现Lỗi，请重试')
+        setErrorToast('Lỗi khi lưu câu hỏi, hãy thử lại.')
         setSavingQuestion(false)
       }
     }
@@ -811,18 +811,18 @@ export function BankManagerModal({
           setAddDraft(EMPTY_QUESTION_DRAFT)
           setAddTouched(false)
           setSavingNewQuestion(false)
-          setStatusMessage(`已新增第 #${nextNum} câu并Lưu，可继续录入下一题`)
+          setStatusMessage(`Đã thêm câu #${nextNum} câu và lưu, có thể nhập câu tiếp theo`)
         } else {
           closeAddQuestionForm()
-          setStatusMessage(`已新增第 #${nextNum} câu并Lưu`)
+          setStatusMessage(`Đã thêm câu #${nextNum} câu và lưu`)
         }
       } else {
-        setErrorToast(res.error ?? '新增Câu hỏi失败，请检查内容')
+        setErrorToast(res.error ?? 'Thêm câu hỏithất bại, hãy kiểm tra nội dung')
         setSavingNewQuestion(false)
       }
     } catch {
       if (mountedRef.current) {
-        setErrorToast('新增Câu hỏi时出现Lỗi，请重试')
+        setErrorToast('Thêm câu hỏi gặp lỗi, hãy thử lại')
         setSavingNewQuestion(false)
       }
     }
@@ -837,17 +837,17 @@ export function BankManagerModal({
       setErrorToast(null)
       setStatusMessage(
         nextDisabled
-          ? `已屏蔽第 #${number} câu（对战与默认导出将自动跳过）`
-          : `已恢复启用第 #${number} câu`,
+          ? `Đã tắt câu #${number} câu (bỏ qua khi đấu và xuất)`
+          : `Đã bật lại câu #${number} câu`,
       )
     } else {
-      setErrorToast(res.error ?? '更新Câu hỏi启用Trạng thái失败')
+      setErrorToast(res.error ?? 'Cập nhật trạng thái câu hỏithất bại')
     }
   }
 
   const handleExportFullBackup = () => {
     if (custom.length === 0 && categories.length === 0) {
-      setBackupError('当前暂无Bộ câu hỏi tự tạo或分类可导出备份')
+      setBackupError('当前暂无Bộ câu hỏi tự tạo或Danh mục可导出备份')
       return
     }
     setBackupError(null)
@@ -857,7 +857,7 @@ export function BankManagerModal({
       filename,
       () => exportFullBackupJsonString(storeView.snapshot, appVer),
       'application/json;charset=utf-8',
-      `已导出全量备份「${filename}」（${categories.length} mục分类 · ${custom.length} bộBộ câu hỏi tự tạo）`,
+      `Đã xuất bản sao lưu 「${filename}」 (${categories.length} mụcDanh mục · ${custom.length} bộ câu hỏi tự tạo)`,
     )
   }
 
@@ -876,7 +876,7 @@ export function BankManagerModal({
       }
     } catch {
       if (mountedRef.current) {
-        setBackupError('读取备份文件失败，请重试')
+        setBackupError('Không đọc được bản sao lưu. Hãy thử lại.')
       }
     }
   }
@@ -896,17 +896,17 @@ export function BankManagerModal({
           const stillExists = BUILTIN_BANKS.some((b) => b.id === selectedBankId) ||
             pendingBackup.backup.custom.some((b) => b.id === selectedBankId)
           if (!stillExists) setSelectedBankId(BUILTIN_BANKS[0]!.id)
-          setStatusMessage(`已Khôi phục ghi đè：${res.totalCategories} mục分类 · ${res.importedBanks} bộBộ câu hỏi tự tạo`)
+          setStatusMessage(`Đã khôi phục ghi đè: ${res.totalCategories} mụcDanh mục · ${res.importedBanks} bộ câu hỏi tự tạo`)
         } else {
-          const renameNote = res.renamedBanks > 0 ? `（其中 ${res.renamedBanks} bộ重名库已自动追加备份后缀）` : ''
-          setStatusMessage(`已合并导入 ${res.importedBanks} bộBộ câu hỏi tự tạo${renameNote}`)
+          const renameNote = res.renamedBanks > 0 ? ` (trong đó ${res.renamedBanks} bộ trùng tên được thêm hậu tố)` : ''
+          setStatusMessage(`Đã nhập và gộp ${res.importedBanks} bộ câu hỏi tự tạo${renameNote}`)
         }
       } else {
-        setBackupError(res.error ?? '恢复备份失败')
+        setBackupError(res.error ?? 'Khôi phục bản sao lưuthất bại')
       }
     } catch {
       if (mountedRef.current) {
-        setBackupError('恢复备份时发生Lỗi，请重试')
+        setBackupError('Khôi phục bản sao lưu gặp lỗi, hãy thử lại')
       }
     } finally {
       if (mountedRef.current) setRestoringBackup(false)
@@ -930,7 +930,7 @@ export function BankManagerModal({
     if (ok) {
       setErrorToast(null)
       setSkillPromptCopied(true)
-      setStatusMessage('已复制 Lệnh cài công cụ AI tạo câu hỏi，直接发送给 WorkBuddy 或任意 AI Agent 即可自动安装')
+      setStatusMessage('Đã sao chép lệnh cài đặt. Gửi cho trợ lý AI để sử dụng.')
       clearSkillCopyTimer()
       skillCopyTimerRef.current = setTimeout(() => {
         skillCopyTimerRef.current = null
@@ -939,7 +939,7 @@ export function BankManagerModal({
     } else {
       setSkillCardExpanded(true)
       selectSkillPrompt()
-      setErrorToast('浏览器未授权自动复制，已为你选中上方安装提示词，请按 Ctrl/Cmd + C 手动复制')
+      setErrorToast('Trình duyệt chưa cho phép sao chép tự động. Bấm Ctrl/Cmd + C để sao chép.')
     }
   }
 
@@ -1055,7 +1055,7 @@ export function BankManagerModal({
     const activeCount = activeQuestionsOf(bank).length
     const disabledCount = bank.questions.length - activeCount
     const countLabel = disabledCount > 0
-      ? `${activeCount} 启用 / 共 ${bank.questions.length}`
+      ? `${activeCount} đang bật / tổng ${bank.questions.length}`
       : `${activeCount} câu`
 
     return <div
@@ -1290,20 +1290,20 @@ export function BankManagerModal({
                   <strong>Bản sao lưu hợp lệ, hãy chọn cách khôi phục</strong>
                 </div>
                 <div className="backup-preview-meta">
-                  <span>Thời điểm xuất：<b>{formatBackupTime(pendingBackup.backup.exportedAt)}</b></span>
-                  <span>分类：<b>{pendingBackup.categoryCount} mục</b></span>
-                  <span>Bộ câu hỏi：<b>{pendingBackup.bankCount} bộ</b></span>
+                  <span>Thời điểm xuất: <b>{formatBackupTime(pendingBackup.backup.exportedAt)}</b></span>
+                  <span>Danh mục: <b>{pendingBackup.categoryCount} mục</b></span>
+                  <span>Bộ câu hỏi: <b>{pendingBackup.bankCount} bộ</b></span>
                   <span>
-                    câu目：<b>{pendingBackup.totalQuestions} câu</b>
-                    {pendingBackup.disabledQuestions > 0 ? `（含 ${pendingBackup.disabledQuestions} 屏蔽）` : ''}
+                    Câu hỏi: <b>{pendingBackup.totalQuestions} câu</b>
+                    {pendingBackup.disabledQuestions > 0 ? ` (gồm ${pendingBackup.disabledQuestions} Tắt)` : ''}
                   </span>
-                  <span>Bộ trùng：<b>{backupConflictCount} bộ</b></span>
+                  <span>Bộ trùng: <b>{backupConflictCount} bộ</b></span>
                 </div>
                 {backupConfirmReplace ? (
                   <div className="backup-replace-confirm" role="alert">
                     <p>
                       <ArcadeIcon name="warning" size={15} className="arcade-icon-inline" />
-                      <strong>Cảnh báo ghi đè：</strong>将Xóa hết当前 {custom.length} bộBộ câu hỏi tự tạo与 {categories.length} mục分类，并完全替换为备份中的 {pendingBackup.bankCount} bộBộ câu hỏi（若原选中Tự tạo库不存在将自动安全回退至Có sẵn库）。
+                      <strong>Cảnh báo ghi đè: </strong>将Xóa hết当前 {custom.length} bộ câu hỏi tự tạo与 {categories.length} mụcDanh mục, 并完全替换为备份中的 {pendingBackup.bankCount} bộ câu hỏi (若原选中Tự tạo库不存在将自动安全回退至Có sẵn库). 
                     </p>
                     <div className="backup-preview-btns">
                       <button
@@ -1360,7 +1360,7 @@ export function BankManagerModal({
                   setBackupConfirmReplace(false)
                 }}
               >
-                Thu gọn面板
+                Thu gọn bảng
               </button>
             </div>
           </section>
@@ -1424,7 +1424,7 @@ export function BankManagerModal({
           </div>
 
           <div className="bank-group-head bank-custom-head">
-            <span>Bộ câu hỏi tự tạo（{custom.length} bộ）</span>
+            <span>Bộ câu hỏi tự tạo ({custom.length} bộ)</span>
             <div className="bank-custom-head-ops">
               {customGroupKeys.length >= 1 && (
                 <button
@@ -1576,7 +1576,7 @@ export function BankManagerModal({
 
                     {isDeletingCat && (
                       <div className="bank-delete-confirm cat-delete-confirm">
-                        <span>Xác nhận xóa danh mục「{cat}」？下属 {banksInCat.length} bộBộ câu hỏi不会被Xóa，将自动移至{UNCATEGORIZED_LABEL}</span>
+                        <span>Xác nhận xóa danh mục「{cat}」？下属 {banksInCat.length} bộ câu hỏi不会被Xóa, 将自动 đến {UNCATEGORIZED_LABEL}</span>
                         <div>
                           <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setConfirmDeleteCategory(null)}>Hủy</button>
                           <button type="button" className="danger-btn" onClick={() => void handleConfirmDeleteCategory(cat)}>Xác nhận xóa danh mục</button>
@@ -1669,7 +1669,7 @@ export function BankManagerModal({
               </>
             )}
           </div>
-          <p className="bank-sidebar-tip">提示：Xóa danh mục绝不会Xóa bộ câu hỏi，下属Bộ câu hỏi将自动安全移至「未分类」；若Xóa正被备战厅选中的Tự tạo库，将自动回退至默认Có sẵn库。</p>
+          <p className="bank-sidebar-tip">提示: Xóa danh mục绝不会Xóa bộ câu hỏi, 下属Bộ câu hỏi将自动安全 đến 「未Danh mục」；若Xóa正被备战厅选中的Tự tạo库, 将自动回退至默认Có sẵn库. </p>
         </aside>
 
         <section className="bank-workspace" aria-label={rightMode === 'import' ? 'Khu vực nhập và kiểm tra' : 'Xem trước câu hỏi'}>
@@ -1746,7 +1746,7 @@ export function BankManagerModal({
                     <ArcadeIcon name={parsing ? 'loader' : 'upload'} size={22} />
                   </span>
                   <div>
-                    <strong>{parsing ? 'Đang đọc và kiểm tra bộ câu hỏi...' : fileName ? `Đã tải：${fileName}` : 'Kéo tệp .xlsx / .csv / .json vào đây hoặc bấm để chọn'}</strong>
+                    <strong>{parsing ? 'Đang đọc và kiểm tra bộ câu hỏi...' : fileName ? `Đã tải: ${fileName}` : 'Kéo tệp .xlsx / .csv / .json vào đây hoặc bấm để chọn'}</strong>
                     <p>Tự làm sạch dữ liệu và bỏ dòng trống; hỗ trợ đáp án 1/2/3/4 hoặc nội dung đáp án.</p>
                   </div>
                 </div>
@@ -1758,7 +1758,7 @@ export function BankManagerModal({
                     triggerFilePicker()
                   }}
                 >
-                  {fileName ? '重新选择文件' : '选择文件'}
+                  {fileName ? 'Chọn lại tệp' : 'Chọn tệp'}
                 </button>
               </div>
 
@@ -1792,7 +1792,7 @@ export function BankManagerModal({
                 {skillCardExpanded && (
                   <div className="skill-helper-body">
                     <p className="skill-helper-desc">
-                      复制下方提示词发给你的 <strong>WorkBuddy</strong> 或任意 AI Agent，即可自动读取安装指南完成配置；也可直接下载离线 <code>.zip</code> 包。
+                      复制下方提示词发给你的 <strong>WorkBuddy</strong> 或任意 AI Agent, 即可自动读取安装指南完成配置；也可直接下载离线 <code>.zip</code> 包. 
                     </p>
                     <div
                       ref={skillPromptRef}
@@ -1831,7 +1831,7 @@ export function BankManagerModal({
               {report && !report.ok && (
                 <div className="import-fatal-error import-fatal-error-row" role="alert">
                   <div>
-                    <strong><ArcadeIcon name="close" size={15} /> Kiểm tra tệp thất bại（{report.code}）</strong>
+                    <strong><ArcadeIcon name="close" size={15} /> Kiểm tra tệp thất bại ({report.code})</strong>
                     <p>{report.message}</p>
                   </div>
                   <button
@@ -1846,8 +1846,8 @@ export function BankManagerModal({
                 <div className="import-preview-block">
                   <div className="preview-summary-bar">
                     <h3>
-                      2. 校验预览与Lỗi行标红
-                      {report.sheetName && <small>（Trang tính：{report.sheetName}）</small>}
+                      2. Xem trước và đánh dấu dòng lỗi
+                      {report.sheetName && <small> (Trang tính: {report.sheetName})</small>}
                     </h3>
                     <div className="preview-badges">
                       <ArcadeBadge variant="emerald"><ArcadeIcon name="check" size={13} /> Hợp lệ {report.valid.length} câu</ArcadeBadge>
@@ -1865,17 +1865,17 @@ export function BankManagerModal({
                       <ul className="import-dup-list">
                         {dupAnalysis.nameConflict && (
                           <li>
-                            重名Bộ câu hỏi：已有同名Bộ câu hỏi「{dupAnalysis.nameConflict.bankName}」（{dupAnalysis.nameConflict.builtin ? 'Có sẵn演示库' : (dupAnalysis.nameConflict.category ?? UNCATEGORIZED_LABEL)} · {dupAnalysis.nameConflict.questionCount} câu），不会覆盖旧库，建议改名区分。
+                            Bộ câu hỏi trùng tên: Đã có bộ cùng tên「{dupAnalysis.nameConflict.bankName}」 ({dupAnalysis.nameConflict.builtin ? 'Bộ có sẵn' : (dupAnalysis.nameConflict.category ?? UNCATEGORIZED_LABEL)} · {dupAnalysis.nameConflict.questionCount} câu), Không ghi đè bộ cũ. Nên đổi tên để phân biệt.
                           </li>
                         )}
                         {dupAnalysis.highOverlaps.map((item) => (
                           <li key={item.bankId}>
-                            内容高度重合：与已有Bộ câu hỏi「{item.bankName}」共有 {item.matchedCount}/{item.totalCount} 道相同Câu hỏi（重合度 {item.percent}%）
+                            Nội dung trùng nhiều: Với bộ câu hỏi có sẵn「{item.bankName}」có {item.matchedCount}/{item.totalCount} câu giống nhau (mức trùng {item.percent}%)
                           </li>
                         ))}
                         {dupAnalysis.internalDuplicateCount > 0 && (
                           <li>
-                            文件内部Trùng：本文件包含 {dupAnalysis.internalDuplicateCount} 道TrùngCâu hỏi，已在下方预览行标出「Trùng」。
+                            Trùng trong tệp: Tệp có {dupAnalysis.internalDuplicateCount} câu trùng, Đã đánh dấu trong bản xem trước「Trùng」. 
                           </li>
                         )}
                       </ul>
@@ -1884,7 +1884,7 @@ export function BankManagerModal({
 
                   {report.valid.length < 4 && (
                     <div className="import-min-warning" role="alert">
-                      <ArcadeIcon name="warning" size={15} className="arcade-icon-inline" />Hợp lệCâu hỏi不足 4 câu（当前仅 {report.valid.length} câu），无法导入。请修正下方标红行后重新上传。
+                      <ArcadeIcon name="warning" size={15} className="arcade-icon-inline" />Cần ít nhất 4 câu hợp lệ (hiện có {report.valid.length} câu), Không nhập được. Sửa dòng lỗi và tải lại.
                     </div>
                   )}
 
@@ -1914,11 +1914,11 @@ export function BankManagerModal({
                                 data-status={row.status}
                                 data-duplicate={isDup ? 'true' : undefined}
                               >
-                                <td className="col-line">第 {row.source.line} dòng</td>
+                                <td className="col-line">Câu {row.source.line} dòng</td>
                                 <td className="col-status">
                                   <ArcadeBadge variant={row.status === 'error' ? 'crimson' : row.status === 'cleaned' ? 'gold' : 'emerald'}>
                                     <ArcadeIcon name={row.status === 'error' ? 'close' : 'check'} size={12} />
-                                    {row.status === 'error' ? '错行' : row.status === 'cleaned' ? '清洗' : 'Hợp lệ'}
+                                    {row.status === 'error' ? 'Dòng lỗi' : row.status === 'cleaned' ? 'Đã làm sạch' : 'Hợp lệ'}
                                   </ArcadeBadge>
                                   {isDup && <ArcadeBadge variant="gold">Trùng</ArcadeBadge>}
                                 </td>
@@ -1932,7 +1932,7 @@ export function BankManagerModal({
                       </tbody>
                     </table>
                     {report.previewRows.length > 120 && (
-                      <p className="preview-truncated">仅展示前 120 dòng预览（共 {report.previewRows.length} dòng），导入将包含全部 {report.valid.length} 道Hợp lệ题。</p>
+                      <p className="preview-truncated">仅展示前 120 dòng预览 (tổng {report.previewRows.length} dòng), 导入将包含Tất cả {report.valid.length} 道Hợp lệ题. </p>
                     )}
                   </div>
 
@@ -1988,8 +1988,8 @@ export function BankManagerModal({
                       <ArcadeIcon name="bolt" size={16} />
                       <span>
                         {report.invalidRows > 0
-                          ? `跳过 ${report.invalidRows} dòng错题并导入 ${report.valid.length} câu`
-                          : `确认导入 ${report.valid.length} câu`}
+                          ? `Bỏ qua ${report.invalidRows} dòng lỗi và nhập ${report.valid.length} câu`
+                          : `Xác nhận nhập ${report.valid.length} câu`}
                       </span>
                     </button>
                     {importCategoryError && (
@@ -2010,18 +2010,18 @@ export function BankManagerModal({
                     </ArcadeBadge>
                     <ArcadeBadge variant="cyan">
                       {previewDisabledCount > 0
-                        ? `${previewActiveCount} 启用 / 共 ${previewBank.questions.length} câu`
+                        ? `${previewActiveCount} đang bật / tổng ${previewBank.questions.length} câu`
                         : `${previewBank.questions.length} câu`}
                     </ArcadeBadge>
                     {previewDisabledCount > 0 && (
-                      <ArcadeBadge variant="slate">已屏蔽 {previewDisabledCount}</ArcadeBadge>
+                      <ArcadeBadge variant="slate">Đã Tắt {previewDisabledCount}</ArcadeBadge>
                     )}
                   </h3>
                   {previewBank.description && <p>{previewBank.description}</p>}
                   {!previewBank.builtin && (
                     <div className="preview-cat-row">
                       <label className="preview-cat-picker">
-                        <span>分类：</span>
+                        <span>Danh mục: </span>
                         <select
                           aria-label="当前Bộ câu hỏiDanh mục"
                           value={previewBank.category ?? ''}
@@ -2053,7 +2053,7 @@ export function BankManagerModal({
                       }}
                     >
                       <ArcadeIcon name="bolt" size={14} />
-                      <span>+ 新增Câu hỏi</span>
+                      <span>+ Thêm câu hỏi</span>
                     </button>
                   )}
                   <button
@@ -2065,10 +2065,10 @@ export function BankManagerModal({
                       () => exportBankCsvString(previewBank),
                       'text/csv;charset=utf-8',
                       previewDisabledCount > 0
-                        ? `已导出 ${previewActiveCount} 道启用题为 CSV（已跳过 ${previewDisabledCount} 道已屏蔽题）`
+                        ? `Đã xuất ${previewActiveCount} câu đang bật ra CSV (đã bỏ qua ${previewDisabledCount} 道Đã Tắt题)`
                         : undefined,
                     )}
-                  ><ArcadeIcon name="file-csv" size={15} /> 导出 CSV</button>
+                  ><ArcadeIcon name="file-csv" size={15} /> Xuất CSV</button>
                   <button
                     type="button"
                     className="secondary-button"
@@ -2078,10 +2078,10 @@ export function BankManagerModal({
                       () => exportBankJsonString(previewBank),
                       'application/json;charset=utf-8',
                       previewDisabledCount > 0
-                        ? `已导出 ${previewActiveCount} 道启用题为 JSON（已跳过 ${previewDisabledCount} 道已屏蔽题）`
+                        ? `Đã xuất ${previewActiveCount} câu đang bật ra JSON (đã bỏ qua ${previewDisabledCount} 道Đã Tắt题)`
                         : undefined,
                     )}
-                  ><ArcadeIcon name="download" size={15} /> 导出 JSON</button>
+                  ><ArcadeIcon name="download" size={15} /> Xuất JSON</button>
                   <button
                     type="button"
                     className="secondary-button"
@@ -2091,13 +2091,13 @@ export function BankManagerModal({
                       async () => (await exportBankXlsxBytes(previewBank)) as BlobPart,
                       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                       previewDisabledCount > 0
-                        ? `已导出 ${previewActiveCount} 道启用题为 XLSX（已跳过 ${previewDisabledCount} 道已屏蔽题）`
+                        ? `Đã xuất ${previewActiveCount} câu đang bật ra XLSX (đã bỏ qua ${previewDisabledCount} 道Đã Tắt题)`
                         : undefined,
                     )}
                   >
                     {downloading
-                      ? <><ArcadeIcon name="loader" size={15} /> 导出中...</>
-                      : <><ArcadeIcon name="download" size={15} /> 导出 XLSX</>}
+                      ? <><ArcadeIcon name="loader" size={15} /> Đang xuất...</>
+                      : <><ArcadeIcon name="download" size={15} /> Xuất XLSX</>}
                   </button>
                 </div>
               </div>
@@ -2106,8 +2106,8 @@ export function BankManagerModal({
                 <div className="preview-search-input-wrap">
                   <input
                     type="search"
-                    placeholder="搜索Câu hỏi、Lựa chọn、Giải thích、Chủ đề或 #题号..."
-                    aria-label="搜索Câu hỏi"
+                    placeholder="Tìm câu hỏi, lựa chọn, giải thích, chủ đề hoặc #số câu..."
+                    aria-label="Tìm câu hỏi"
                     value={searchQuery}
                     onChange={(e) => {
                       setSearchQuery(e.currentTarget.value)
@@ -2118,7 +2118,7 @@ export function BankManagerModal({
                     <button
                       type="button"
                       className="preview-search-clear-btn"
-                      aria-label="Xóa hết搜索"
+                      aria-label="Xóa tìm kiếm"
                       onClick={() => {
                         setSearchQuery('')
                         setCurrentPage(1)
@@ -2129,28 +2129,28 @@ export function BankManagerModal({
                   )}
                 </div>
                 {!previewBank.builtin && (
-                  <div className="preview-filter-chips" role="group" aria-label="Câu hỏiTrạng thái筛选">
+                  <div className="preview-filter-chips" role="group" aria-label="Lọc trạng thái câu hỏi">
                     <button
                       type="button"
                       className={'filter-chip-btn ' + (statusFilter === 'all' ? 'active' : '')}
                       aria-pressed={statusFilter === 'all'}
                       onClick={() => { setStatusFilter('all'); setCurrentPage(1) }}
-                    >全部 ({previewBank.questions.length})</button>
+                    >Tất cả ({previewBank.questions.length})</button>
                     <button
                       type="button"
                       className={'filter-chip-btn ' + (statusFilter === 'enabled' ? 'active' : '')}
                       aria-pressed={statusFilter === 'enabled'}
                       onClick={() => { setStatusFilter('enabled'); setCurrentPage(1) }}
-                    >仅启用 ({previewActiveCount})</button>
+                    >Đang bật ({previewActiveCount})</button>
                     <button
                       type="button"
                       className={'filter-chip-btn ' + (statusFilter === 'disabled' ? 'active' : '')}
                       aria-pressed={statusFilter === 'disabled'}
                       onClick={() => { setStatusFilter('disabled'); setCurrentPage(1) }}
-                    >已屏蔽 ({previewDisabledCount})</button>
+                    >Đã Tắt ({previewDisabledCount})</button>
                   </div>
                 )}
-                <span className="preview-search-count">命中 {totalFiltered} câu · 第 {safePage}/{totalPages} 页</span>
+                <span className="preview-search-count">Tìm thấy {totalFiltered} câu · Câu {safePage}/{totalPages} trang</span>
               </div>
 
               <div className="preview-question-list">
@@ -2175,8 +2175,8 @@ export function BankManagerModal({
                   return <div className="preview-q-card preview-q-card-editing q-add-card" data-adding="true" onKeyDown={handleAddKeyDown}>
                     <div className="q-edit-head">
                       <span className="preview-q-num">#{previewBank.questions.length + 1}</span>
-                      <strong>手动新增单题</strong>
-                      <ArcadeBadge variant="emerald">追加到当前Bộ câu hỏi</ArcadeBadge>
+                      <strong>Thêm câu hỏi thủ công</strong>
+                      <ArcadeBadge variant="emerald">Thêm vào bộ hiện tại</ArcadeBadge>
                       <button
                         type="button"
                         className="q-edit-cancel-top bank-cancel-btn bank-cancel-btn--compact"
@@ -2185,13 +2185,13 @@ export function BankManagerModal({
                     </div>
                     <div className="q-edit-form">
                       <div className="q-edit-field">
-                        <label htmlFor="q-add-stem">Câu hỏi（必填）</label>
+                        <label htmlFor="q-add-stem">Câu hỏi (bắt buộc)</label>
                         <input
                           id="q-add-stem"
                           type="text"
                           value={addDraft.stem}
-                          aria-label="新增Câu hỏi"
-                          placeholder="输入Câu hỏiCâu hỏi（禁止以 = 开头）"
+                          aria-label="Thêm câu hỏi"
+                          placeholder="Nhập câu hỏi (không bắt đầu bằng =)"
                           onChange={(e) => {
                             const val = e.currentTarget.value
                             setAddDraft((prev) => ({ ...prev, stem: val }))
@@ -2208,7 +2208,7 @@ export function BankManagerModal({
                               <input
                                 type="radio"
                                 name="q-add-answer"
-                                aria-label={`设为新增Đáp án đúng ${cap}`}
+                                aria-label={`Đặt làm Thêm Đáp án đúng ${cap}`}
                                 checked={isCorrect}
                                 onChange={() => {
                                   setAddDraft((prev) => ({ ...prev, answer: optIdx as Choice }))
@@ -2220,7 +2220,7 @@ export function BankManagerModal({
                             <input
                               type="text"
                               value={addDraft.options[optIdx]}
-                              aria-label={`新增Lựa chọn ${cap}`}
+                              aria-label={`Thêm Lựa chọn ${cap}`}
                               placeholder={`Lựa chọn ${cap}`}
                               onChange={(e) => {
                                 const val = e.currentTarget.value
@@ -2246,7 +2246,7 @@ export function BankManagerModal({
                           <label htmlFor="q-add-diff">Độ khó</label>
                           <select
                             id="q-add-diff"
-                            aria-label="新增Độ khó"
+                            aria-label="Thêm Độ khó"
                             value={addDraft.difficulty}
                             onChange={(e) => {
                               const val = e.currentTarget.value as Difficulty
@@ -2259,13 +2259,13 @@ export function BankManagerModal({
                           </select>
                         </div>
                         <div className="q-edit-field">
-                          <label htmlFor="q-add-tag">Chủ đề kiến thức（选填）</label>
+                          <label htmlFor="q-add-tag">Chủ đề kiến thức (tùy chọn)</label>
                           <input
                             id="q-add-tag"
                             type="text"
                             value={addDraft.tag}
-                            aria-label="新增Chủ đề"
-                            placeholder="例如：核心动词"
+                            aria-label="Thêm Chủ đề"
+                            placeholder="Ví dụ: Bảng nhân"
                             onChange={(e) => {
                               const val = e.currentTarget.value
                               setAddDraft((prev) => ({ ...prev, tag: val }))
@@ -2273,13 +2273,13 @@ export function BankManagerModal({
                           />
                         </div>
                         <div className="q-edit-field">
-                          <label htmlFor="q-add-speech">Nội dung đọc（选填）</label>
+                          <label htmlFor="q-add-speech">Nội dung đọc (tùy chọn)</label>
                           <input
                             id="q-add-speech"
                             type="text"
                             value={addDraft.speechText}
-                            aria-label="新增Nội dung đọc"
-                            placeholder="英文发音内容"
+                            aria-label="Thêm Nội dung đọc"
+                            placeholder="Nội dung tiếng Anh cần đọc"
                             onChange={(e) => {
                               const val = e.currentTarget.value
                               setAddDraft((prev) => ({ ...prev, speechText: val }))
@@ -2287,13 +2287,13 @@ export function BankManagerModal({
                           />
                         </div>
                         <div className="q-edit-field">
-                          <label htmlFor="q-add-phonetic">Phiên âm（选填）</label>
+                          <label htmlFor="q-add-phonetic">Phiên âm (tùy chọn)</label>
                           <input
                             id="q-add-phonetic"
                             type="text"
                             value={addDraft.phonetic}
-                            aria-label="新增Phiên âm"
-                            placeholder="例如：/əkˈseləreɪt/"
+                            aria-label="Thêm Phiên âm"
+                            placeholder="Ví dụ: /əkˈseləreɪt/"
                             onChange={(e) => {
                               const val = e.currentTarget.value
                               setAddDraft((prev) => ({ ...prev, phonetic: val }))
@@ -2301,13 +2301,13 @@ export function BankManagerModal({
                           />
                         </div>
                         <div className="q-edit-field q-edit-field-wide">
-                          <label htmlFor="q-add-exp">Giải thích（选填）</label>
+                          <label htmlFor="q-add-exp">Giải thích (tùy chọn)</label>
                           <input
                             id="q-add-exp"
                             type="text"
                             value={addDraft.explanation}
-                            aria-label="新增Giải thích"
-                            placeholder="简要Giải thích或记忆要点"
+                            aria-label="Thêm Giải thích"
+                            placeholder="Giải thích ngắn hoặc mẹo ghi nhớ"
                             onChange={(e) => {
                               const val = e.currentTarget.value
                               setAddDraft((prev) => ({ ...prev, explanation: val }))
@@ -2330,8 +2330,8 @@ export function BankManagerModal({
                       <div className="q-edit-footer">
                         <span className="q-edit-status-hint">
                           {!addValidation.ok
-                            ? '请填写Câu hỏi与 4 mục互异Lựa chọn'
-                            : '校验通过，可直接Lưu入库'}
+                            ? 'Nhập câu hỏi và 4 lựa chọn khác nhau'
+                            : 'Hợp lệ, có thể lưu'}
                         </span>
                         <div className="q-edit-actions">
                           <button
@@ -2345,7 +2345,7 @@ export function BankManagerModal({
                             className="secondary-button q-add-continue-btn"
                             disabled={!addValidation.ok || savingNewQuestion}
                             onClick={() => void handleSubmitAddQuestion(true)}
-                          >Lưu并继续新增</button>
+                          >Lưu并继续Thêm </button>
                           <button
                             type="button"
                             className="primary-button q-add-submit-btn"
@@ -2353,7 +2353,7 @@ export function BankManagerModal({
                             onClick={() => void handleSubmitAddQuestion(false)}
                           >
                             <ArcadeIcon name="check" size={15} />
-                            <span>{savingNewQuestion ? 'Lưu中...' : '确认添加'}</span>
+                            <span>{savingNewQuestion ? 'Đang lưu...' : 'Xác nhận thêm'}</span>
                           </button>
                         </div>
                       </div>
@@ -2362,7 +2362,7 @@ export function BankManagerModal({
                 })()}
 
                 {pagedQuestions.length === 0 && !addingQuestion && (
-                  <p className="bank-empty-hint">未匹配到符合条件的Câu hỏi，请调整搜索关键词或Trạng thái筛选。</p>
+                  <p className="bank-empty-hint">Không tìm thấy câu phù hợp. Đổi từ khóa hoặc bộ lọc.</p>
                 )}
 
                 {pagedQuestions.map(({ q, number }) => {
@@ -2396,8 +2396,8 @@ export function BankManagerModal({
                     return <div key={q.id} className="preview-q-card preview-q-card-editing" data-editing="true">
                       <div className="q-edit-head">
                         <span className="preview-q-num">#{number}</span>
-                        <strong>正在编辑单题</strong>
-                        <ArcadeBadge variant="gold">Tự tạo可编辑</ArcadeBadge>
+                        <strong>Đang sửa câu hỏi</strong>
+                        <ArcadeBadge variant="gold">Có thể sửa</ArcadeBadge>
                         {editStep === 'form' && (
                           <button
                             type="button"
@@ -2411,10 +2411,10 @@ export function BankManagerModal({
                       </div>
 
                       {editStep === 'diff' && validation.ok ? (
-                        <div className="q-diff-confirm" role="region" aria-label="修改内容二次确认">
+                        <div className="q-diff-confirm" role="region" aria-label="Xác nhận nội dung sửa">
                           <div className="q-diff-head">
                             <ArcadeIcon name="warning" size={16} />
-                            <strong>确认Lưu第 #{number} câu的 {diffItems.length} 项修改？</strong>
+                            <strong>Xác nhận lưu câu #{number} câu的 {diffItems.length} 项修改？</strong>
                           </div>
                           <ul className="q-diff-list">
                             {diffItems.map((item) => (
@@ -2432,7 +2432,7 @@ export function BankManagerModal({
                               className="secondary-button bank-cancel-btn"
                               disabled={savingQuestion}
                               onClick={() => setEditStep('form')}
-                            >Quay lại继续改</button>
+                            >Quay lại chỉnh sửa</button>
                             <button
                               type="button"
                               className="primary-button"
@@ -2440,19 +2440,19 @@ export function BankManagerModal({
                               onClick={() => void handleConfirmSaveQuestion(q, number, validation.question)}
                             >
                               <ArcadeIcon name="check" size={15} />
-                              <span>{savingQuestion ? 'Lưu中...' : '确认Lưu修改'}</span>
+                              <span>{savingQuestion ? 'Đang lưu...' : 'Xác nhận lưu'}</span>
                             </button>
                           </div>
                         </div>
                       ) : (
                         <div className="q-edit-form" onKeyDown={handleEditorKeyDown}>
                           <div className="q-edit-field">
-                            <label htmlFor={`q-edit-stem-${q.id}`}>Câu hỏi（必填）</label>
+                            <label htmlFor={`q-edit-stem-${q.id}`}>Câu hỏi (bắt buộc)</label>
                             <input
                               id={`q-edit-stem-${q.id}`}
                               type="text"
                               value={editDraft.stem}
-                              aria-label="编辑Câu hỏi"
+                              aria-label="SửaCâu hỏi"
                               onChange={(e) => {
                                 const val = e.currentTarget.value
                                 setEditDraft((prev) => prev ? { ...prev, stem: val } : prev)
@@ -2469,7 +2469,7 @@ export function BankManagerModal({
                                   <input
                                     type="radio"
                                     name={`q-edit-answer-${q.id}`}
-                                    aria-label={`设为Đáp án đúng ${cap}`}
+                                    aria-label={`Đặt làm Đáp án đúng ${cap}`}
                                     checked={isCorrect}
                                     onChange={() => {
                                       setEditDraft((prev) => prev ? { ...prev, answer: optIdx as Choice } : prev)
@@ -2481,7 +2481,7 @@ export function BankManagerModal({
                                 <input
                                   type="text"
                                   value={editDraft.options[optIdx]}
-                                  aria-label={`编辑Lựa chọn ${cap}`}
+                                  aria-label={`SửaLựa chọn ${cap}`}
                                   placeholder={`Lựa chọn ${cap}`}
                                   onChange={(e) => {
                                     const val = e.currentTarget.value
@@ -2508,7 +2508,7 @@ export function BankManagerModal({
                               <label htmlFor={`q-edit-diff-${q.id}`}>Độ khó</label>
                               <select
                                 id={`q-edit-diff-${q.id}`}
-                                aria-label="编辑Độ khó"
+                                aria-label="SửaĐộ khó"
                                 value={editDraft.difficulty}
                                 onChange={(e) => {
                                   const val = e.currentTarget.value as Difficulty
@@ -2522,13 +2522,13 @@ export function BankManagerModal({
                               </select>
                             </div>
                             <div className="q-edit-field">
-                              <label htmlFor={`q-edit-tag-${q.id}`}>Chủ đề kiến thức（选填）</label>
+                              <label htmlFor={`q-edit-tag-${q.id}`}>Chủ đề kiến thức (tùy chọn)</label>
                               <input
                                 id={`q-edit-tag-${q.id}`}
                                 type="text"
                                 value={editDraft.tag}
-                                aria-label="编辑Chủ đề"
-                                placeholder="例如：核心动词"
+                                aria-label="SửaChủ đề"
+                                placeholder="Ví dụ: Bảng nhân"
                                 onChange={(e) => {
                                   const val = e.currentTarget.value
                                   setEditDraft((prev) => prev ? { ...prev, tag: val } : prev)
@@ -2537,13 +2537,13 @@ export function BankManagerModal({
                               />
                             </div>
                             <div className="q-edit-field">
-                              <label htmlFor={`q-edit-speech-${q.id}`}>Nội dung đọc（选填）</label>
+                              <label htmlFor={`q-edit-speech-${q.id}`}>Nội dung đọc (tùy chọn)</label>
                               <input
                                 id={`q-edit-speech-${q.id}`}
                                 type="text"
                                 value={editDraft.speechText}
-                                aria-label="编辑Nội dung đọc"
-                                placeholder="英文发音内容"
+                                aria-label="SửaNội dung đọc"
+                                placeholder="Nội dung tiếng Anh cần đọc"
                                 onChange={(e) => {
                                   const val = e.currentTarget.value
                                   setEditDraft((prev) => prev ? { ...prev, speechText: val } : prev)
@@ -2552,13 +2552,13 @@ export function BankManagerModal({
                               />
                             </div>
                             <div className="q-edit-field">
-                              <label htmlFor={`q-edit-phonetic-${q.id}`}>Phiên âm（选填）</label>
+                              <label htmlFor={`q-edit-phonetic-${q.id}`}>Phiên âm (tùy chọn)</label>
                               <input
                                 id={`q-edit-phonetic-${q.id}`}
                                 type="text"
                                 value={editDraft.phonetic}
-                                aria-label="编辑Phiên âm"
-                                placeholder="例如：/əkˈseləreɪt/"
+                                aria-label="SửaPhiên âm"
+                                placeholder="Ví dụ: /əkˈseləreɪt/"
                                 onChange={(e) => {
                                   const val = e.currentTarget.value
                                   setEditDraft((prev) => prev ? { ...prev, phonetic: val } : prev)
@@ -2567,13 +2567,13 @@ export function BankManagerModal({
                               />
                             </div>
                             <div className="q-edit-field q-edit-field-wide">
-                              <label htmlFor={`q-edit-exp-${q.id}`}>Giải thích（选填）</label>
+                              <label htmlFor={`q-edit-exp-${q.id}`}>Giải thích (tùy chọn)</label>
                               <input
                                 id={`q-edit-exp-${q.id}`}
                                 type="text"
                                 value={editDraft.explanation}
-                                aria-label="编辑Giải thích"
-                                placeholder="简要Giải thích或记忆要点"
+                                aria-label="SửaGiải thích"
+                                placeholder="Giải thích ngắn hoặc mẹo ghi nhớ"
                                 onChange={(e) => {
                                   const val = e.currentTarget.value
                                   setEditDraft((prev) => prev ? { ...prev, explanation: val } : prev)
@@ -2596,10 +2596,10 @@ export function BankManagerModal({
 
                           {editStep === 'discard' && (
                             <div className="q-discard-confirm" role="alert">
-                              <span>当前有未Lưu的修改，确定放弃编辑吗？</span>
+                              <span>当前有未Lưu的修改, 确定放弃Sửa吗？</span>
                               <div className="q-discard-actions">
-                                <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setEditStep('form')}>继续编辑</button>
-                                <button type="button" className="danger-btn" onClick={closeQuestionEditor}>放弃修改</button>
+                                <button type="button" className="bank-cancel-btn bank-cancel-btn--compact" onClick={() => setEditStep('form')}>继续Sửa</button>
+                                <button type="button" className="danger-btn" onClick={closeQuestionEditor}>Bỏ thay đổi</button>
                               </div>
                             </div>
                           )}
@@ -2607,10 +2607,10 @@ export function BankManagerModal({
                           <div className="q-edit-footer">
                             <span className="q-edit-status-hint">
                               {!validation.ok
-                                ? '请修正上方标红错误后Lưu'
+                                ? 'Sửa lỗi được đánh dấu rồi lưu'
                                 : !hasChanges
-                                  ? '暂无变更'
-                                  : `检测到 ${diffItems.length} 项改动，点击Lưu后进入核对`}
+                                  ? 'Chưa thay đổi'
+                                  : `Phát hiện ${diffItems.length} thay đổi, bấm Lưu để kiểm tra`}
                             </span>
                             <div className="q-edit-actions">
                               <button
@@ -2628,7 +2628,7 @@ export function BankManagerModal({
                                 onClick={() => setEditStep('diff')}
                               >
                                 <ArcadeIcon name="check" size={15} />
-                                <span>Lưu修改</span>
+                                <span>Lưu thay đổi</span>
                               </button>
                             </div>
                           </div>
@@ -2649,7 +2649,7 @@ export function BankManagerModal({
                       <span className="preview-q-num">#{number}</span>
                       <strong>{q.stem}</strong>
                       {q.phonetic && <span className="wrong-phonetic">{q.phonetic}</span>}
-                      {isDisabled && <ArcadeBadge variant="slate">已屏蔽</ArcadeBadge>}
+                      {isDisabled && <ArcadeBadge variant="slate">Đã Tắt</ArcadeBadge>}
                       <div className="preview-q-tags">
                         {readText && (
                           <button type="button" className="en-button" disabled={!voice} onClick={() => onSpeak(readText)}>
@@ -2663,21 +2663,21 @@ export function BankManagerModal({
                             <button
                               type="button"
                               className="q-card-edit-btn"
-                              aria-label={`编辑第 ${number} câu`}
+                              aria-label={`SửaCâu ${number} câu`}
                               onClick={() => openQuestionEditor(q)}
                             >
-                              <ArcadeIcon name="edit" size={13} /> 编辑
+                              <ArcadeIcon name="edit" size={13} /> Sửa
                             </button>
                             <button
                               type="button"
                               className={'q-card-toggle-btn ' + (isDisabled ? 'is-restore' : 'is-disable')}
-                              aria-label={isDisabled ? `恢复启用第 ${number} câu` : `屏蔽第 ${number} câu`}
+                              aria-label={isDisabled ? `Bật lạiCâu ${number} câu` : `TắtCâu ${number} câu`}
                               disabled={disableBlocked}
-                              title={disableBlocked ? '至少保留 4 道启用题' : (isDisabled ? '恢复启用该题' : '屏蔽该题（对战与默认导出跳过）')}
+                              title={disableBlocked ? 'Cần giữ ít nhất 4 câu đang bật' : (isDisabled ? 'Bật lại câu này' : 'Tắt câu này (bỏ qua khi đấu và xuất)')}
                               onClick={() => void handleToggleDisabled(q, number)}
                             >
                               <ArcadeIcon name={isDisabled ? 'check' : 'close'} size={13} />
-                              <span>{isDisabled ? '恢复启用' : '屏蔽'}</span>
+                              <span>{isDisabled ? 'Bật lại' : 'Tắt'}</span>
                             </button>
                           </>
                         )}
@@ -2696,8 +2696,8 @@ export function BankManagerModal({
               </div>
 
               {totalFiltered > pageSize && (
-                <div className="preview-pagination-bar" role="navigation" aria-label="Câu hỏi分页导航">
-                  <div className="pagination-size-group" role="group" aria-label="每页题数">
+                <div className="preview-pagination-bar" role="navigation" aria-label="Chuyển trang câu hỏi">
+                  <div className="pagination-size-group" role="group" aria-label="Số câu mỗi trang">
                     {([20, 50] as const).map((size) => (
                       <button
                         key={size}
@@ -2708,7 +2708,7 @@ export function BankManagerModal({
                           setPageSize(size)
                           setCurrentPage(1)
                         }}
-                      >{size} câu/页</button>
+                      >{size} câu/trang</button>
                     ))}
                   </div>
                   <div className="pagination-nav-group">
@@ -2717,14 +2717,14 @@ export function BankManagerModal({
                       className="secondary-button pagination-prev-btn"
                       disabled={safePage <= 1}
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    >上一页</button>
-                    <span className="pagination-indicator">第 {safePage} / {totalPages} 页</span>
+                    >Trang trước</button>
+                    <span className="pagination-indicator">Câu {safePage} / {totalPages} trang</span>
                     <button
                       type="button"
                       className="secondary-button pagination-next-btn"
                       disabled={safePage >= totalPages}
                       onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                    >下一页</button>
+                    >Trang sau</button>
                   </div>
                   <div className="pagination-jump-group">
                     <input
@@ -2732,7 +2732,7 @@ export function BankManagerModal({
                       min={1}
                       max={totalPages}
                       className="pagination-jump-input"
-                      aria-label="跳转页码"
+                      aria-label="Nhập số trang"
                       placeholder={`1-${totalPages}`}
                       value={pageJumpDraft}
                       onChange={(e) => setPageJumpDraft(e.currentTarget.value)}
@@ -2756,7 +2756,7 @@ export function BankManagerModal({
                           setPageJumpDraft('')
                         }
                       }}
-                    >跳转</button>
+                    >Đi đến</button>
                   </div>
                 </div>
               )}

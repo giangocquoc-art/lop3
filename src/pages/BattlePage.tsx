@@ -613,7 +613,7 @@ export function BattlePage({
     >
       {confirmExit ? (
         <p className="pause-confirm-warning">
-          Xác nhận bỏ trận và về{confirmExit === 'lobby' ? 'Phòng chuẩn bị' : '首页'}吗？Tiến độ và câu sai sẽ không được lưu。
+          Xác nhận bỏ trận và về {confirmExit === 'lobby' ? 'phòng chuẩn bị' : 'trang chủ'}? Tiến độ và câu sai sẽ không được lưu.
         </p>
       ) : (
         <p>{phase.cause === 'renderer' ? 'Sân đấu đã tạm dừng. Có thể tiếp tục trận hiện tại.' :

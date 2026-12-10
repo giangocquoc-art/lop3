@@ -85,9 +85,9 @@ export function formatAccuracyLabel(correct: number, answered: number): string {
 
 export function formatDrawBadgeText(result: Outcome): string {
   if (result.matchFormat === 'BO3' && result.reason !== 'TIME_OVER') {
-    return 'BO3 总分持平 · 势均力敌'
+    return 'BO3 hòa · Ngang tài'
   }
-  return 'TIME OVER · Máu与Tỷ lệ đúng持平'
+  return 'Hết giờ · Máu và tỷ lệ đúng bằng nhau'
 }
 
 export function avgSecondsText(fighter: FighterOutcome): string | null {
@@ -115,7 +115,7 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
         id: 'combo',
         variant: 'cyan',
         icon: 'flame',
-        title: `最高 ${player.maxCombo} Combo`,
+        title: `Cao nhất ${player.maxCombo} Combo`,
         detail: `COMBO ×${player.maxCombo}`,
       })
     }
@@ -126,15 +126,15 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
           id: 'perfect',
           variant: 'emerald',
           icon: 'check',
-          title: '零错完美 · 命中率 100%',
-          detail: `${player.answered} 题全中`,
+          title: 'Xuất sắc · Đúng 100%',
+          detail: `${player.answered} câu đều đúng`,
         })
       } else {
         medals.push({
           id: 'accuracy',
           variant: 'emerald',
           icon: 'check',
-          title: `命中率 ${pct}%`,
+          title: `Tỷ lệ đúng ${pct}%`,
           detail: `Trả lời đúng ${player.correct}/${player.answered}`,
         })
       }
@@ -145,8 +145,8 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
         id: 'speed',
         variant: 'slate',
         icon: 'bolt',
-        title: `均速 ${avg}s/题`,
-        detail: `作答 ${player.answered} 题`,
+        title: `Trung bình ${avg}s/câu`,
+        detail: `Trả lời ${player.answered} câu`,
       })
     }
 
@@ -156,7 +156,7 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
         variant: 'slate',
         icon: 'pvp-swords',
         title: `AI Còn ${ai.hp} HP`,
-        detail: '复盘再战一局',
+        detail: 'Ôn câu sai và thử lại nhé',
       })
     }
 
@@ -178,16 +178,16 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'ult-finish',
       variant: 'gold',
       icon: 'flame',
-      title: 'Tuyệt chiêu终结',
-      detail: `${winnerChar.skill} 一击 K.O.`,
+      title: 'Kết thúc bằng tuyệt chiêu',
+      detail: `${winnerChar.skill} · K.O.`,
     })
   } else if (winner.ults > 0) {
     medals.push({
       id: 'ult-pressure',
       variant: 'gold',
       icon: 'bolt',
-      title: 'Tuyệt chiêu压制',
-      detail: `Tuyệt chiêu技 ×${winner.ults} 火力压制`,
+      title: 'Tuyệt chiêu nổi bật',
+      detail: `Tuyệt chiêu ×${winner.ults} · Tấn công mạnh`,
     })
   }
 
@@ -196,8 +196,8 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'combo',
       variant: 'crimson',
       icon: 'bolt',
-      title: `最高 ${winner.maxCombo} Combo`,
-      detail: `COMBO ×${winner.maxCombo} 火力压制`,
+      title: `Cao nhất ${winner.maxCombo} Combo`,
+      detail: `COMBO ×${winner.maxCombo} · Tấn công mạnh`,
     })
   }
 
@@ -206,24 +206,24 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'perfect',
       variant: 'emerald',
       icon: 'check',
-      title: '零错完美 · 命中率 100%',
-      detail: avg ? `${winner.answered} 题全中 · 均速 ${avg}s` : `${winner.answered} 题全中`,
+      title: 'Xuất sắc · Đúng 100%',
+      detail: avg ? `${winner.answered} câu đều đúng · Trung bình ${avg}s` : `${winner.answered} câu đều đúng`,
     })
   } else if (clutch) {
     medals.push({
       id: 'comeback',
       variant: 'crimson',
       icon: 'shield',
-      title: '残血逆转',
-      detail: `仅剩 ${winner.hp} HP 绝地翻盘`,
+      title: 'Lội ngược dòng',
+      detail: `Chỉ còn ${winner.hp} HP · Lội ngược dòng`,
     })
   } else if (winner.answered > 0 && pct !== null) {
     medals.push({
       id: 'accuracy',
       variant: 'emerald',
       icon: 'check',
-      title: `命中率 ${pct}%`,
-      detail: avg ? `Trả lời đúng ${winner.correct}/${winner.answered} · 均速 ${avg}s` : `Trả lời đúng ${winner.correct}/${winner.answered}`,
+      title: `Tỷ lệ đúng ${pct}%`,
+      detail: avg ? `Trả lời đúng ${winner.correct}/${winner.answered} · Trung bình ${avg}s` : `Trả lời đúng ${winner.correct}/${winner.answered}`,
     })
   }
 
@@ -233,8 +233,8 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'comeback',
       variant: 'crimson',
       icon: 'shield',
-      title: '残血逆转',
-      detail: `仅剩 ${winner.hp} HP 绝地翻盘`,
+      title: 'Lội ngược dòng',
+      detail: `Chỉ còn ${winner.hp} HP · Lội ngược dòng`,
     })
   }
 
@@ -243,8 +243,8 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'accuracy',
       variant: 'emerald',
       icon: 'check',
-      title: `命中率 ${pct}%`,
-      detail: avg ? `Trả lời đúng ${winner.correct}/${winner.answered} · 均速 ${avg}s` : `Trả lời đúng ${winner.correct}/${winner.answered}`,
+      title: `Tỷ lệ đúng ${pct}%`,
+      detail: avg ? `Trả lời đúng ${winner.correct}/${winner.answered} · Trung bình ${avg}s` : `Trả lời đúng ${winner.correct}/${winner.answered}`,
     })
   }
 
@@ -253,8 +253,8 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'speed',
       variant: 'cyan',
       icon: 'timer',
-      title: `均速 ${avg}s/题`,
-      detail: `共作答 ${winner.answered} 题`,
+      title: `Trung bình ${avg}s/câu`,
+      detail: `Đã trả lời ${winner.answered} câu`,
     })
   }
 
@@ -268,16 +268,16 @@ export function computeDefeatEncouragement(result: Outcome, aiDifficulty: Diffic
   const diffLabel = AI_PRESETS[aiDifficulty].shortLabel
 
   if (ai.hp > 0 && ai.hp <= Math.round(maxHp * 0.3)) {
-    return `距离击败${diffLabel} AI 仅差 ${ai.hp} HP！复盘Câu sai后马上逆袭`
+    return `Sắp vượt qua ${diffLabel} AI, còn thiếu ${ai.hp} HP! Ôn câu sai rồi thử lại nhé.`
   }
   const correctGap = ai.correct - player.correct
   if (correctGap > 0 && correctGap <= 3) {
-    return `距离击败${diffLabel} AI 仅差 ${correctGap} 题！复盘Câu sai后马上逆袭`
+    return `Sắp vượt qua ${diffLabel} AI, còn thiếu ${correctGap} câu! Ôn câu sai rồi thử lại nhé.`
   }
   if (player.wrong.length > 0) {
-    return `本局记录 ${player.wrong.length} 道Câu sai，复盘巩固后随时绝地反击`
+    return `Trận này có ${player.wrong.length} câu sai. Ôn lại và tiếp tục cố gắng!`
   }
-  return `面对${diffLabel} AI 表现稳健，调整节奏后再战一局！`
+  return `Đối đầu ${diffLabel} AI rất tốt. Hãy luyện thêm và thử lại!`
 }
 
 export function opponentSideOf(result: Outcome): 'P1' | 'P2' {

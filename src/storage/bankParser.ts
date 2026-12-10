@@ -96,7 +96,7 @@ const REQUIRED_FIELDS: readonly ImportField[] = ['question', 'optionA', 'optionB
 const CHOICE_LABELS = ['A', 'B', 'C', 'D'] as const
 
 const HEADER_ALIASES = new Map<string, ImportField>([
-  ['câu hỏi','question'], ['đáp án a','optionA'], ['đáp án b','optionB'], ['đáp án c','optionC'], ['đáp án d','optionD'], ['đáp án đúng','answer'], ['nội dung đọc','speechText'], ['chủ đề','tag'], ['độ khó','difficulty'], ['giải thích','explanation'], ['phiên âm','phonetic'],
+  ['câuhỏi','question'], ['đápána','optionA'], ['đápánb','optionB'], ['đápánc','optionC'], ['đápánd','optionD'], ['đápánđúng','answer'], ['nộidungđọc','speechText'], ['chủđề','tag'], ['độkhó','difficulty'], ['giảithích','explanation'], ['phiênâm','phonetic'],
   ['题目', 'question'],
   ['题干', 'question'],
   ['问题', 'question'],

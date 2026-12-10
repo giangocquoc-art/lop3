@@ -117,6 +117,6 @@ export const BattleStage = memo(function BattleStage({
         return <img key={side} data-side={side} src={spriteUrl(id)} style={style} alt="" />
       })}
     </div>}
-    {renderer === 'fallback' && <span className="renderer-status">静态舞台</span>}
+    {renderer === 'fallback' && <span className="renderer-status">Sân khấu tĩnh</span>}
   </>
 })
