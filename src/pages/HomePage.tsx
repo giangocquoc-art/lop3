@@ -53,6 +53,7 @@ export interface HomePageProps {
   perfMode?: ResolvedPerfMode
   onTogglePerfMode?: () => void
   onStartPractice?: () => void
+  onStartBoss?: () => void
   onStartPvp: () => void
   onStartPve: () => void
   onOpenBankManager: () => void
@@ -68,6 +69,7 @@ export function HomePage({
   perfMode = 'standard',
   onTogglePerfMode,
   onStartPractice,
+  onStartBoss,
   onStartPvp,
   onStartPve,
   onOpenBankManager,
@@ -494,7 +496,7 @@ export function HomePage({
         </div>
       </section>
 
-      <section className="home-modes" aria-label="Chọn chế độ">
+      <section className="home-modes" data-expanded={Boolean(onStartBoss)} aria-label="Chọn chế độ">
         <button type="button" className="mode-card mode-card-pvp" onClick={onStartPvp}>
           <div className="mode-card-left">
             <span className="mode-icon mode-icon-pvp" aria-hidden="true">
@@ -527,6 +529,7 @@ export function HomePage({
           <span className="mode-cta mode-cta-pve">Luyện tập ngay →</span>
         </button>
 
+        {onStartBoss && <button type="button" className="mode-card mode-card-pve" onClick={onStartBoss}><div className="mode-card-left"><span className="mode-icon mode-icon-pve" aria-hidden="true"><ArcadeIcon name="pve-bot" size={26} /></span><div className="mode-card-text"><div className="mode-title-row"><h2>Boss Toán học</h2><span className="mode-badge mode-badge-pve">3 thử thách</span></div><p>Phá khiên · Phản công · Tuyệt chiêu</p></div></div><span className="mode-cta mode-cta-pve">Vượt ải →</span></button>}
         {onStartPractice && <button type="button" className="mode-card mode-card-bank" onClick={onStartPractice}>
           <div className="mode-card-left"><span className="mode-icon mode-icon-bank" aria-hidden="true"><ArcadeIcon name="book-open" size={26} /></span><div className="mode-card-text"><div className="mode-title-row"><h2>Luyện tập tự do</h2><span className="mode-badge mode-badge-bank">Không tính giờ</span></div><p>Chọn chủ đề · Gợi ý · Xem lời giải</p></div></div><span className="mode-cta mode-cta-bank">Bắt đầu →</span>
         </button>}
