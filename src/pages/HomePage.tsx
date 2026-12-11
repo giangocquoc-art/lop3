@@ -54,6 +54,7 @@ export interface HomePageProps {
   onTogglePerfMode?: () => void
   onStartPractice?: () => void
   onStartBoss?: () => void
+  onStartAdventure?: () => void
   onStartPvp: () => void
   onStartPve: () => void
   onOpenBankManager: () => void
@@ -70,6 +71,7 @@ export function HomePage({
   onTogglePerfMode,
   onStartPractice,
   onStartBoss,
+  onStartAdventure,
   onStartPvp,
   onStartPve,
   onOpenBankManager,
@@ -529,6 +531,7 @@ export function HomePage({
           <span className="mode-cta mode-cta-pve">Luyện tập ngay →</span>
         </button>
 
+        {onStartAdventure && <button type="button" className="mode-card mode-card-bank" onClick={onStartAdventure}><div className="mode-card-left"><span className="mode-icon mode-icon-bank" aria-hidden="true"><ArcadeIcon name="trophy" size={26} /></span><div className="mode-card-text"><div className="mode-title-row"><h2>Phiêu lưu Toán học</h2><span className="mode-badge mode-badge-bank">6 vùng đất</span></div><p>15 ải · Thu thập sao · Mở khóa Boss</p></div></div><span className="mode-cta mode-cta-bank">Khám phá →</span></button>}
         {onStartBoss && <button type="button" className="mode-card mode-card-pve" onClick={onStartBoss}><div className="mode-card-left"><span className="mode-icon mode-icon-pve" aria-hidden="true"><ArcadeIcon name="pve-bot" size={26} /></span><div className="mode-card-text"><div className="mode-title-row"><h2>Boss Toán học</h2><span className="mode-badge mode-badge-pve">3 thử thách</span></div><p>Phá khiên · Phản công · Tuyệt chiêu</p></div></div><span className="mode-cta mode-cta-pve">Vượt ải →</span></button>}
         {onStartPractice && <button type="button" className="mode-card mode-card-bank" onClick={onStartPractice}>
           <div className="mode-card-left"><span className="mode-icon mode-icon-bank" aria-hidden="true"><ArcadeIcon name="book-open" size={26} /></span><div className="mode-card-text"><div className="mode-title-row"><h2>Luyện tập tự do</h2><span className="mode-badge mode-badge-bank">Không tính giờ</span></div><p>Chọn chủ đề · Gợi ý · Xem lời giải</p></div></div><span className="mode-cta mode-cta-bank">Bắt đầu →</span>
