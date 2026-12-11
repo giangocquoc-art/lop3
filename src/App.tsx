@@ -30,7 +30,9 @@ const PracticePage = lazy(() => import('./pages/PracticePage').then(m=>({default
 
 const BossPage = lazy(() => import('./pages/BossPage').then(m=>({default:m.BossPage})))
 
-type Page = 'home' | 'lobby' | 'battle' | 'result' | 'practice' | 'boss'
+const AdventurePage = lazy(() => import('./pages/AdventurePage').then(m=>({default:m.AdventurePage})))
+
+type Page = 'home' | 'lobby' | 'battle' | 'result' | 'practice' | 'boss' | 'adventure'
 
 const nextSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!
 
@@ -247,12 +249,15 @@ export function App() {
         onTogglePerfMode={togglePerfMode}
         onStartPractice={() => setPage('practice')}
         onStartBoss={() => setPage('boss')}
+        onStartAdventure={() => setPage('adventure')}
         onStartPvp={() => { setMode('PVP'); setPage('lobby') }}
         onStartPve={() => { setMode('PVE'); setPage('lobby') }}
         onOpenBankManager={() => setBankManagerOpen(true)}
         onPreviewUltSfx={() => { audio.playPreviewClick() }}
       />
     )}
+
+    {page === 'adventure' && <Suspense fallback={null}><AdventurePage onBack={() => setPage('home')} /></Suspense>}
 
     {page === 'boss' && <Suspense fallback={null}><BossPage onBack={() => setPage('home')} /></Suspense>}
 

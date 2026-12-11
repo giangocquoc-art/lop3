@@ -5,3 +5,5 @@ Phase 1: 2,000 distinct questions (1,600 Vietnamese mathematics + 400 bilingual 
 Next: review questions with teachers; classroom-safe battle settings and boss mode; adventure/mastery; local wrong-book; classroom PIN and reporting; accessibility and device testing. Do not count overlapping bank entries as distinct questions.
 
 Phase 2: separate untimed Boss mode, 3 boss profiles with progressive phase/patterns, 6 character skills, 3-hit combo/shield, charged ultimate, answer feedback and wrong-answer review. Original PVP/PVE unchanged. Reuses original character sprites; bespoke art can be added later.
+
+Phase 3: six thematic zones, 12 five-question stages and 3 gated boss stages; 0–3 stars, best results retained, 3 journey milestones, local-only versioned progress, mixed Vietnamese/English topic pools. The free Boss mode remains available separately. No account or cross-device sync; semester mapping remains provisional.
