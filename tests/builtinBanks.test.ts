@@ -23,9 +23,25 @@ test('both sides default to mixed; shuffle preserves answers',()=>{
  expect(ids.size).toBe(MIXED.questions.length)
 })
 
-test('lesson draft has 57 topics and 114 practice sets with unique options and at least four questions',()=>{
- expect(LESSON_BANKS).toHaveLength(114)
- expect(LESSON_GROUPS.flatMap(g=>g.banks)).toHaveLength(114)
+test('lesson draft has 68 topics and 136 practice sets with unique options and at least four questions',()=>{
+ expect(LESSON_BANKS).toHaveLength(136)
+ expect(LESSON_GROUPS.flatMap(g=>g.banks)).toHaveLength(136)
  for(const b of LESSON_BANKS){expect(b.questions.length).toBeGreaterThanOrEqual(4);expect(b.description).toContain('chưa đối chiếu');expect(new Set(b.questions.map(q=>q.stem)).size).toBe(b.questions.length)}
  expect(LESSON_BANKS.reduce((n,b)=>n+b.questions.length,0)).toBeGreaterThan(2000)
+})
+
+test('lesson arithmetic options respect digit and rounding domains, and displayed answers are preserved',()=>{
+ for(const b of LESSON_BANKS)for(const q of b.questions){
+  expect(q.stem).not.toMatch(/undefined|NaN/)
+  expect(q.explanation).not.toMatch(/undefined|NaN/)
+  if(/chữ số hàng/.test(q.stem))expect(q.options.every(x=>/^\\d$/.test(x))).toBe(true)
+  const m=q.stem.match(/Làm tròn .* đến hàng (chục nghìn|nghìn|trăm|chục)/)
+  if(m){const unit={'chục':10,'trăm':100,'nghìn':1000,'chục nghìn':10000}[m[1]!]!;const n=Number(q.stem.match(/Làm tròn (\\d+)/)?.[1]);expect(Number(q.options[q.answer])).toBe(Math.round(n/unit)*unit);expect(q.options.every(x=>Number(x)%unit===0)).toBe(true)}
+  const arithmetic=q.stem.match(/^(\\d+) (\\+|−|×|:) (\\d+) = \\?$/)
+  if(arithmetic){const a=Number(arithmetic[1]),b=Number(arithmetic[3]);const op=arithmetic[2];expect(Number(q.options[q.answer])).toBe(op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b)}
+ }
+})
+test('extra strands and corrected explanations are present',()=>{
+ for(const id of ['ratio-times','remainder-2digit','calendar','possibility','perimeter-polygon','round-1000','data-total'])expect(LESSON_BANKS.some(b=>b.id==='grade3-lesson-'+id+'-1')).toBe(true)
+ for(const b of LESSON_BANKS.filter(b=>b.id.includes('unit-rate')))for(const q of b.questions)expect(q.explanation).toContain(q.options[q.answer])
 })
