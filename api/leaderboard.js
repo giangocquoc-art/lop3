@@ -1,6 +1,6 @@
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob'
 
-const path = 'lop3/leaderboard-v1.json'
+const path = process.env.VERCEL_ENV === 'production' ? 'lop3/leaderboard-v1.json' : 'preview/leaderboard-v1.json'
 
 async function readBoard() {
   const file = await get(path, { access: 'private', useCache: false })
