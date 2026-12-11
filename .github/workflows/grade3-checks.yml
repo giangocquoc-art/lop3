@@ -1,7 +1,7 @@
 name: Grade 3 game checks
 on:
   push:
-    branches: [main]
+    branches: [main, su-viet-lop3, lesson-catalog-preview]
   workflow_dispatch:
 permissions:
   contents: read

@@ -12,7 +12,8 @@ import {
   RULES,
   validDamageTenths,
 } from '../config/tuning'
-import { BUILTIN_BANKS } from '../data/builtinBanks'
+import { LESSON_GROUPS } from '../data/lessonBanks'
+import { BUILTIN_BANKS, GENERAL_BANKS } from '../data/builtinBanks'
 import { CHARACTERS, spriteUrl } from '../data/characters'
 import { CHARACTER_IDS, SIDES } from '../engine/battleTypes'
 import type { BankSnapshot, BattleMode, CharacterId, MatchFormat, Side } from '../engine/battleTypes'
@@ -630,13 +631,14 @@ export function LobbyPage({
                       onChange={(event) => updateSide(side, { bankId: event.currentTarget.value })}
                     >
                       {!bank && <option value=""> (Bộ câu hỏi không khả dụng)</option>}
-                      <optgroup label="4 bộ luyện tập lớp 3">
-                        {BUILTIN_BANKS.map((item) => (
+                      <optgroup label="Tổng hợp và ôn theo học kỳ">
+                        {GENERAL_BANKS.map((item) => (
                           <option key={item.id} value={item.id}>
                             {item.name} ({item.questions.length} câu{item.language === 'en' ? ' · Môn Tiếng Anh' : ''})
                           </option>
                         ))}
                       </optgroup>
+                      {LESSON_GROUPS.map(group=>(<optgroup key={group.category} label={group.category+' · Tiết luyện tham khảo'}>{group.banks.map(item=><option key={item.id} value={item.id}>{item.name} ({item.questions.length} câu)</option>)}</optgroup>))}
                       {categorizedBankGroups.map((group) => (
                         <optgroup key={group.category} label={`${group.category} (${group.banks.length} bộ)`}>
                           {group.banks.map((item) => {
