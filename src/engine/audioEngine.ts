@@ -154,7 +154,8 @@ export function battleClipListFor(fighters: readonly [CharacterId, CharacterId])
   for (const id of fighters) {
     if (!seen.has(id)) {
       seen.add(id)
-      ultClips.push(`ult/${id}`)
+      const clip: AudioClipId = `ult/${id}`
+      if (AUDIO_CLIP_IDS.some(available => available === clip)) ultClips.push(clip)
     }
   }
   return [...CORE_BATTLE_CLIPS, ...ultClips, 'bgm_battle']

@@ -7,7 +7,7 @@ export type Side = typeof SIDES[number]
 export type BySide<T> = Readonly<Record<Side, T>>
 export const otherSide = (side: Side): Side => side === 'P1' ? 'P2' : 'P1'
 
-export const CHARACTER_IDS = ['astra', 'gale', 'ignis', 'aegis', 'zero-x', 'spark'] as const
+export const CHARACTER_IDS = ['astra', 'gale', 'ignis', 'aegis', 'zero-x', 'spark', 'go-kien', 'coc', 'tho-con', 'trung-trac', 'trung-nhi', 'trai-dat', 'va-li-a', 'ong-dung', 'ba-dung', 'ong-duong', 'bac-si', 'bac-ho', 'nhim', 'de-than', 'nam', 'huy-go', 'cu-gia', 'troi', 'bac-nhan'] as const
 export type CharacterId = typeof CHARACTER_IDS[number]
 export type Difficulty = 'easy' | 'normal' | 'hard'
 export type BattleMode = 'PVP' | 'PVE'

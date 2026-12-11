@@ -26,8 +26,7 @@ const AUDIO_VIRTUAL_ID = 'virtual:audio-assets'
 const AUDIO_RESOLVED_ID = '\0' + AUDIO_VIRTUAL_ID
 const WORKER_VIRTUAL_ID = 'virtual:bank-parser-worker'
 const WORKER_RESOLVED_ID = '\0' + WORKER_VIRTUAL_ID
-const CHARACTER_IDS = ['astra', 'gale', 'ignis', 'aegis', 'zero-x', 'spark'] as const
-const POSES = ['idle', 'attack', 'hurt', 'ult'] as const
+const CHARACTER_IDS = ['astra', 'gale', 'ignis', 'aegis', 'zero-x', 'spark', 'go-kien', 'coc', 'tho-con', 'trung-trac', 'trung-nhi', 'trai-dat', 'va-li-a', 'ong-dung', 'ba-dung', 'ong-duong', 'bac-si', 'bac-ho', 'nhim', 'de-than', 'nam', 'huy-go', 'cu-gia', 'troi', 'bac-nhan'] as const
 const AUDIO_ASSET_KEYS = [
   'bgm_battle',
   'bgm_lobby',
@@ -170,9 +169,7 @@ function offlineCharacterAssetsPlugin(isOffline: boolean): Plugin {
       const sprites: Record<string, string> = {}
       for (const charId of CHARACTER_IDS) {
         const base64 = readFileSync(resolve(root, charId, 'idle.webp')).toString('base64')
-        for (const pose of POSES) {
-          sprites[`${charId}/${pose}`] = `data:image/webp;base64,${base64}`
-        }
+        sprites[`${charId}/idle`] = `data:image/webp;base64,${base64}`
       }
       const metricsRaw = readFileSync(resolve(root, 'sprite-metrics.json'), 'utf-8')
       return `export const inlineSprites = ${JSON.stringify(sprites)};\nexport const inlineMetrics = ${metricsRaw};\n`

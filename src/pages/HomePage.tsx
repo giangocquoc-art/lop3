@@ -320,7 +320,7 @@ export function HomePage({
             <span className="hero-line" aria-hidden="true" />
           </div>
 
-          <p className="hero-tagline">Chọn nhân vật Việt Nam · Trả lời đúng để ghi điểm</p>
+          <p className="hero-tagline">Chọn bạn đồng hành · Trả lời đúng để ghi điểm</p>
         </div>
 
         <div className="hero-stage-fighters" aria-label="Sân khấu 6 người bạn đồng hành">
@@ -412,10 +412,10 @@ export function HomePage({
           </div>
         )}
 
-        <div className="hero-roster" role="group" aria-label="Sáu nhân vật trong bài học">
+        <div className="hero-roster" role="group" aria-label="Chọn nhân vật trong phòng chuẩn bị">
           <span className="hero-roster-label">Nhân vật trong bài học</span>
           <span className="hero-roster-names">
-            {HOME_STAGE_FIGHTERS.map((spec) => CHARACTERS[spec.id].name).join(' · ')}
+            {Object.keys(CHARACTERS).length} nhân vật để chọn trong phòng chuẩn bị
           </span>
         </div>
       </section>

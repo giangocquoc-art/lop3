@@ -101,50 +101,6 @@ export function LobbyPage({
     }
   }, [])
 
-  // Prewarm attack sprites asynchronously so switching fighters flashes attack.webp instantaneously
-  useEffect(() => {
-    if (typeof Image === 'undefined') return
-    let cancelled = false
-    const preloaded: HTMLImageElement[] = []
-
-    const warmAttackSprites = () => {
-      if (cancelled) return
-      for (const id of CHARACTER_IDS) {
-        const img = new Image()
-        img.decoding = 'async'
-        img.src = spriteUrl(id, 'attack')
-        preloaded.push(img)
-      }
-    }
-
-    const win = typeof window !== 'undefined'
-      ? (window as Window & {
-        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
-        cancelIdleCallback?: (handle: number) => void
-      })
-      : null
-
-    let idleHandle: number | null = null
-    let timeoutHandle: ReturnType<typeof setTimeout> | null = null
-
-    if (win && typeof win.requestIdleCallback === 'function') {
-      idleHandle = win.requestIdleCallback(warmAttackSprites, { timeout: 600 })
-    } else {
-      timeoutHandle = setTimeout(warmAttackSprites, 160)
-    }
-
-    return () => {
-      cancelled = true
-      if (idleHandle !== null && win && typeof win.cancelIdleCallback === 'function') {
-        win.cancelIdleCallback(idleHandle)
-      }
-      if (timeoutHandle !== null) {
-        clearTimeout(timeoutHandle)
-      }
-      preloaded.length = 0
-    }
-  }, [])
-
   // Click-outside dismissal for custom multiplier popover (allow both P1 & P2 triggers so direct switch has zero flash)
   useEffect(() => {
     if (openPopoverSide === null) return
@@ -582,7 +538,9 @@ export function LobbyPage({
                     <div className="lobby-hero-nameplate" data-side={side}>
                       <div className="lobby-nameplate-left">
                         <span className="lobby-nameplate-bar" aria-hidden="true" />
-                        <strong className="lobby-nameplate-name">{hero.name}</strong>
+                        <select aria-label={`Chọn nhân vật cho ${sideLabel}`} value={pick.characterId} onChange={event => handleSelectFighter(side, event.currentTarget.value as CharacterId)}>
+                          {CHARACTER_IDS.map(id => <option key={id} value={id}>{CHARACTERS[id].name}</option>)}
+                        </select>
                         <span className="lobby-nameplate-title">{hero.title}</span>
                       </div>
                       <span className="lobby-nameplate-ult">
