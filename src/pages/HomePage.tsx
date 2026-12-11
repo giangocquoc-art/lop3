@@ -52,6 +52,7 @@ export interface HomePageProps {
   isFullscreen: boolean
   perfMode?: ResolvedPerfMode
   onTogglePerfMode?: () => void
+  onStartPractice?: () => void
   onStartPvp: () => void
   onStartPve: () => void
   onOpenBankManager: () => void
@@ -66,6 +67,7 @@ export function HomePage({
   isFullscreen,
   perfMode = 'standard',
   onTogglePerfMode,
+  onStartPractice,
   onStartPvp,
   onStartPve,
   onOpenBankManager,
@@ -525,6 +527,9 @@ export function HomePage({
           <span className="mode-cta mode-cta-pve">Luyện tập ngay →</span>
         </button>
 
+        {onStartPractice && <button type="button" className="mode-card mode-card-bank" onClick={onStartPractice}>
+          <div className="mode-card-left"><span className="mode-icon mode-icon-bank" aria-hidden="true"><ArcadeIcon name="book-open" size={26} /></span><div className="mode-card-text"><div className="mode-title-row"><h2>Luyện tập tự do</h2><span className="mode-badge mode-badge-bank">Không tính giờ</span></div><p>Chọn chủ đề · Gợi ý · Xem lời giải</p></div></div><span className="mode-cta mode-cta-bank">Bắt đầu →</span>
+        </button>}
         <button type="button" className="mode-card mode-card-bank" onClick={onOpenBankManager}>
           <div className="mode-card-left">
             <span className="mode-icon mode-icon-bank" aria-hidden="true">

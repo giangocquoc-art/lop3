@@ -26,7 +26,9 @@ const BankManagerModal = lazy(() =>
   import('./components/BankManagerModal').then((m) => ({ default: m.BankManagerModal })),
 )
 
-type Page = 'home' | 'lobby' | 'battle' | 'result'
+const PracticePage = lazy(() => import('./pages/PracticePage').then(m=>({default:m.PracticePage})))
+
+type Page = 'home' | 'lobby' | 'battle' | 'result' | 'practice'
 
 const nextSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!
 
@@ -241,12 +243,15 @@ export function App() {
         isFullscreen={isFullscreen}
         perfMode={perfMode}
         onTogglePerfMode={togglePerfMode}
+        onStartPractice={() => setPage('practice')}
         onStartPvp={() => { setMode('PVP'); setPage('lobby') }}
         onStartPve={() => { setMode('PVE'); setPage('lobby') }}
         onOpenBankManager={() => setBankManagerOpen(true)}
         onPreviewUltSfx={() => { audio.playPreviewClick() }}
       />
     )}
+
+    {page === 'practice' && <Suspense fallback={null}><PracticePage onBack={() => setPage('home')} /></Suspense>}
 
     {page === 'lobby' && (
       <Suspense fallback={null}>

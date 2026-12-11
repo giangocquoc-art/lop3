@@ -26,6 +26,7 @@ export function createDeck(seed: number, side: Side): DeckState {
   const salt = side === 'P1' ? 0x727fbb10 : 0x928fdca7
   return {
     orderRng: seed ^ salt,
+    profileRng: seed ^ 0x61c88647,
     optionRng: seed ^ salt ^ 0x9e3779b9,
     cursor: 0,
     order: [],
@@ -36,12 +37,33 @@ export function createDeck(seed: number, side: Side): DeckState {
 
 export function drawQuestion(deck: DeckState, questions: readonly Question[], matchId: string, side: Side) {
   let { order, orderRng, cursor } = deck
+  let profileRng = deck.profileRng
   if (cursor >= order.length) {
-    const [cycle, next] = shuffled(questions.map((_, i) => i), orderRng)
+    const builtin = questions.every(q => /^grade3-(mixed|hk1|hk2|math)-\d+$/.test(q.id))
+    let [cycle, next] = shuffled(questions.map((_, i) => i), orderRng)
     orderRng = next
+    if (builtin && profileRng !== undefined) {
+      // Shared difficulty/language sequence; each player gets independent question variants.
+      const key = (q: Question) => (q.speechText ? 'en:' : 'vi:') + (q.difficulty ?? 'easy')
+      const queues = new Map<string,number[]>()
+      for(const i of cycle){const k=key(questions[i]!);const queue=queues.get(k)??[];queue.push(i);queues.set(k,queue)}
+      const labels = questions.map(key)
+      const [vi, vRng] = shuffled(labels.filter(k=>k.startsWith('vi:')),profileRng)
+      const [en, eRng] = shuffled(labels.filter(k=>k.startsWith('en:')),vRng)
+      profileRng=eRng
+      const schedule:string[]=[]
+      // Equal spacing: four Vietnamese questions plus one English for the 80/20 mixed bank.
+      let e=0,v=0
+      for(let i=0;i<labels.length;i++){
+        const target=Math.floor((i+1)*en.length/labels.length)
+        schedule.push(e<target?en[e++]!:vi[v++]!)
+      }
+      cycle=schedule.map(k=>queues.get(k)!.pop()!)
+    }
     if (cycle.length > 1 && cycle[0] === deck.lastIndex) {
       const [swapRng, unit] = random(orderRng)
-      const index = 1 + Math.floor(unit * (cycle.length - 1))
+      const candidates = cycle.map((_,i)=>i).slice(1).filter(i=>!builtin || ((questions[cycle[i]!]!.difficulty??'easy')===(questions[cycle[0]!]!.difficulty??'easy') && Boolean(questions[cycle[i]!]!.speechText)===Boolean(questions[cycle[0]!]!.speechText)))
+      const index = candidates.length ? candidates[Math.floor(unit*candidates.length)]! : 0
       ;[cycle[0], cycle[index]] = [cycle[index]!, cycle[0]!]
       orderRng = swapRng
     }
@@ -61,6 +83,6 @@ export function drawQuestion(deck: DeckState, questions: readonly Question[], ma
   }
   return {
     current,
-    deck: { order, orderRng, optionRng, cursor: cursor + 1, lastIndex: index!, drawSeq },
+    deck: { order, orderRng, profileRng, optionRng, cursor: cursor + 1, lastIndex: index!, drawSeq },
   }
 }
