@@ -32,9 +32,9 @@ export const MISTAKE_HEAL_OPTIONS = [0, 50, 65, 80, 100] as const
 // warning to the fairness floor (>= 450ms).
 export const AI_PRESETS = {
   easy: {
-    label: 'Tân thủ · Rookie',
-    shortLabel: 'Tân thủ',
-    tagline: 'Luyện tập · Đọc chậm để có thời gian phản ứng',
+    label: 'Dễ · Chậm rãi',
+    shortLabel: 'Dễ',
+    tagline: 'Máy suy nghĩ lâu hơn để em có thời gian trả lời',
     thinkBaseMs: 5200,
     thinkJitterMs: 1100,
     accuracy: 0.68,
@@ -45,9 +45,9 @@ export const AI_PRESETS = {
     ultHoldMaxMs: 0,
   },
   normal: {
-    label: 'Nâng cao · Challenger',
-    shortLabel: 'Nâng cao',
-    tagline: 'Chiến thuật linh hoạt · Biết phá khiên và kết thúc',
+    label: 'Vừa · Cân bằng',
+    shortLabel: 'Vừa',
+    tagline: 'Máy trả lời với tốc độ vừa phải',
     thinkBaseMs: 3150,
     thinkJitterMs: 800,
     accuracy: 0.8,
@@ -58,9 +58,9 @@ export const AI_PRESETS = {
     ultHoldMaxMs: 1800,
   },
   hard: {
-    label: 'Cao thủ · Master',
-    shortLabel: 'Cao thủ',
-    tagline: 'Thi đấu áp lực · Phá khiên trước khi tung chiêu',
+    label: 'Khó · Nhanh hơn',
+    shortLabel: 'Khó',
+    tagline: 'Máy trả lời nhanh và chính xác hơn',
     thinkBaseMs: 2000,
     thinkJitterMs: 450,
     accuracy: 0.89,

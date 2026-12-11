@@ -8,42 +8,41 @@ export type Pose = typeof POSES[number]
 
 const assets = import.meta.env.BASE_URL + 'assets/characters/'
 export const metricsUrl = assets + 'sprite-metrics.json'
-export const spriteUrl = (id: CharacterId, pose: Pose = 'idle') =>
-  inlineSprites?.[id + '/' + pose] ?? (assets + id + '/' + pose + '.webp')
+export const spriteUrl = (id: CharacterId, _pose: Pose = 'idle') =>
+  inlineSprites?.[id + '/idle'] ?? (assets + id + '/idle.webp')
 
 export interface FighterIdentity {
   name: string
   title: string
   color: string
   accent: string
-  skill: string
-  intro: string
-  quote: string
+  highlight: string
+  fact: string
 }
 
 export const CHARACTERS: Record<CharacterId, FighterIdentity> = {
   'astra': {
-    name: 'Trưng Trắc', title: 'Trưng Vương • Mê Linh', color: '#8b9dff', accent: '#cde1ff',
-    skill: 'Cờ hội Mê Linh', intro: 'Năm 40, Trưng Trắc cùng em là Trưng Nhị phất cờ khởi nghĩa.', quote: 'Cờ hội tung bay!',
+    name: 'Hoàng Diệu', title: 'Nhà yêu nước • Đà Nẵng', color: '#7187c9', accent: '#cbd9ff',
+    highlight: 'Tinh thần trách nhiệm', fact: 'Hoàng Diệu sinh năm 1828 tại làng Xuân Đài, nay thuộc Gò Nổi, Đà Nẵng. Ông nổi tiếng văn tài, sống thanh liêm và kiên quyết bảo vệ thành Hà Nội năm 1882.',
   },
   'gale': {
-    name: 'Trưng Nhị', title: 'Nữ tướng • Mê Linh', color: '#45d9aa', accent: '#c4fff3',
-    skill: 'Vòng khiên đoàn kết', intro: 'Trưng Nhị sát cánh cùng chị trong cuộc khởi nghĩa Hai Bà Trưng.', quote: 'Cùng nhau tiến bước!',
+    name: 'Phan Châu Trinh', title: 'Nhà yêu nước • Đà Nẵng', color: '#48c4b3', accent: '#b9fff0',
+    highlight: 'Phong trào Duy Tân', fact: 'Năm 1904, Phan Châu Trinh cùng Huỳnh Thúc Kháng và Trần Quý Cáp khởi xướng phong trào Duy Tân, chú trọng mở trường và nâng cao dân trí.',
   },
   'ignis': {
-    name: 'Quang Trung', title: 'Hoàng đế • Tây Sơn', color: '#53aaff', accent: '#d7eeff',
-    skill: 'Nhịp trống Tây Sơn', intro: 'Xuân Kỷ Dậu 1789, Quang Trung dẫn quân tiến vào Thăng Long.', quote: 'Nhịp trống vang xa!',
+    name: 'Huỳnh Thúc Kháng', title: 'Nhà yêu nước • Đà Nẵng', color: '#7f9fc8', accent: '#d4e9ff',
+    highlight: 'Học tập và khai mở', fact: 'Huỳnh Thúc Kháng (1876–1947) cùng Phan Châu Trinh và Trần Quý Cáp khởi xướng phong trào Duy Tân ở Quảng Nam.',
   },
   'aegis': {
-    name: 'Ngô Quyền', title: 'Bạch Đằng • Năm 938', color: '#35cbe9', accent: '#bef7ff',
-    skill: 'Sóng Bạch Đằng', intro: 'Năm 938, Ngô Quyền chỉ huy trận thắng trên sông Bạch Đằng.', quote: 'Sóng sông dâng cao!',
+    name: 'Võ Chí Công', title: 'Nhà yêu nước • Đà Nẵng', color: '#42b8d0', accent: '#c5f5ff',
+    highlight: 'Gương mặt trong bài học địa phương', fact: 'Võ Chí Công (1912–2011) được giới thiệu trong tài liệu GDDP lớp 3 về những nhà yêu nước gắn với thành phố Đà Nẵng.',
   },
   'zero-x': {
-    name: 'Nguyễn Trãi', title: 'Nhà văn • Lam Sơn', color: '#98a6ff', accent: '#e2ddff',
-    skill: 'Nét bút Lam Sơn', intro: 'Nguyễn Trãi giúp nghĩa quân Lam Sơn và viết Bình Ngô đại cáo.', quote: 'Nét bút mở trang sử!',
+    name: 'Mã Lương', title: 'Bạn nhỏ yêu hội họa • Tiếng Việt 3', color: '#8d91dc', accent: '#dfe4ff',
+    highlight: 'Nét vẽ sẻ chia', fact: 'Trong bài đọc “Cây bút thần”, Mã Lương dùng cây bút vẽ để giúp những người nghèo trong làng.',
   },
   'spark': {
-    name: 'Chu Văn An', title: 'Nhà giáo • Thời Trần', color: '#65dfc5', accent: '#d8fff4',
-    skill: 'Trang sách mở', intro: 'Thầy Chu Văn An từng dạy học ở Quốc Tử Giám.', quote: 'Mở sách, khám phá điều hay!',
+    name: 'Gà Trống', title: 'Người bạn của muôn loài • Tiếng Việt 3', color: '#8db9d9', accent: '#e1f6ff',
+    highlight: 'Hành trình tìm mặt trời', fact: 'Trong bài đọc “Đi tìm mặt trời”, Gà Trống nhận lời đi tìm mặt trời để đem ánh sáng về cho muôn loài.',
   },
 }

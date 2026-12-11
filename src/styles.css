@@ -52,7 +52,7 @@ dialog { padding: 0; color: inherit; }
   --ink: #f8fafc;
   --muted: #a0aec1;
   --border: #ffffff24;
-  --crimson: #6344ef;
+  --crimson: #4f82df;
   --cyan: #38bdf8;
   --gold: #1eebf1;
   --success: #10b981;
@@ -193,10 +193,15 @@ input { accent-color: var(--crimson); }
 .battle-stage { position: relative; isolation: isolate; overflow: hidden; background: #07090f; }
 .stage-slash, .stage-slash::before, .stage-slash::after { position: absolute;top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
 .stage-slash::before {
-  content: ""; background: linear-gradient(108deg, #20113e, #371b9c 58%, #281355);
+  content: ""; background: linear-gradient(108deg, #0d2537, #153d69 58%, #142d50);
   clip-path: polygon(0 67%, 100% 4%, 100% 55%, 0 100%);
 }
-.stage-slash::after { content: ""; background: #8b73f6ba; clip-path: polygon(0 67%, 100% 4%, 100% 5.7%, 0 68.7%); }
+.stage-slash::after { content: ""; background: #6ca9e8aa; clip-path: polygon(0 67%, 100% 4%, 100% 5.7%, 0 68.7%); }
+.battle-stage::before {
+  content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none;
+  background: url('./assets/dong-son-drum.svg') center / min(48vh, 52vw) no-repeat;
+  opacity: .12;
+}
 .battle-stage::after {
   content: ""; position: absolute;top: 74%; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(transparent, #090b10ec);
@@ -386,7 +391,7 @@ input { accent-color: var(--crimson); }
 }
 .quiz-panel.stunned { border-color: #6344ef; background: #1a1119; }
 .panel-impact { position: absolute;top: 0; right: 0; bottom: 0; left: 0; border-radius: inherit; pointer-events: none; z-index: 1; }
-.panel-impact[data-flash=hit] { --flash-color: #6344ef; }
+.panel-impact[data-flash=correct] { --flash-color: #36d6c5; }
 .panel-impact[data-flash=combo] { --flash-color: var(--fighter); }
 .panel-impact[data-flash=unlock] { --flash-color: #38bdf8; }
 .panel-impact { animation: impact-ring .34s ease-out both; }
@@ -852,9 +857,22 @@ input { accent-color: var(--crimson); }
 .home-page {
   justify-content: space-between;
   background:
-    radial-gradient(ellipse 75% 44% at 50% -4%, rgba(75, 24, 190, 0.28) 0%, rgba(20, 12, 22, 0.42) 44%, #090c14 78%),
+    radial-gradient(ellipse 75% 44% at 50% -4%, rgba(30, 111, 151, 0.27) 0%, rgba(12, 31, 45, 0.42) 44%, #090c14 78%),
     #090c14;
   overflow: hidden;
+}
+.home-page::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(72vw, 78vh);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: .11;
+  background: url('./assets/dong-son-drum.svg') center / contain no-repeat;
 }
 
 .home-topbar {
@@ -867,8 +885,8 @@ input { accent-color: var(--crimson); }
 .home-topbar .district-pill {
   padding: 4px 11px;
   font-size: 11.5px;
-  background: #4726dc26;
-  border-color: #6344ef66;
+  background: #18385866;
+  border-color: #65a6e866;
 }
 .home-topbar .feature-pill {
   padding: 4px 11px;
@@ -891,14 +909,14 @@ input { accent-color: var(--crimson); }
 .home-slash::before {
   content: "";
   position: absolute;top: 0; right: 0; bottom: 0; left: 0;
-  background: linear-gradient(108deg, #1c0b32 0%, #39198f 50%, #230e44 100%);
+  background: linear-gradient(108deg, #10283c 0%, #174b73 50%, #122d49 100%);
   clip-path: polygon(0 54%, 100% 16%, 100% 48%, 0 74%);
   opacity: 0.78;
 }
 .home-slash::after {
   content: "";
   position: absolute;top: 0; right: 0; bottom: 0; left: 0;
-  background: linear-gradient(90deg, #8b73f688, #b7a8f9dd 48%, #8b73f688);
+  background: linear-gradient(90deg, #64a5d888, #b5e9f2dd 48%, #64a5d888);
   clip-path: polygon(0 54%, 100% 16%, 100% 16.65%, 0 54.65%);
 }
 .home-slash-shimmer {
@@ -1849,6 +1867,11 @@ input { accent-color: var(--crimson); }
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+}
+.lobby-backdrop::after {
+  content: ""; position: absolute; inset: 5% 20%;
+  background: url('./assets/dong-son-drum.svg') center / min(58vh, 48vw) no-repeat;
+  opacity: .11;
 }
 .lobby-backdrop-slash {
   position: absolute;

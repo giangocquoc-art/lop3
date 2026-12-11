@@ -8,7 +8,7 @@ import { CHARACTERS, POSES, spriteUrl } from '../data/characters'
 import type { Pose } from '../data/characters'
 import { getIntroBeat } from '../engine/battleEngine'
 import { SIDES, otherSide } from '../engine/battleTypes'
-import type { BattleEvent, BattleState, CharacterId, HitKind, Side } from '../engine/battleTypes'
+import type { BattleEvent, BattleState, CharacterId, ProgressKind, Side } from '../engine/battleTypes'
 import { spriteLayout, stageGeometry } from './spriteLayout'
 import type { SpriteMetrics } from './spriteLayout'
 import { drawBursts } from './vfxEffects'
@@ -16,7 +16,7 @@ import type { Burst } from './vfxEffects'
 
 type Action = { pose: 'attack' | 'hurt'; start: number; tuning: Tuning }
 type Impact = {
-  event: Extract<BattleEvent, { type: 'HIT' }>
+  event: Extract<BattleEvent, { type: 'PROGRESS' }>
   id: CharacterId
   at: number
 }
@@ -213,12 +213,6 @@ export function getWhiteFlashSprite(key: string, img: HTMLImageElement): HTMLCan
   return off
 }
 
-function effects(kind: HitKind, tuning: Tuning) {
-  if (kind === 'ULT') return { stop: tuning.hitstopUltMs, shake: tuning.shakeUlt }
-  if (kind === 'TRIPLE') return { stop: tuning.hitstopTripleMs, shake: tuning.shakeTriple }
-  return { stop: tuning.hitstopNormalMs, shake: tuning.shakeNormal }
-}
-
 export interface CanvasStageHandle {
   draw: (now: number, state: BattleState) => void
   events: (batch: readonly BattleEvent[], state: BattleState) => void
@@ -374,13 +368,9 @@ export async function openCanvasStage(
     }
     for (let i = 0; i < batch.length; i++) {
       const event = batch[i]!
-      if (event.type === 'ANSWER') {
-        actors[event.side].action = { pose: event.correct ? 'attack' : 'hurt', start: motionTime, tuning: event.tuning }
-      }
-      if (event.type === 'HIT') {
+      if (event.type === 'PROGRESS') {
         const id = event.characterId
-        const delay = event.kind === 'ULT' ? 0 : Math.max(STAGE.impactMs, event.tuning.windupMs)
-        impacts.push({ event, id, at: time + delay })
+        impacts.push({ event, id, at: time })
       }
       if (event.type === 'SHIELD_REFORGED') {
         const x = baseX(event.side)
@@ -398,19 +388,15 @@ export async function openCanvasStage(
   }
 
   function triggerImpact({ event, id }: Impact) {
-    const { target, attacker, kind, tuning } = event
-    const { stop, shake } = effects(kind, tuning)
-    freezeUntil = Math.max(freezeUntil, time + stop)
-    actors[target].action = { pose: 'hurt', start: motionTime, tuning }
-    actors[target].flashUntil = time + tuning.flashMs
-    shakes.push({ from: time, until: time + tuning.shakeMs, side: target, strength: shake })
+    const { side, kind, pointsAdded } = event
+    const x = baseX(side)
     bursts.push({
       id,
       kind,
       start: time,
-      from: baseX(attacker),
-      target: baseX(target),
-      shield: event.shieldBroken,
+      from: x,
+      target: x,
+      shield: false,
       seed: event.eventSeq,
     })
 
@@ -418,7 +404,7 @@ export async function openCanvasStage(
     let oldest = popups[0]!
     for (let i = 0; i < popups.length; i++) {
       const entry = popups[i]!
-      if (entry.side === target && time - entry.start < STAGE.damageLabelMs) {
+      if (entry.side === side && time - entry.start < STAGE.damageLabelMs) {
         chosen = entry
         break
       }
@@ -426,13 +412,11 @@ export async function openCanvasStage(
     }
     const popup = chosen ?? oldest
     popup.start = time
-    popup.side = target
-    popup.fill = kind === 'NORMAL' ? '#def7fd' : '#50f4ee'
-    const tag = kind === 'TRIPLE' ? 'TRIPLE' : kind === 'ULT' ? 'Tuyệt chiêu' : ''
-    const shield = event.shieldBroken && kind !== 'ULT' ? 'Chắn đòn −70%' : ''
-    popup.text = '−' + event.hpLost
-    popup.detail = tag && shield ? `${tag} · ${shield}` : tag || shield
-    popup.detailFill = shield ? '#7dd3fc' : '#50f4ee'
+    popup.side = side
+    popup.fill = kind === 'BOOST' ? '#b7f7ff' : '#d9fbff'
+    popup.text = '+' + pointsAdded
+    popup.detail = kind === 'BOOST' ? 'BỨT TỐC' : kind === 'STREAK' ? 'CHUỖI ĐÚNG' : 'TIẾN BƯỚC'
+    popup.detailFill = '#a8f4ee'
   }
 
   function isActionActive(actor: ActorState, tuning: Tuning): boolean {
@@ -494,7 +478,7 @@ export async function openCanvasStage(
     const direction = facing(side)
     const { phase, tuning } = state
     const active = phase.kind === 'PAUSED' ? phase.resume : phase
-    const ko = state.fighters[side].hp === 0
+    const ko = false
     const cast = active.kind === 'ULT_CUTSCENE' && active.cast.side === side ? active.cast : null
     const id = cast?.characterId ?? state.config.fighters[side].characterId
     ensureCharacterLoaded(id)
@@ -508,16 +492,11 @@ export async function openCanvasStage(
     const poseDuration = windup + settings.poseHoldMs
     const recovery = clamp((age - poseDuration) / settings.recoveryMs)
     let pose: Pose = age < windup ? 'idle' : age < poseDuration ? action!.pose : 'idle'
-    const blow = action?.pose === 'attack'
-    const drive = age < windup
-      ? -Math.sin(clamp(age / Math.max(1, windup)) * Math.PI / 2) * 0.18
-      : age < poseDuration
-        ? easeOut((age - windup) / 82)
-        : Math.cos(recovery * Math.PI * 2) * (1 - recovery) ** 2
-    let offset = age < poseDuration + settings.recoveryMs
-      ? direction * drive * width * (blow ? settings.lungeRatio : -0.045) * motion
-      : 0
-    let tilt = !blow && age < poseDuration + settings.recoveryMs ? -direction * 0.12 * drive * motion : 0
+    const drive = age < poseDuration
+      ? easeOut((age - windup) / 120)
+      : Math.cos(recovery * Math.PI * 2) * (1 - recovery) ** 2
+    let offset = 0
+    let tilt = 0
     let squashX = 1
     let squashY = 1
     if (age < windup) {
@@ -528,34 +507,12 @@ export async function openCanvasStage(
       squashY += Math.sin(motionTime * (Math.PI * 2) / tuning.breathMs + direction) * tuning.breathAmount * motion
     }
     const introRatio = active.kind === 'INTRO' && active.duration > 0 ? clamp(active.elapsed / active.duration) : 1
-    const introDashing = active.kind === 'INTRO' && active.duration > 0 && introRatio < 0.42
-    const introDashProgress = introDashing ? clamp(introRatio / 0.42) : 1
     if (active.kind === 'INTRO' && active.duration > 0) {
-      if (introRatio < 0.42) {
-        const dashEase = 1 - (1 - introDashProgress) ** 3.2
-        offset -= direction * width * 0.36 * (1 - dashEase) * motion
-        tilt += direction * 0.085 * (1 - introDashProgress) * motion
-      } else if (introRatio < 0.56) {
-        const landProgress = clamp((introRatio - 0.42) / 0.14)
-        const bounce = Math.sin(landProgress * Math.PI * 2) * (1 - landProgress)
-        squashX = 1 + 0.11 * bounce * motion
-        squashY = 1 - 0.12 * bounce * motion
-      }
+      const welcome = Math.sin(introRatio * Math.PI) * motion
+      squashX = 1 + 0.025 * welcome
+      squashY = 1 - 0.025 * welcome
     }
-    if (cast) {
-      pose = 'ult'
-      offset = direction * Math.sin(ultProgress * Math.PI / 2) * width * 0.17 * motion
-    }
-    if (ko) {
-      pose = 'hurt'
-      const fall = phase.kind === 'KO_SLOWMO'
-        ? easeOut(phase.elapsed / phase.duration)
-        : phase.kind === 'ROUND_OVER'
-          ? easeOut(phase.elapsed / Math.max(1, phase.duration * 0.55))
-          : 1
-      offset = -direction * width * 0.11 * fall * motion
-      tilt = -direction * fallAngle * fall * motion
-    }
+    if (cast) pose = 'ult'
 
     const key = spriteKey(id, pose)
     const img = spriteCache.get(key)
@@ -568,7 +525,7 @@ export async function openCanvasStage(
       actorScale,
     )
     const x = width * baseX(side) + offset
-    const y = floor - (cast ? Math.sin(ultProgress * Math.PI) * castLift * motion : 0)
+    const y = floor - (cast ? Math.sin(ultProgress * Math.PI) * castLift * 0.22 * motion : 0)
     fighter.lastX = x
     if (!img) return
 
@@ -577,20 +534,17 @@ export async function openCanvasStage(
     const [ax, ay] = layout.anchor
 
     // 3-layer themed afterimages (pre-tinted offscreen canvas cached across matches)
-    const showGhosts = !ko && (cast || introDashing || (blow && age >= windup && age < poseDuration)) && !reducedMotion.matches
+    const showGhosts = false
     if (showGhosts) {
       const color = CHARACTERS[id].color
       const tinted = getTintedSprite(key, img, color)
-      const trailStep = introDashing ? STAGE.trailSpacing * 1.4 : STAGE.trailSpacing
       const fadeFactor = cast
         ? 1
-        : introDashing
-          ? Math.max(0.1, 1 - introDashProgress * 0.88)
-          : 1 - clamp((age - windup) / settings.poseHoldMs)
+        : 1 - clamp((age - windup) / settings.poseHoldMs)
       for (let index = STAGE.afterimages - 1; index >= 0; index--) {
         const ghostAlpha = settings.afterimageAlpha * (1 - index / (STAGE.afterimages + 1)) * fadeFactor
         if (ghostAlpha <= 0.005) continue
-        const gx = x - direction * (index + 1) * trailStep * actorScale
+        const gx = x - direction * (index + 1) * STAGE.trailSpacing * actorScale
         const gy = y + index * 2 * actorScale
         drawSpriteTransformed(context, tinted, gx, gy, ax, ay, sx, sy, tilt, ghostAlpha)
       }
@@ -655,10 +609,6 @@ export async function openCanvasStage(
     const geometry = stageGeometry(width, height)
     const { scale, actorScale, floor } = geometry
     const active = isPaused ? state.phase.resume : state.phase
-    if (getIntroBeat(state)?.isFight && fightShakeRoundKey !== roundKey) {
-      fightShakeRoundKey = roundKey
-      shakes.push({ from: time, until: time + 210, side: 'P1', strength: 4.5 })
-    }
     const cast = active.kind === 'ULT_CUTSCENE' ? active.cast : null
     const progress = active.kind === 'ULT_CUTSCENE' ? active.elapsed / active.cast.duration : 0
     const zoom = 1 + ((cast?.zoom ?? 1) - 1) * Math.sin(progress * Math.PI * 0.92) * motion

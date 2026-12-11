@@ -22,9 +22,9 @@ export interface LobbyAiPill {
 }
 
 export const LOBBY_AI_PILLS: readonly LobbyAiPill[] = [
-  { id: 'easy', label: 'Tân thủ · Ổn định' },
-  { id: 'normal', label: 'Nâng cao · Cân bằng' },
-  { id: 'hard', label: 'Cao thủ · Áp lực cao' },
+  { id: 'easy', label: 'Dễ · Chậm rãi' },
+  { id: 'normal', label: 'Vừa · Cân bằng' },
+  { id: 'hard', label: 'Khó · Nhanh hơn' },
 ] as const
 
 export interface MultiplierPreset {
@@ -208,7 +208,7 @@ export function analyzeCustomRules(
     items.push(`Thời gian mỗi câu ${rules.questionMs === null ? 'Tắt' : `${rules.questionMs / 1000} giây`}`)
   }
   if (rules.mistakeHeal !== defaults.mistakeHeal) {
-    items.push(`Hồi máu khi đối thủ sai ${rules.mistakeHeal === 0 ? 'Tắt' : `+${rules.mistakeHeal} máu`}`)
+    items.push('Câu sai hiện đáp án đúng')
   }
 
   if (audio.bgm !== DEFAULT_LOBBY_AUDIO.bgm) items.push(`Nhạc nền ${audio.bgm ? 'Bật' : 'Tắt'}`)

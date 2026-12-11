@@ -145,7 +145,7 @@ export function defaultPreferences(): Preferences {
       },
     },
     rules: defaultRules(),
-    aiDifficulty: 'normal',
+    aiDifficulty: 'easy',
     audio: { bgm: true, sfx: true, voice: true, en: true, autoRead: false },
     perfMode: 'auto',
   }

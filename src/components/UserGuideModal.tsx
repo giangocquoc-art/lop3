@@ -57,18 +57,18 @@ const GUIDE_SECTIONS: readonly GuideSectionDef[] = [
   {
     id: 'lobby',
     num: '03',
-    navLabel: 'Phòng chuẩn bị: nhân vật và luật chơi',
+    navLabel: 'Phòng chuẩn bị',
     icon: 'shield',
-    title: '03. Chọn nhân vật, câu hỏi và luật đấu',
-    desc: 'Vào phòng chơi cùng bạn hoặc chơi với máy để chọn nhân vật. Bấm Về trang chủ để quay lại.',
+    title: '03. Chọn nhân vật và câu hỏi',
+    desc: 'Chọn nhân vật, môn học và độ khó. Bấm Về trang chủ để quay lại.',
   },
   {
     id: 'battle',
     num: '04',
-    navLabel: 'Luật đấu và điều khiển',
+    navLabel: 'Cách chơi',
     icon: 'pvp-swords',
-    title: '04. Luật đấu, thao tác và ôn câu sai',
-    desc: 'Câu hỏi xáo ngẫu nhiên. Đúng thì ra đòn, sai thì tạm khóa. Đủ năng lượng để tung chiêu. Hỗ trợ bàn phím và cảm ứng.',
+    title: '04. Cách ghi điểm và ôn câu sai',
+    desc: 'Trả lời đúng để tiến bước; câu chưa đúng sẽ hiện đáp án. Sau đó em có thể ôn lại.',
   },
   {
     id: 'pve-ai',
@@ -114,12 +114,10 @@ const GUIDE_FIGHTER_IDS: readonly CharacterId[] = [
 ]
 
 const RULE_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [
-  ['Thể thức', 'Một hiệp / Thắng 2 trong 3 hiệp', 'Một hiệp', 'Chọn một hiệp khi giờ học ngắn; chọn ba hiệp khi có thêm thời gian'],
-  ['Máu ban đầu', '600 / 800 / 1000 / 1500', '1000', 'Chọn 600 để chơi nhanh; 1500 để luyện nhiều câu'],
-  ['Thời lượng mỗi trận', '60 / 90 / 120 giây / Không giới hạn', '90 giây', 'Thi đấu trên lớp: 60–90 giây; luyện tập: không giới hạn'],
-  ['Thời gian mỗi câu', 'Tắt / 15 / 20 giây', 'Tắt', 'Nếu bật, hết thời gian sẽ bỏ qua câu và ngắt chuỗi trả lời đúng'],
-  ['Hồi máu khi đối phương sai', 'Tắt (0) / +50 / +65 / +80 / +100 máu', '+65 máu', 'Khuyến khích học sinh suy nghĩ kỹ trước khi chọn'],
-  ['Độ khó đối thủ máy', 'Tân thủ / Nâng cao / Cao thủ', 'Nâng cao', 'Chọn một trong ba mức ở phía đối thủ máy'],
+  ['Mốc điểm', '600 / 800 / 1000 / 1500 điểm', '1000 điểm', 'Chọn mốc phù hợp với thời gian học'],
+  ['Thời lượng', '60 / 90 / 120 giây / Không giới hạn', '90 giây', 'Có thể chơi nhanh hoặc luyện tập lâu hơn'],
+  ['Thời gian mỗi câu', 'Tắt / 15 / 20 giây', 'Tắt', 'Khi hết giờ, trò chơi chuyển sang câu tiếp theo'],
+  ['Độ khó máy', 'Dễ / Vừa / Khó', 'Vừa', 'Chọn mức phù hợp với người chơi'],
 ]
 
 const DIFFICULTY_ROWS: ReadonlyArray<readonly [AiDifficulty, string, string, string]> = [
@@ -133,13 +131,13 @@ const DIFFICULTY_ROWS: ReadonlyArray<readonly [AiDifficulty, string, string, str
     'normal',
     'Mức mặc định, linh hoạt theo tốc độ của người chơi',
     'Khoảng 2.6–4.2 giây',
-    'Cảnh báo 0.75–1.3 giây; máy có thể chờ phá khiên trước khi tung chiêu (tối đa 1.8 giây)',
+    'Máy trả lời với tốc độ vừa phải',
   ],
   [
     'hard',
     'Thử thách tốc độ cao dành cho người chơi đã thành thạo',
     'Khoảng 1.8–2.8 giây',
-    'Có thể chờ phá khiên (tối đa 3.2 giây); luôn có cảnh báo ít nhất 450 ms trước tuyệt chiêu',
+    'Máy trả lời nhanh hơn và chính xác hơn',
   ],
 ]
 
@@ -213,7 +211,7 @@ export async function copyGuideText(text: string): Promise<boolean> {
 function aiStyleLabel(id: CharacterId): string {
   const profile = AI_CHARACTER_PROFILES[id]
   if (profile.ultFactor < 0.93) return 'Tung chiêu quyết đoán'
-  if (profile.speedFactor < 1) return 'Nối đòn nhanh'
+  if (profile.speedFactor < 1) return 'Máy trả lời nhanh'
   if (profile.accuracyDelta > 0) return 'Bình tĩnh và chính xác'
   return 'Chiến thuật cân bằng'
 }
@@ -499,18 +497,18 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 </article>
                 <article className="guide-step">
                 <span className="guide-step-num">BƯỚC 2</span>
-                  <strong>Chọn nhân vật, bộ đề và hệ số sát thương</strong>
-                  <p>Hai bên chọn bộ đề độc lập, có thể điều chỉnh sát thương từ 0.5x–2.0x để cân bằng và chỉnh luật chơi theo nhu cầu.</p>
+                  <strong>Chọn nhân vật và bộ câu hỏi</strong>
+                  <p>Chọn nhân vật em yêu thích và môn muốn ôn. Có bộ câu hỏi từ bài học địa phương Đà Nẵng và Tiếng Việt 3.</p>
                 </article>
                 <article className="guide-step">
                 <span className="guide-step-num">BƯỚC 3</span>
-                  <strong>Trả lời đúng để tích năng lượng và tung chiêu</strong>
-                  <p>Dùng bàn phím hoặc màn hình cảm ứng. Trả lời đúng để tấn công và tích năng lượng; đủ 4 ô có thể tung tuyệt chiêu. Sau trận, xem lại các câu sai.</p>
+                  <strong>Trả lời câu hỏi để ghi điểm</strong>
+                  <p>Chạm vào đáp án hoặc dùng phím A, S, D, F. Đáp án đúng giúp em tiến gần đích; câu sai sẽ hiện đáp án để em học tiếp.</p>
                 </article>
               </div>
 
               <div className="guide-callout guide-callout-tip">
-                <strong>Mẹo khi chơi trên màn hình lớp học:</strong> Bấm <code>F11</code> hoặc nút <strong>Toàn màn hình</strong>. Trò chơi tự điều chỉnh hiệu ứng phù hợp với thiết bị.
+                <strong>Mẹo khi chơi trên màn hình lớp học:</strong> Chọn nhân vật, chọn bộ câu hỏi rồi bắt đầu. Trò chơi tự điều chỉnh theo thiết bị.
               </div>
             </section>
 
@@ -559,8 +557,8 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                     </tr>
                     <tr>
                       <td><strong>Sân khấu 6 nhân vật</strong></td>
-                      <td>Di chuột để xem tư thế tấn công; bấm nhân vật để xem tuyệt chiêu và âm thanh.</td>
-                      <td>Trên màn hình cảm ứng, nhân vật tự trở về tư thế ban đầu.</td>
+                      <td>Chạm vào nhân vật để xem nét nổi bật và thông tin bài học.</td>
+                      <td>Nhân vật đứng cạnh vòng trống đồng trên sân khấu.</td>
                     </tr>
                     <tr>
                       <td><strong>Hai cách chơi</strong></td>
@@ -599,18 +597,18 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                         <span className="guide-fighter-title">{fighter.title}</span>
                       </div>
                       <div className="guide-fighter-meta">
-                        Tuyệt chiêu: <strong>{fighter.skill}</strong> ｜ Cách máy thi đấu: <strong>{aiStyleLabel(id)}</strong>
+                        Nét nổi bật: <strong>{fighter.highlight}</strong> ｜ Cách máy chơi: <strong>{aiStyleLabel(id)}</strong>
                       </div>
-                      <p className="guide-fighter-quote">“{fighter.quote}”</p>
+                      <p className="guide-fighter-quote">{fighter.fact}</p>
                     </article>
                   )
                 })}
               </div>
 
-              <h3>Thi đấu công bằng: bộ đề và hệ số sát thương</h3>
+              <h3>Chọn bộ câu hỏi</h3>
               <ul className="guide-list">
                 <li><strong>Chọn bộ đề riêng</strong>: hai người chơi có thể chọn các bộ đề khác nhau. Khi chơi với máy, bạn cũng có thể chọn bộ đề cho mỗi bên. Mặc định trò chơi dùng Kết nối tri thức · Tổng hợp; có thể chọn đề riêng theo học kỳ.</li>
-                <li><strong>Cân bằng sát thương</strong>: chọn <strong>1.0x mặc định</strong> cho hai học sinh cùng trình độ, hoặc chọn <strong>Tùy chỉnh</strong> (từ <strong>0.5x – 2.0x</strong>, mỗi bước 0.1x) rồi bấm <strong>Hoàn tất</strong>. Giáo viên có thể điều chỉnh khi cần hỗ trợ học sinh.</li>
+                <li><strong>Điểm mỗi lượt</strong> có thể giữ ở mức mặc định; giáo viên có thể chỉnh mức này khi cần hỗ trợ học sinh.</li>
               </ul>
 
               <h3>Tóm tắt và thiết lập luật chơi</h3>
@@ -651,7 +649,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                     <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd>
                   </div>
                   <div className="guide-key-row">
-                    <span className="guide-key-label">Tung tuyệt chiêu khi đủ năng lượng: </span>
+                    <span className="guide-key-label">Bứt tốc khi đủ sao: </span>
                     <kbd className="guide-ult-key">W</kbd>
                     <span className="guide-key-label">(phím dự phòng <kbd>Q</kbd>)</span>
                   </div>
@@ -663,53 +661,51 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                     <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd>
                   </div>
                   <div className="guide-key-row">
-                    <span className="guide-key-label">Tung tuyệt chiêu khi đủ năng lượng: </span>
+                    <span className="guide-key-label">Bứt tốc khi đủ sao: </span>
                     <kbd className="guide-ult-key">I</kbd>
                     <span className="guide-key-label">(phím dự phòng <kbd>U</kbd>)</span>
                   </div>
                 </article>
               </div>
               <div className="guide-callout guide-callout-tip">
-                <strong>Chơi trên màn hình cảm ứng:</strong> Hai bạn bấm một trong 4 đáp án ở nửa màn hình của mình. Hỗ trợ <strong>chạm đồng thời</strong>. Khi đủ năng lượng, bấm quả cầu tuyệt chiêu trên sân khấu. Bấm <code>Esc</code> hoặc <strong>Ⅱ Tạm dừng</strong> để dừng, về phòng chuẩn bị hoặc trang chủ.
+                <strong>Chơi trên màn hình cảm ứng:</strong> Chạm vào một trong bốn đáp án. Khi đủ sao, chạm nút <strong>Bứt tốc</strong>. Bấm <code>Esc</code> hoặc <strong>Ⅱ Tạm dừng</strong> để tạm dừng.
               </div>
 
-              <h3>Luật và thông số chiến đấu</h3>
+              <h3>Cách ghi điểm</h3>
               <div className="guide-grid-2">
                 <article className="guide-card">
-                  <h4>Đòn thường, liên chiêu và đòn mạnh</h4>
+                  <h4>Tiến bước</h4>
                   <ul className="guide-list">
-                    <li>Sát thương cơ bản <strong>70 máu</strong> (theo hệ số riêng từng bên).</li>
-                    <li>Trả lời đúng liên tiếp giúp liên chiêu mạnh hơn: <strong>100% → 110% → 125%</strong>.</li>
-                    <li>Trả lời đúng liên tiếp 3 câu sẽ kích hoạt đòn mạnh thêm <strong>45 máu</strong> và hiệu ứng rung.</li>
+                    <li>Mỗi câu đúng giúp em nhận thêm điểm kiến thức.</li>
+                    <li>Trả lời đúng liên tiếp giúp em nhận thêm điểm thưởng.</li>
+                    <li>Chạm mốc điểm trước sẽ về đích.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
-                  <h4>Khiên và phá khiên</h4>
+                  <h4>Chuỗi câu đúng</h4>
                   <ul className="guide-list">
-                    <li>Hai bên bắt đầu với <strong>1 khiên năng lượng</strong>, giảm <strong>70% sát thương</strong> của đòn tiếp theo rồi vỡ.</li>
-                    <li>Trả lời đúng liên tiếp <strong>4 câu</strong> để tự tạo lại khiên.</li>
-                    <li>Mẹo: dùng đòn thường phá khiên đối phương trước khi tung tuyệt chiêu.</li>
+                    <li>Mỗi câu đúng liên tiếp sẽ nối dài chuỗi của em.</li>
+                    <li>Trả lời sai thì chuỗi bắt đầu lại.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
-                  <h4>Tuyệt chiêu và thời gian 5 giây</h4>
+                  <h4>Bứt tốc</h4>
                   <ul className="guide-list">
-                    <li>Mỗi câu đúng tích <strong>1 ô năng lượng</strong>; đủ <strong>4 ô</strong> mở tuyệt chiêu (sát thương cơ bản <strong>190 máu</strong>).</li>
-                    <li>Khi đủ năng lượng, bạn có <strong>5 giây để tung chiêu</strong>; 1.5 giây cuối có cảnh báo đỏ. Hết giờ, năng lượng trở về 0.</li>
+                    <li>Trả lời đúng liên tiếp để tích sao.</li>
+                    <li>Đủ sao, chạm nút <strong>Bứt tốc</strong> để nhận thêm điểm.</li>
                   </ul>
                 </article>
                 <article className="guide-card">
-                  <h4>Khi trả lời sai, đọc tiếng Anh và điều chỉnh</h4>
+                  <h4>Học từ câu chưa đúng</h4>
                   <ul className="guide-list">
-                    <li>Khi trả lời sai, trò chơi hiện đáp án đúng và <strong>tạm khóa trả lời</strong> (1,5 → 2 → tối đa 3 giây). Đối phương được hồi máu theo cài đặt (mặc định +65).</li>
-                    <li>Với câu tiếng Anh, bấm <strong>Đọc tiếng Anh</strong> để nghe bằng giọng có sẵn trên thiết bị.</li>
-                    <li>Nút <strong>Chỉnh thông số</strong> ở phía trên cho phép điều chỉnh âm thanh, hiệu ứng hoặc chơi lại.</li>
+                    <li>Khi trả lời chưa đúng, đáp án đúng được đánh dấu để em xem lại.</li>
+                    <li>Sau phần chơi, em có thể ôn tập những câu đã trả lời chưa đúng.</li>
                   </ul>
                 </article>
               </div>
 
               <h3>Kết quả và ôn tập câu sai</h3>
-              <p>Trận kết thúc khi một bên hết máu hoặc hết giờ (thể thức thắng 2 trong 3 hiệp sẽ tự cộng số hiệp thắng). Sau phần vinh danh, trang kết quả hiển thị tỷ lệ trả lời đúng, chuỗi trả lời đúng dài nhất, số lần tung chiêu và <strong>danh sách câu sai</strong> cùng đáp án đúng. Bấm <strong>Sao chép câu sai</strong> để gửi cho giáo viên hoặc phụ huynh.</p>
+              <p>Trò chơi kết thúc khi một bạn về đích hoặc hết giờ. Sau đó, em có thể xem điểm, số câu đúng, tỷ lệ đúng và <strong>các câu cần ôn lại</strong>.</p>
             </section>
 
             {/* 05 PVE AI */}
@@ -741,12 +737,9 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
 
               <h3>Năm trạng thái của đối thủ máy</h3>
               <div className="guide-mood-grid">
-                <article className="guide-card"><h4>Máy đang suy nghĩ <span className="guide-tag guide-tag-cyan">Bình thường</span></h4><p>Máy cân nhắc câu hỏi theo độ dài và độ khó, có thể trả lời nhanh hoặc chậm tùy câu.</p></article>
-                <article className="guide-card guide-card-gold"><h4>Máy đang nối đòn <span className="guide-tag guide-tag-gold">Trả lời đúng liên tiếp</span></h4><p>Máy trả lời nhanh và ổn định hơn. Bạn hãy bình tĩnh suy nghĩ.</p></article>
-                <article className="guide-card guide-card-red"><h4>Máy đang phản công <span className="guide-tag guide-tag-red">Ít máu / gần hết giờ</span></h4><p>Khi còn ≤ 35% máu, bị dẫn xa hoặc còn ≤ 15 giây, máy tập trung phản công.</p></article>
-                <article className="guide-card guide-card-emerald"><h4>Máy đang tích lực phá khiên <span className="guide-tag guide-tag-emerald">Chiến thuật</span></h4><p>Máy đã có 4 ô năng lượng và đang tìm cách phá khiên của bạn trước khi tung chiêu.</p></article>
-                <article className="guide-card"><h4>Máy đang điều chỉnh nhịp <span className="guide-tag guide-tag-cyan">Hồi phục</span></h4><p>Sau khi bị choáng hoặc trúng tuyệt chiêu, máy chậm lại trong thời gian ngắn.</p></article>
-                <article className="guide-card"><h4>Đảm bảo công bằng <span className="guide-tag guide-tag-gold">Giới hạn</span></h4><p>Máy suy nghĩ ít nhất <strong>1.35 giây</strong> cho mỗi câu và luôn báo trước khi sắp tung tuyệt chiêu.</p></article>
+                <article className="guide-card"><h4>Máy đang suy nghĩ <span className="guide-tag guide-tag-cyan">Độ khó đã chọn</span></h4><p>Máy trả lời câu hỏi theo mức dễ, vừa hoặc khó.</p></article>
+                <article className="guide-card guide-card-gold"><h4>Chuỗi câu đúng <span className="guide-tag guide-tag-gold">Điểm thưởng</span></h4><p>Máy cũng nhận điểm khi trả lời đúng. Hãy tập trung vào câu hỏi của mình.</p></article>
+                <article className="guide-card guide-card-emerald"><h4>Câu chưa đúng <span className="guide-tag guide-tag-emerald">Học tiếp</span></h4><p>Đáp án đúng hiện ra để em ghi nhớ rồi tiếp tục.</p></article>
               </div>
             </section>
 

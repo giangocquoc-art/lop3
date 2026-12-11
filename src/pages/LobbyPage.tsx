@@ -6,13 +6,13 @@ import { ArcadeIcon } from '../components/ui/ArcadeIcon'
 import {
   AI_PRESETS,
   HP_OPTIONS,
-  MISTAKE_HEAL_OPTIONS,
   QUESTION_MS_OPTIONS,
   ROUND_MS_OPTIONS,
   RULES,
   validDamageTenths,
 } from '../config/tuning'
 import { LESSON_GROUPS } from '../data/lessonBanks'
+import { LOCAL_LESSON_BANKS } from '../data/localLessonBanks'
 import { BUILTIN_BANKS, GENERAL_BANKS } from '../data/builtinBanks'
 import { CHARACTERS, spriteUrl } from '../data/characters'
 import { CHARACTER_IDS, SIDES } from '../engine/battleTypes'
@@ -332,7 +332,6 @@ export function LobbyPage({
   const formatLabel = rules.matchFormat === 'BO3' ? 'Thắng 2 trong 3 hiệp' : 'Một hiệp'
   const roundLabel = rules.roundMs === null ? 'Không giới hạn' : `${rules.roundMs / 1000} giây`
   const questionLabel = rules.questionMs === null ? 'Tắt' : `${rules.questionMs / 1000} giây`
-  const healLabel = rules.mistakeHeal === 0 ? 'Tắt' : `+${rules.mistakeHeal} máu`
   const audioSummary = formatAudioSummary(audio)
   const rulesAnalysis = analyzeCustomRules(rules, audio)
 
@@ -469,7 +468,7 @@ export function LobbyPage({
 
                 <div className="lobby-stage-arena" data-side={side}>
                   {/* 5 Unselected Bench Fighters (3+2 Echelon) */}
-                  <div className="lobby-bench" data-side={side} role="group" aria-label={`${sideLabel} Đấu sĩ dự bị`}>
+                  <div className="lobby-bench" data-side={side} role="group" aria-label={`${sideLabel} Nhân vật khác`}>
                     <div className="lobby-bench-row lobby-bench-row-top">
                       {bench.topRow.map((id) => {
                         const fighter = CHARACTERS[id]
@@ -575,7 +574,7 @@ export function LobbyPage({
                       <img
                         className="lobby-hero-sprite"
                         src={spriteUrl(pick.characterId, heroPose)}
-                        alt={`${sideLabel} Đấu sĩ chính：${hero.name}`}
+                        alt={`${sideLabel} nhân vật đã chọn: ${hero.name}`}
                         draggable={false}
                       />
                     </div>
@@ -588,7 +587,7 @@ export function LobbyPage({
                       </div>
                       <span className="lobby-nameplate-ult">
                         <ArcadeIcon name="flame" size={12} />
-                        <span>{hero.skill}</span>
+                        <span>{hero.highlight}</span>
                       </span>
                     </div>
                   </div>
@@ -599,13 +598,13 @@ export function LobbyPage({
 
           <div className="lobby-vs-divider" aria-hidden="true">
             <span className="lobby-vs-line lobby-vs-line-top" />
-            <div className="lobby-vs-badge">ĐẤU</div>
+            <div className="lobby-vs-badge">SO TÀI</div>
             <span className="lobby-vs-line lobby-vs-line-bottom" />
           </div>
         </section>
 
         {/* 2. Middle Compact Config Strip (Independent Bank + Default/Custom Multiplier) */}
-        <section className="lobby-config-strip" aria-label="Thiết lập câu hỏi và hệ số sát thương">
+        <section className="lobby-config-strip" aria-label="Chọn bộ câu hỏi và điểm">
           {SIDES.map((side) => {
             const pick = picks[side]
             const bank = side === 'P1' ? p1Bank : p2Bank
@@ -639,6 +638,11 @@ export function LobbyPage({
                         ))}
                       </optgroup>
                       {LESSON_GROUPS.map(group=>(<optgroup key={group.category} label={group.category+' · Tiết luyện tham khảo'}>{group.banks.map(item=><option key={item.id} value={item.id}>{item.name} ({item.questions.length} câu)</option>)}</optgroup>))}
+                      <optgroup label="Bài học địa phương và Tiếng Việt 3">
+                        {LOCAL_LESSON_BANKS.map((item) => (
+                          <option key={item.id} value={item.id}>{item.name} ({item.questions.length} câu)</option>
+                        ))}
+                      </optgroup>
                       {categorizedBankGroups.map((group) => (
                         <optgroup key={group.category} label={`${group.category} (${group.banks.length} bộ)`}>
                           {group.banks.map((item) => {
@@ -701,8 +705,8 @@ export function LobbyPage({
                 {/* Row 2: Minimal Multiplier Segmented Row + Floating Popover */}
                 <div className="lobby-mult-row" data-side={side}>
                   <div className="lobby-mult-left">
-                    <span className="lobby-mult-label">Hệ số sát thương</span>
-                    <div className="lobby-mult-segment" role="group" aria-label={`${sideLabel} Hệ số sát thương`}>
+                    <span className="lobby-mult-label">Điểm mỗi lượt</span>
+                    <div className="lobby-mult-segment" role="group" aria-label={`${sideLabel} Điểm mỗi lượt`}>
                       <button
                         type="button"
                         className={`lobby-mult-btn lobby-mult-default-btn ${multInfo.isDefault ? 'active' : ''}`}
@@ -739,11 +743,11 @@ export function LobbyPage({
                       className="lobby-mult-popover"
                       data-side={side}
                       role="dialog"
-                      aria-label={`Tùy chỉnh ${sideLabel} Hệ số sát thương`}
+                      aria-label={`Tùy chỉnh ${sideLabel} Điểm mỗi lượt`}
                     >
                       <div className="lobby-pop-head">
                         <div className="lobby-pop-title-group">
-                          <strong>Tùy chỉnh {sideLabel} Hệ số sát thương</strong>
+                          <strong>Tùy chỉnh {sideLabel} Điểm mỗi lượt</strong>
                           <output className="lobby-pop-badge" aria-live="polite">
                             {multInfo.popoverBadge}
                           </output>
@@ -779,7 +783,7 @@ export function LobbyPage({
                           max={RULES.maxDamageTenths}
                           step={1}
                           value={pick.damageTenths}
-                          aria-label={`${sideLabel} Hệ số tấn công`}
+                          aria-label={`${sideLabel} Điểm mỗi lượt`}
                           onChange={(event) =>
                             updateSide(side, { damageTenths: validDamageTenths(event.currentTarget.valueAsNumber) })
                           }
@@ -848,7 +852,7 @@ export function LobbyPage({
         </section>
 
         {/* 3. Explicit Always-Visible Current Rules Summary Bar */}
-        <section className="lobby-rules-bar" aria-label="Tóm tắt luật trận đấu">
+        <section className="lobby-rules-bar" aria-label="Tóm tắt cách chơi">
           <div className="lobby-rules-items">
             <span className="lobby-rules-prefix">Luật hiện tại</span>
             <span className="lobby-rule-chip" data-rule-chip="format">
@@ -856,8 +860,8 @@ export function LobbyPage({
               <strong className="lobby-rule-v lobby-rule-v-gold">{formatLabel}</strong>
             </span>
             <span className="lobby-rule-chip" data-rule-chip="hp">
-              <span className="lobby-rule-k">Máu：</span>
-              <strong className="lobby-rule-v">{rules.maxHp} máu</strong>
+              <span className="lobby-rule-k">Mốc điểm：</span>
+              <strong className="lobby-rule-v">{rules.maxHp} điểm để về đích</strong>
             </span>
             <span className="lobby-rule-chip" data-rule-chip="round">
               <span className="lobby-rule-k">Thời lượng：</span>
@@ -866,10 +870,6 @@ export function LobbyPage({
             <span className="lobby-rule-chip" data-rule-chip="question">
               <span className="lobby-rule-k">Thời gian mỗi câu：</span>
               <strong className="lobby-rule-v lobby-rule-v-muted">{questionLabel}</strong>
-            </span>
-            <span className="lobby-rule-chip" data-rule-chip="heal">
-              <span className="lobby-rule-k">Hồi máu khi đối thủ sai：</span>
-              <strong className="lobby-rule-v lobby-rule-v-emerald">{healLabel}</strong>
             </span>
             <span className="lobby-rule-chip" data-rule-chip="audio" title={audioSummary.detailText}>
               <span className="lobby-rule-k">Âm thanh / đọc câu：</span>
@@ -907,16 +907,16 @@ export function LobbyPage({
             }}
           >
             <ArcadeIcon name="bolt" size={22} />
-            <span>Bắt đầu đấu</span>
+            <span>Bắt đầu chơi</span>
             <span className="start-fight-en">BẮT ĐẦU!</span>
           </button>
-          {!canStart && <p className="start-block-reason">Chọn ít nhất 4 câu hợp lệ cho mỗi bên trước khi đấu</p>}
+          {!canStart && <p className="start-block-reason">Chọn một bộ có ít nhất 4 câu hỏi mỗi bên</p>}
         </div>
 
         {/* 5. Natural Player Hint Row */}
         <footer className="lobby-footer-hint">
-          <span>Hai người chọn nhân vật và câu hỏi riêng · Chơi bằng cảm ứng hoặc bàn phím</span>
-          <span>Chọn đấu sĩ dự bị để đổi · Đủ 4 ô, tung tuyệt chiêu trong 5 giây</span>
+          <span>Chạm vào đáp án · Trả lời đúng để ghi điểm</span>
+          <span>Chọn nhân vật yêu thích · Trả lời đúng để tích điểm bứt tốc</span>
         </footer>
       </div>
 
@@ -944,7 +944,7 @@ export function LobbyPage({
                 </span>
                 <div>
                   <h2 id="lobby-rules-modal-title">
-                    Thiết lập luật trận đấu <span>BATTLE RULES</span>
+                    Thiết lập cách chơi <span>LUẬT CHƠI</span>
                   </h2>
                   <p>Các thiết lập được cập nhật và lưu tự động</p>
                 </div>
@@ -984,7 +984,7 @@ export function LobbyPage({
               <div className="lobby-rule-card">
                 <div className="lobby-rule-card-head">
                   <strong>2. Máu ban đầu</strong>
-                  <span>Mặc định 1000 máu (khoảng 35–60 giây)</span>
+                  <span>Mặc định 1000 điểm để về đích</span>
                 </div>
                 <div className="lobby-rule-pills lobby-rule-pills-4">
                   {HP_OPTIONS.map((hp) => (
@@ -995,7 +995,7 @@ export function LobbyPage({
                       aria-pressed={rules.maxHp === hp}
                       onClick={() => updateRules({ maxHp: hp })}
                     >
-                      {hp === RULES.maxHp ? `${hp} máu · Mặc định` : `${hp} máu`}
+                      {hp === RULES.maxHp ? `${hp} điểm · Mặc định` : `${hp} điểm`}
                     </button>
                   ))}
                 </div>
@@ -1036,26 +1036,6 @@ export function LobbyPage({
                       onClick={() => updateRules({ questionMs: ms })}
                     >
                       {ms === null ? 'Tắt · Mặc định' : `${ms / 1000} giây`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lobby-rule-card">
-                <div className="lobby-rule-card-head">
-                  <strong>5. Trả lời sai sẽ hồi máu đối thủ</strong>
-                  <span>Khuyến khích suy nghĩ trước khi trả lời</span>
-                </div>
-                <div className="lobby-rule-pills lobby-rule-pills-5">
-                  {MISTAKE_HEAL_OPTIONS.map((heal) => (
-                    <button
-                      key={heal}
-                      type="button"
-                      className={`lobby-rule-opt lobby-rule-opt-emerald ${rules.mistakeHeal === heal ? 'active' : ''}`}
-                      aria-pressed={rules.mistakeHeal === heal}
-                      onClick={() => updateRules({ mistakeHeal: heal })}
-                    >
-                      {heal === 0 ? '0' : heal === RULES.mistakeHeal ? `+${heal} Mặc định` : `+${heal}`}
                     </button>
                   ))}
                 </div>

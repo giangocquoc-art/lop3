@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import { Suspense, lazy, useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import type { SoundSettings } from './components/TuningDrawer'
-import { resolvePerfMode, togglePerfModePreference } from './config/perfMode'
+import { resolvePerfMode } from './config/perfMode'
 import { DEFAULT_TUNING } from './config/tuning'
 import type { Tuning } from './config/tuning'
 import { AudioEngine } from './engine/audioEngine'
@@ -40,7 +40,6 @@ export function App() {
   const [bankManagerOpen, setBankManagerOpen] = useState(false)
   const [muted, setMuted] = useState(false)
   const [voice, setVoice] = useState(false)
-  const [isFullscreen, setIsFullscreen] = useState(false)
   const [battleConfig, setBattleConfig] = useState<BattleConfig | null>(null)
   const [battleNonce, setBattleNonce] = useState(0)
   const [lastOutcome, setLastOutcome] = useState<{ result: Outcome; restartReady: boolean; tuning: Tuning } | null>(null)
@@ -78,28 +77,6 @@ export function App() {
     audio.startLobbyBgm()
     return () => audio.stopLobbyBgm()
   }, [audio, page])
-
-  useEffect(() => {
-    const syncFs = () => setIsFullscreen(Boolean(document.fullscreenElement))
-    document.addEventListener('fullscreenchange', syncFs)
-    return () => document.removeEventListener('fullscreenchange', syncFs)
-  }, [])
-
-  const toggleFullscreen = useCallback(() => {
-    if (document.fullscreenElement) {
-      void document.exitFullscreen?.().catch(() => {})
-    } else {
-      void document.documentElement.requestFullscreen?.().catch(() => {})
-    }
-  }, [])
-
-  const togglePerfMode = useCallback(() => {
-    const nextPref = togglePerfModePreference(perfMode)
-    void store.commit({
-      type: 'UPDATE_PREFERENCES',
-      updater: (current) => ({ ...current, perfMode: nextPref }),
-    })
-  }, [perfMode, store])
 
   const updatePreferences = useCallback((updater: (current: Preferences) => Preferences) => {
     void store.commit({ type: 'UPDATE_PREFERENCES', updater })
@@ -237,13 +214,8 @@ export function App() {
         customBanks={custom}
         muted={muted}
         onToggleMute={() => setMuted((m) => !m)}
-        onToggleFullscreen={toggleFullscreen}
-        isFullscreen={isFullscreen}
-        perfMode={perfMode}
-        onTogglePerfMode={togglePerfMode}
         onStartPvp={() => { setMode('PVP'); setPage('lobby') }}
         onStartPve={() => { setMode('PVE'); setPage('lobby') }}
-        onOpenBankManager={() => setBankManagerOpen(true)}
         onPreviewUltSfx={() => { audio.playPreviewClick() }}
       />
     )}
@@ -276,7 +248,6 @@ export function App() {
           muted={muted}
           onToggleMute={() => setMuted((m) => !m)}
           sound={sound}
-          setSound={setSound}
           perfMode={perfMode}
           onFinish={handleFinish}
           onExitLobby={() => { setLastOutcome(null); setPage('lobby') }}

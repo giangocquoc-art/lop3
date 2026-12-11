@@ -253,7 +253,7 @@ export function MvpSplash({
             <div className="mvp-splash-lockup">
               <div className="mvp-splash-top-badges">
                 <ArcadeBadge variant="gold" className="mvp-splash-pill mvp-splash-pill-win">
-                  <ArcadeIcon name="trophy" size={16} /> {winnerSide} THẮNG · {result.reason === 'KO' ? 'Hạ gục bằng tuyệt chiêu' : 'Phân định khi hết giờ'}
+                  <ArcadeIcon name="trophy" size={16} /> {winnerSide} THẮNG · {result.reason === 'KO' ? 'Về đích' : 'Hết giờ'}
                 </ArcadeBadge>
                 {result.matchFormat === 'BO3' && (
                   <ArcadeBadge variant="crimson" className="mvp-splash-pill">
@@ -261,10 +261,10 @@ export function MvpSplash({
                   </ArcadeBadge>
                 )}
                 <ArcadeBadge variant="crimson" className="mvp-splash-pill mvp-splash-pill-sector">
-                  ĐẤU TRƯỜNG SỬ VIỆT
+                  SÂN CHƠI SỬ VIỆT
                 </ArcadeBadge>
                 <span className="mvp-splash-meta-chip">
-                  Thời gian {durationSec} giây · Còn {winner.hp} máu
+                  Thời gian {durationSec} giây · {result.maxHp - winner.hp} điểm
                 </span>
               </div>
 
@@ -283,7 +283,7 @@ export function MvpSplash({
                     <strong>{winnerChar.name}</strong>
                     <span>{winnerChar.title}</span>
                   </div>
-                  <p className="mvp-splash-quote">“{winnerChar.quote}”</p>
+                  <p className="mvp-splash-quote">{winnerChar.fact}</p>
                 </div>
               </div>
 
@@ -343,7 +343,7 @@ export function MvpSplash({
                   </ArcadeBadge>
                 )}
                 <span className="mvp-splash-meta-chip">
-                  Thời gian {durationSec} giây · Máy còn {p2.hp} máu
+                  Thời gian {durationSec} giây · Máy có {result.maxHp - p2.hp} điểm
                 </span>
               </div>
 
@@ -377,7 +377,7 @@ export function MvpSplash({
               <p className="mvp-splash-context">
                 Bạn: {p1Char.name} (Tỷ lệ đúng {formatAccuracyLabel(p1.correct, p1.answered)})
                 <span className="mvp-context-sep" aria-hidden="true">｜</span>
-                Đối thủ máy: {p2Char.name} ({AI_PRESETS[aiDifficulty].shortLabel} · Còn {p2.hp} máu)
+                Đối thủ máy: {p2Char.name} ({AI_PRESETS[aiDifficulty].shortLabel} · {result.maxHp - p2.hp} điểm)
               </p>
             </div>
           </div>
@@ -416,11 +416,11 @@ export function MvpSplash({
                 <p className="mvp-splash-draw-sub">NGANG TÀI NGANG SỨC</p>
               </div>
 
-              <div className="mvp-splash-draw-compare" aria-label="So sánh máu và tỷ lệ đúng hai bên">
+              <div className="mvp-splash-draw-compare" aria-label="So sánh điểm và tỷ lệ đúng hai bên">
                 <div className="mvp-draw-compare-row">
-                  <span className="mvp-draw-side-p1">Người chơi 1 {p1AccLabel} · {p1.hp} máu</span>
+                  <span className="mvp-draw-side-p1">Người chơi 1 {p1AccLabel} · {result.maxHp - p1.hp} điểm</span>
                   <strong className="mvp-draw-vs">ĐẤU</strong>
-                  <span className="mvp-draw-side-p2">{mode === 'PVE' ? 'Máy' : 'Người chơi 2'} {p2AccLabel} · {p2.hp} máu</span>
+                  <span className="mvp-draw-side-p2">{mode === 'PVE' ? 'Máy' : 'Người chơi 2'} {p2AccLabel} · {result.maxHp - p2.hp} điểm</span>
                 </div>
                 <div className="mvp-draw-bars" aria-hidden="true">
                   <div className="mvp-draw-bar-track is-left">

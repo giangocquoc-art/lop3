@@ -155,7 +155,7 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
         id: 'gap',
         variant: 'slate',
         icon: 'pvp-swords',
-        title: `Máy còn ${ai.hp} máu`,
+        title: `Em ghi ${maxHp - player.hp} điểm`,
         detail: 'Ôn câu sai và thử lại nhé',
       })
     }
@@ -178,16 +178,16 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'ult-finish',
       variant: 'gold',
       icon: 'flame',
-      title: 'Kết thúc bằng tuyệt chiêu',
-      detail: `${winnerChar.skill} · Hạ gục`,
+      title: 'Bứt tốc về đích',
+      detail: `${winnerChar.highlight} · Về đích`,
     })
   } else if (winner.ults > 0) {
     medals.push({
       id: 'ult-pressure',
       variant: 'gold',
       icon: 'bolt',
-      title: 'Tuyệt chiêu nổi bật',
-      detail: `Tuyệt chiêu ×${winner.ults} · Tấn công mạnh`,
+      title: 'Bứt tốc nổi bật',
+      detail: `Bứt tốc ×${winner.ults} · Tăng thêm điểm`,
     })
   }
 
@@ -196,8 +196,8 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'combo',
       variant: 'crimson',
       icon: 'bolt',
-      title: `Chuỗi dài nhất ${winner.maxCombo} đòn`,
-      detail: `LIÊN CHIÊU ×${winner.maxCombo} · Tấn công mạnh`,
+      title: `Chuỗi đúng dài nhất ${winner.maxCombo} câu`,
+      detail: `CHUỖI ĐÚNG ×${winner.maxCombo}`,
     })
   }
 
@@ -214,8 +214,8 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'comeback',
       variant: 'crimson',
       icon: 'shield',
-      title: 'Lội ngược dòng',
-      detail: `Chỉ còn ${winner.hp} máu · Lội ngược dòng`,
+      title: 'Sắp chạm mốc điểm',
+      detail: `Còn ${winner.hp} điểm để về đích`,
     })
   } else if (winner.answered > 0 && pct !== null) {
     medals.push({
@@ -233,8 +233,8 @@ export function computeSplashMedals(result: Outcome, mode: BattleMode): readonly
       id: 'comeback',
       variant: 'crimson',
       icon: 'shield',
-      title: 'Lội ngược dòng',
-      detail: `Chỉ còn ${winner.hp} máu · Lội ngược dòng`,
+      title: 'Sắp chạm mốc điểm',
+      detail: `Còn ${winner.hp} điểm để về đích`,
     })
   }
 
@@ -268,7 +268,7 @@ export function computeDefeatEncouragement(result: Outcome, aiDifficulty: Diffic
   const diffLabel = AI_PRESETS[aiDifficulty].shortLabel
 
   if (ai.hp > 0 && ai.hp <= Math.round(maxHp * 0.3)) {
-    return `Sắp thắng đối thủ mức ${diffLabel}, còn thiếu ${ai.hp} máu! Ôn câu sai rồi thử lại nhé.`
+    return `Máy đang có ${maxHp - ai.hp} điểm ở mức ${diffLabel}. Ôn câu sai rồi thử lại nhé.`
   }
   const correctGap = ai.correct - player.correct
   if (correctGap > 0 && correctGap <= 3) {

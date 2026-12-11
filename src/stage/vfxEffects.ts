@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import { STAGE } from '../config/tuning'
 import { CHARACTERS } from '../data/characters'
-import type { CharacterId, HitKind } from '../engine/battleTypes'
+import type { CharacterId, ProgressKind } from '../engine/battleTypes'
 
 type Draw = {
   x: number
@@ -214,7 +214,7 @@ const particleCount: Record<CharacterId, number> = {
 
 export interface Burst {
   id: CharacterId
-  kind: HitKind | 'REFORGE'
+  kind: ProgressKind | 'REFORGE'
   start: number
   shield: boolean
   from: number
@@ -243,7 +243,7 @@ export function drawBursts(
 
   for (let b = 0; b < bursts.length; b++) {
     const burst = bursts[b]!
-    const ult = burst.kind === 'ULT'
+    const ult = burst.kind === 'BOOST'
     const age = (time - burst.start) / (ult ? STAGE.vfxUltMs : STAGE.vfxNormalMs)
     if (age < 0 || age >= 1) continue
     const { color, accent } = CHARACTERS[burst.id]
@@ -253,7 +253,7 @@ export function drawBursts(
       hexagon(ctx, x, y - age * 48, 40 + age * 52, '#38BDF8', alpha, 4)
       continue
     }
-    const strength = ult ? 1.65 : burst.kind === 'TRIPLE' ? 1.32 : 1
+    const strength = ult ? 1.45 : burst.kind === 'STREAK' ? 1.24 : 1
     drawing[burst.id](
       ctx,
       { x, y, from: burst.from * widthScaled, floor: floorScaled, age, strength, alpha, color, accent },

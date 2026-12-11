@@ -12,7 +12,7 @@ export interface UltBurstOrbProps {
   side: Side
   visualState: UltOrbVisualState
   hotkey: string
-  skill: string
+  highlight: string
   characterColor: string
   characterAccent: string
   remainingMs: number
@@ -64,7 +64,7 @@ export const UltBurstOrb = memo(function UltBurstOrb({
   side,
   visualState,
   hotkey,
-  skill,
+  highlight,
   characterColor,
   characterAccent,
   remainingMs,
@@ -94,24 +94,24 @@ export const UltBurstOrb = memo(function UltBurstOrb({
         : 'ĐẦY'
 
   const primaryLabel = isAiWarning
-    ? 'Máy sắp tung chiêu'
+    ? 'Máy đang bứt tốc'
     : isExpiring
       ? 'Đã hết'
       : isUrgent
         ? 'Nhanh nào!'
-        : 'Tuyệt chiêu'
+        : 'Bứt tốc'
 
   const captionContent = isAiWarning
-    ? <><ArcadeIcon name="warning" size={13} /><span>Máy sắp tung chiêu · Đừng bấm</span></>
+    ? <><ArcadeIcon name="warning" size={13} /><span>Máy đang bứt tốc</span></>
     : isExpiring
       ? <span>Hết năng lượng · Tích lại từ đầu</span>
-      : <><ArcadeIcon name="bolt" size={13} /><span>Bấm để tung chiêu · {skill}</span></>
+      : <><ArcadeIcon name="bolt" size={13} /><span>Bấm để bứt tốc · {highlight}</span></>
 
   const ariaLabel = isAiWarning
-    ? `Máy sắp tung tuyệt chiêu, ${timeText} nữa sẽ tung ${skill}`
+    ? `Máy sắp dùng lượt bứt tốc sau ${timeText}`
     : isExpiring
       ? `${side} Đã hết thời gian tung chiêu`
-      : `${side} Tung tuyệt chiêu ${skill}, còn ${timeText}, phím ${hotkey}`
+      : `${side} Dùng lượt bứt tốc ${highlight}, còn ${timeText}, phím ${hotkey}`
 
   const style = {
     '--orb-fighter': characterColor,

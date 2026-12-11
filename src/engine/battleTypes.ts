@@ -177,7 +177,7 @@ export interface MatchProgress {
   readonly totalFightTicks: number
 }
 
-export type UltCast = Readonly<{ side: Side; characterId: CharacterId; rawDamage: number; duration: number; zoom: number }>
+export type UltCast = Readonly<{ side: Side; characterId: CharacterId; rawPoints: number; duration: number; zoom: number }>
 export type PauseCause = 'manual' | 'hidden' | 'clock-gap' | 'renderer'
 export type ActivePhase =
   | Readonly<{ kind: 'INTRO'; elapsed: number; duration: number }>
@@ -252,7 +252,7 @@ export type BattleAction =
   | { readonly type: 'DAMAGE'; readonly side: Side; readonly tenths: number }
   | { readonly type: 'CHARACTER'; readonly side: Side; readonly id: CharacterId }
 
-export type HitKind = 'NORMAL' | 'TRIPLE' | 'ULT'
+export type ProgressKind = 'STEP' | 'STREAK' | 'BOOST'
 export type EventData =
   | { type: 'PHASE'; from: Phase['kind'] | null; to: Phase['kind'] }
   | { type: 'QUESTION_SHOWN' | 'QUESTION_READY' | 'QUESTION_SKIPPED'; side: Side; token: string }
@@ -261,7 +261,7 @@ export type EventData =
   | { type: 'ULT_URGENT_PULSE'; side: Side; remainingMs: number }
   | { type: 'AI_ULT_WARNING'; side: 'P2'; durationTicks: number }
   | { type: 'ULT_START'; cast: UltCast }
-  | { type: 'HIT'; attacker: Side; target: Side; characterId: CharacterId; kind: HitKind; rawDamage: number; hpLost: number; shieldBroken: boolean }
+  | { type: 'PROGRESS'; side: Side; characterId: CharacterId; kind: ProgressKind; rawPoints: number; pointsAdded: number }
   | { type: 'HEAL'; target: Side; restored: number; atCap: boolean }
   | { type: 'CLOCK_SECOND'; secondsLeft: number }
   | { type: 'ROUND_FINISHED'; round: number; winner: Side | 'DRAW'; reason: 'KO' | 'TIME_OVER'; wins: BySide<number> }

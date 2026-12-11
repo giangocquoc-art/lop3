@@ -20,7 +20,7 @@ export const CONTROLS = {
   P2: { answers: ['KeyJ', 'KeyK', 'KeyL', 'Semicolon'], caps: ['J', 'K', 'L', ';'], ultimate: ['KeyI', 'KeyU'], ultCap: 'I' },
 } as const
 
-export type PanelFlash = { seq: number; kind: 'hit' | 'combo' | 'unlock' }
+export type PanelFlash = { seq: number; kind: 'correct' | 'combo' | 'unlock' }
 
 export interface QuizPanelProps {
   side: Side
@@ -97,9 +97,9 @@ export const QuizPanel = memo(function QuizPanel({
     {flash && <span className="panel-impact" key={flash.seq} data-flash={flash.kind} aria-hidden="true" />}
     <UltGaugeButton
       hotkey={keys.ultCap}
-      skill={character.skill}
+      highlight={character.highlight}
       charge={charge}
-      damage={ultimateDamage(damageTenths)}
+      points={ultimateDamage(damageTenths)}
       enabled={fighting}
       trigger={triggerUlt}
       aiWarning={aiWarning}
@@ -112,14 +112,14 @@ export const QuizPanel = memo(function QuizPanel({
     <div className="question-box" data-covered={introCovered ? 'true' : undefined}>
       <div className="question-kicker">
         <ArcadeBadge variant={locked ? 'crimson' : isAi ? 'gold' : side === 'P1' ? 'slate' : 'cyan'}>
-          {locked ? 'Choáng · Khóa trả lời' : isAi && aiPreset ? 'Máy · ' + aiPreset.shortLabel : side}
+          {locked ? 'Xem đáp án' : isAi && aiPreset ? 'Máy · ' + aiPreset.shortLabel : side === 'P1' ? 'Bạn 1' : 'Bạn 2'}
         </ArcadeBadge>
         <span>{bankName} · {bankQuestionCount} câu · Câu {drawSeq}</span>
         {text && !isAi && <button className="en-button" type="button" disabled={!voice || !enabled}
           aria-label={voice ? 'Đọc câu hỏi' : 'Không có giọng tiếng Anh khi chơi ngoại tuyến'} onClick={() => speak(text)}>
           <ArcadeIcon name="volume-on" size={14} /> Đọc câu hỏi
         </button>}
-        {isAi && <span className="ai-live-tag" aria-live="off">{locked ? 'Máy bị choáng' : fighting ? aiMoodText : 'Máy đang chờ'}</span>}
+        {isAi && <span className="ai-live-tag" aria-live="off">{fighting ? aiMoodText : 'Máy đang chờ'}</span>}
       </div>
       <div className="question-line" aria-hidden={introCovered ? true : undefined}>
         <strong className={'question-stem stem-' + stemSize}>{current.question.stem}</strong>
@@ -146,13 +146,13 @@ export const QuizPanel = memo(function QuizPanel({
         <strong><ArcadeIcon name="pvp-swords" size={18} /> Câu hỏi đang khóa</strong>
         <small>{isAi ? 'Máy đã sẵn sàng · Bắt đầu sau hiệu lệnh!' : `Bấm ${keys.caps.join('/')} để trả lời nhanh · Câu hỏi mở khi hết đếm ngược`}</small>
       </div>}
-      {locked && slot.kind === 'WAIT_OPEN' && <div className="stun-notice" role="status">
-        <strong>{isAi ? 'Máy trả lời sai · Đang hồi' : 'Đang choáng · Tự mở khi hết thời gian'}</strong><small>{(stunRemainingMs / 1000).toFixed(1)} giây</small><i />
+      {slot.kind === 'FEEDBACK' && !slot.correct && <div className="stun-notice" role="status">
+        <strong>Chưa đúng · Đáp án đúng đã được đánh dấu</strong><i />
       </div>}
     </div>
     <div className="key-hint">
-      <span>{isAi && aiPreset ? `Máy tự trả lời (${aiPreset.label}) · Bạn không cần bấm` : `${keys.caps.join('/')} Chọn đáp án · ${keys.ultCap} Tung tuyệt chiêu`}</span>
-      <span>{locked ? 'Trả lời sai liên tiếp sẽ choáng lâu hơn' : 'Trả lời đúng để tự động tấn công · Đúng ' + RULES.shieldCombo + ' câu liên tiếp để hồi khiên'}</span>
+      <span>{isAi && aiPreset ? `Máy tự trả lời (${aiPreset.label})` : `${keys.caps.join('/')} hoặc chạm vào đáp án`}</span>
+      <span>Đúng để tiến bước · Sai sẽ xem lại đáp án</span>
     </div>
   </ArcadePanel>
 })

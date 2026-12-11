@@ -12,9 +12,9 @@ export function EnergySegments({ charge }: { charge: number }) {
 
 export function UltGaugeButton({
   hotkey,
-  skill,
+  highlight,
   charge,
-  damage,
+  points,
   enabled,
   trigger,
   aiWarning = false,
@@ -25,9 +25,9 @@ export function UltGaugeButton({
   aiWarnRemainingMs = 0,
 }: {
   hotkey: string
-  skill: string
+  highlight: string
   charge: number
-  damage: number
+  points: number
   enabled: boolean
   trigger: () => void
   aiWarning?: boolean
@@ -44,10 +44,10 @@ export function UltGaugeButton({
       <span className="ult-name">
         <ArcadeIcon name="warning" size="1.15em" className="ult-slot-icon" />
         <span className="ult-name-text">
-          {warnSec ? `Máy sắp tung tuyệt chiêu · ${warnSec} nữa sẽ tung “${skill}”` : `Máy đã sẵn sàng tung chiêu · ${skill}`}
+          {warnSec ? `Máy sắp bứt tốc sau ${warnSec}` : 'Máy đã sẵn sàng bứt tốc'}
         </span>
       </span>
-      <span className="ult-damage ult-damage-warn">Phá khiên {damage} sát thương</span>
+      <span className="ult-damage ult-damage-warn">Tăng tốc +{points} điểm</span>
     </button>
   }
   const canCast = full && enabled && !isAi
@@ -60,11 +60,11 @@ export function UltGaugeButton({
       <span className="ult-name-text">
         {full && !isAi
           ? (timedWindow
-            ? `Thời gian tung chiêu ${windowSec} [${hotkey}] · ${skill}`
-            : `[${hotkey}] Tung tuyệt chiêu · ${skill}`)
-          : (isAi ? 'Máy · ' : '') + skill + ' · Năng lượng ' + charge + '/' + RULES.chargeMax}
+            ? `Còn ${windowSec} để bứt tốc [${hotkey}]`
+            : `[${hotkey}] Bứt tốc · ${highlight}`)
+          : (isAi ? 'Máy · ' : '') + 'Bứt tốc · ' + charge + '/' + RULES.chargeMax}
       </span>
     </span>
-    {canCast ? <span className="ult-damage">Phá khiên {damage} sát thương</span> : <EnergySegments charge={charge} />}
+    {canCast ? <span className="ult-damage">Tăng tốc +{points} điểm</span> : <EnergySegments charge={charge} />}
   </button>
 }

@@ -169,9 +169,8 @@ function offlineCharacterAssetsPlugin(isOffline: boolean): Plugin {
       const root = resolve(process.cwd(), 'public/assets/characters')
       const sprites: Record<string, string> = {}
       for (const charId of CHARACTER_IDS) {
+        const base64 = readFileSync(resolve(root, charId, 'idle.webp')).toString('base64')
         for (const pose of POSES) {
-          const filePath = resolve(root, charId, `${pose}.webp`)
-          const base64 = readFileSync(filePath).toString('base64')
           sprites[`${charId}/${pose}`] = `data:image/webp;base64,${base64}`
         }
       }

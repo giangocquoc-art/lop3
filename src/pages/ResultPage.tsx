@@ -139,7 +139,7 @@ export function ResultPage({
   const winnerData = winnerSide ? result.fighters[winnerSide] : null
   const winnerChar = winnerData ? CHARACTERS[winnerData.characterId] : null
   const durationSec = Math.max(1, Math.round((result.durationTicks * STEP_MS) / 1000))
-  const heroStamp = result.winner === 'DRAW' ? 'HÒA' : result.reason === 'KO' ? 'HẠ GỤC' : 'HẾT GIỜ'
+  const heroStamp = result.winner === 'DRAW' ? 'HÒA' : result.reason === 'KO' ? 'VỀ ĐÍCH' : 'HẾT GIỜ'
 
   const handleCopy = async (side: Side) => {
     const fighter = result.fighters[side]
@@ -195,13 +195,13 @@ export function ResultPage({
           <div className="result-hero-meta">
             <ArcadeBadge variant={winnerSide ? 'gold' : 'slate'}>
               {winnerSide
-                ? <><ArcadeIcon name="trophy" size={16} /> {winnerSide === 'P1' ? 'Người chơi 1' : mode === 'PVE' ? 'Máy' : 'Người chơi 2'} thắng · {result.reason === 'KO' ? 'Hạ gục bằng tuyệt chiêu' : 'Phân định khi hết giờ'}</>
+                ? <><ArcadeIcon name="trophy" size={16} /> {winnerSide === 'P1' ? 'Người chơi 1' : mode === 'PVE' ? 'Máy' : 'Người chơi 2'} thắng · {result.reason === 'KO' ? 'Đạt mốc điểm' : 'Phân định khi hết giờ'}</>
                 : <><ArcadeIcon name="draw-clash" size={16} /> Ngang tài · Hòa</>}
             </ArcadeBadge>
             <h1 className="result-stamp">{heroStamp}</h1>
             <h2 className="result-winner-name">{winnerChar ? winnerChar.name : 'Hai bên hòa'}</h2>
             <p className="result-winner-quote">
-              {winnerChar ? `“${winnerChar.quote}”` : result.decidedBy === 'TIE' ? 'Hai bên có máu và tỷ lệ đúng bằng nhau' : ''}
+              {winnerChar ? winnerChar.fact : result.decidedBy === 'TIE' ? 'Hai bên có điểm và tỷ lệ đúng bằng nhau' : ''}
             </p>
             {result.matchFormat === 'BO3' && (
               <div className="result-bo3-summary">
@@ -215,8 +215,8 @@ export function ResultPage({
             )}
             <div className="result-hero-pills">
               <span>Tổng thời gian {durationSec} giây</span>
-              {winnerData && <span>Còn {winnerData.hp} máu</span>}
-              {winnerData && <span>Hệ số sức mạnh ×{(winnerData.damageTenths / 10).toFixed(1)}</span>}
+              {winnerData && <span>Điểm tri thức {result.maxHp - winnerData.hp}</span>}
+              {winnerData && <span>Hệ số điểm ×{(winnerData.damageTenths / 10).toFixed(1)}</span>}
             </div>
           </div>
         </div>
@@ -236,9 +236,9 @@ export function ResultPage({
 
           <div className="stats-rows">
             <div className="stats-row">
-              <strong>{p1.hp} máu</strong>
-              <span>Máu còn lại</span>
-              <strong>{p2.hp} máu</strong>
+              <strong>{result.maxHp - p1.hp} điểm</strong>
+              <span>Điểm tri thức</span>
+              <strong>{result.maxHp - p2.hp} điểm</strong>
             </div>
             <div className="stats-row">
               <strong>{p1.answered} câu (đúng {p1.correct})</strong>
@@ -256,13 +256,13 @@ export function ResultPage({
               <strong>{avgSpeedText(p2.responseTicks, p2.answered)}</strong>
             </div>
             <div className="stats-row">
-              <strong className="stat-accent-gold">× {p1.maxCombo} liên chiêu</strong>
-              <span>Chuỗi đòn dài nhất</span>
-              <strong className="stat-accent-gold">× {p2.maxCombo} liên chiêu</strong>
+              <strong className="stat-accent-gold">× {p1.maxCombo}</strong>
+              <span>Chuỗi câu đúng dài nhất</span>
+              <strong className="stat-accent-gold">× {p2.maxCombo}</strong>
             </div>
             <div className="stats-row">
               <strong>{p1.ults} lần</strong>
-              <span>Số lần tung tuyệt chiêu</span>
+              <span>Số lượt bứt tốc</span>
               <strong>{p2.ults} lần</strong>
             </div>
           </div>

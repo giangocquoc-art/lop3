@@ -3,390 +3,390 @@
     "aegis": {
       "nativeFacingRight": false,
       "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            340,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 340
+        },
         "attack": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            11,
-            45,
-            516,
-            564
+            0,
+            0,
+            340,
+            900
           ],
-          "bodyHeightRatio": 0.8917525773195877,
-          "bodyWidthRatio": 0.9564393939393939,
-          "height": 582,
-          "scaleCorrection": 1.0500963391136802,
-          "width": 528
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 340
         },
         "hurt": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            62,
-            34,
-            465,
-            564
+            0,
+            0,
+            340,
+            900
           ],
-          "bodyHeightRatio": 0.9106529209621993,
-          "bodyWidthRatio": 0.7632575757575758,
-          "height": 582,
-          "scaleCorrection": 1.028301886792453,
-          "width": 528
-        },
-        "idle": {
-          "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
-          "bbox": [
-            139,
-            19,
-            388,
-            564
-          ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.4715909090909091,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 340
         },
         "ult": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            95,
-            19,
-            432,
-            564
+            0,
+            0,
+            340,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.6382575757575758,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 340
         }
       }
     },
     "astra": {
       "nativeFacingRight": true,
       "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            382,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 382
+        },
         "attack": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            11,
-            94,
-            516,
-            564
+            0,
+            0,
+            382,
+            900
           ],
-          "bodyHeightRatio": 0.8075601374570447,
-          "bodyWidthRatio": 0.9564393939393939,
-          "height": 582,
-          "scaleCorrection": 1.1595744680851063,
-          "width": 528
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 382
         },
         "hurt": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            11,
-            45,
-            516,
-            564
+            0,
+            0,
+            382,
+            900
           ],
-          "bodyHeightRatio": 0.8917525773195877,
-          "bodyWidthRatio": 0.9564393939393939,
-          "height": 582,
-          "scaleCorrection": 1.0500963391136802,
-          "width": 528
-        },
-        "idle": {
-          "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
-          "bbox": [
-            92,
-            19,
-            435,
-            564
-          ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.6496212121212122,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 382
         },
         "ult": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            71,
-            19,
-            456,
-            564
+            0,
+            0,
+            382,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.7291666666666666,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 382
         }
       }
     },
     "gale": {
       "nativeFacingRight": false,
       "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            436,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 436
+        },
         "attack": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            42,
-            48,
-            486,
-            564
+            0,
+            0,
+            436,
+            900
           ],
-          "bodyHeightRatio": 0.8865979381443299,
-          "bodyWidthRatio": 0.8409090909090909,
-          "height": 582,
-          "scaleCorrection": 1.056201550387597,
-          "width": 528
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 436
         },
         "hurt": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            121,
-            45,
-            406,
-            564
+            0,
+            0,
+            436,
+            900
           ],
-          "bodyHeightRatio": 0.8917525773195877,
-          "bodyWidthRatio": 0.5397727272727273,
-          "height": 582,
-          "scaleCorrection": 1.0500963391136802,
-          "width": 528
-        },
-        "idle": {
-          "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
-          "bbox": [
-            162,
-            19,
-            366,
-            564
-          ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.38636363636363635,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 436
         },
         "ult": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            122,
-            19,
-            406,
-            564
+            0,
+            0,
+            436,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.5378787878787878,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 436
         }
       }
     },
     "ignis": {
       "nativeFacingRight": true,
       "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            328,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 328
+        },
         "attack": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            11,
-            47,
-            516,
-            564
+            0,
+            0,
+            328,
+            900
           ],
-          "bodyHeightRatio": 0.8883161512027491,
-          "bodyWidthRatio": 0.9564393939393939,
-          "height": 582,
-          "scaleCorrection": 1.0541586073500968,
-          "width": 528
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 328
         },
         "hurt": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            67,
-            19,
-            460,
-            564
+            0,
+            0,
+            328,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.7443181818181818,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
-        },
-        "idle": {
-          "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
-          "bbox": [
-            146,
-            19,
-            382,
-            564
-          ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.44696969696969696,
-          "height": 582,
-          "scaleCorrection": 1.0,
-          "width": 528
+          "width": 328
         },
         "ult": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            108,
-            19,
-            420,
-            564
+            0,
+            0,
+            328,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.5909090909090909,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 328
         }
       }
     },
     "spark": {
       "nativeFacingRight": false,
       "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            879,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 879
+        },
         "attack": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            22,
-            19,
-            505,
-            564
+            0,
+            0,
+            879,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.9147727272727273,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 879
         },
         "hurt": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            90,
-            19,
-            437,
-            564
+            0,
+            0,
+            879,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.6571969696969697,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
-        },
-        "idle": {
-          "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
-          "bbox": [
-            160,
-            19,
-            368,
-            564
-          ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.3939393939393939,
-          "height": 582,
-          "scaleCorrection": 1.0,
-          "width": 528
+          "width": 879
         },
         "ult": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            98,
-            19,
-            429,
-            564
+            0,
+            0,
+            879,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.6268939393939394,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 879
         }
       }
     },
     "zero-x": {
       "nativeFacingRight": true,
       "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            569,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 569
+        },
         "attack": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            31,
-            22,
-            496,
-            564
+            0,
+            0,
+            569,
+            900
           ],
-          "bodyHeightRatio": 0.9312714776632303,
-          "bodyWidthRatio": 0.8806818181818182,
-          "height": 582,
-          "scaleCorrection": 1.0055350553505535,
-          "width": 528
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "scaleCorrection": 1.0,
+          "width": 569
         },
         "hurt": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            87,
-            19,
-            440,
-            564
+            0,
+            0,
+            569,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.6685606060606061,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
-        },
-        "idle": {
-          "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
-          "bbox": [
-            168,
-            19,
-            360,
-            564
-          ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.36363636363636365,
-          "height": 582,
-          "scaleCorrection": 1.0,
-          "width": 528
+          "width": 569
         },
         "ult": {
           "anchorX": 0.5,
-          "anchorY": 0.9690721649484536,
+          "anchorY": 0.985,
           "bbox": [
-            131,
-            19,
-            396,
-            564
+            0,
+            0,
+            569,
+            900
           ],
-          "bodyHeightRatio": 0.936426116838488,
-          "bodyWidthRatio": 0.5018939393939394,
-          "height": 582,
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
           "scaleCorrection": 1.0,
-          "width": 528
+          "width": 569
         }
       }
     }

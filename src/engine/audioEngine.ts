@@ -1057,8 +1057,8 @@ export class AudioEngine {
           if (event.to === 'KO_SLOWMO') {
             this.ultActive?.stop()
             this.ultActive = null
-            this.playAnnouncer('ko')
-            this.playSfxSample('sfx/ko_impact')
+            tone('sine', 523, 659, 0.25, 0.14)
+            tone('sine', 659, 784, 0.32, 0.13, 0.1)
           } else if (event.to === 'TIME_OVER') {
             this.ultActive?.stop()
             this.ultActive = null
@@ -1082,34 +1082,18 @@ export class AudioEngine {
               tone('triangle', pitch, pitch * 1.29, 0.12, 0.13)
             }
           } else if (!this.playSfxSample('sfx/wrong')) {
-            tone('sawtooth', 135, 87, 0.23, 0.12)
+            tone('sine', 330, 294, 0.18, 0.08)
           }
           break
         }
-        case 'HIT': {
-          const delay = event.kind === 'ULT' ? 0 : Math.max(event.tuning.windupMs, STAGE.impactMs) / 1000
-          const combo = state.fighters[event.attacker].combo
-          const heavy = event.kind === 'TRIPLE' || event.kind === 'ULT' || combo >= 5
-          const rate = heavy
-            ? 1 + Math.min(Math.max(0, combo - 3), 6) * 0.025
-            : 1 + Math.min(Math.max(0, combo - 1), 8) * 0.045
-          const playedHit = this.playSfxSample(heavy ? 'sfx/hit_heavy' : 'sfx/hit_light', {
-            delay,
-            playbackRate: rate,
-          })
-          if (!playedHit) {
-            const power = event.kind === 'ULT' ? 0.52 : event.kind === 'TRIPLE' ? 0.35 : 0.23
-            tone('triangle', event.kind === 'ULT' ? 88 : 149, 36, event.kind === 'ULT' ? 0.43 : 0.19, power, delay)
-          }
-          if (event.shieldBroken) {
-            if (!this.playSfxSample('sfx/shield_break', { delay })) {
-              tone('square', 1520, 1120, 0.065, 0.075, delay)
-              tone('triangle', 984, 615, 0.22, 0.13, delay)
-            }
-            this.playAnnouncer('shield_break')
-          } else if (event.kind === 'TRIPLE') {
-            if (!playedHit) tone('triangle', 820, 647, 0.19, 0.12, delay)
-            this.playAnnouncer('triple')
+        case 'PROGRESS': {
+          const combo = state.fighters[event.side].combo
+          if (event.kind === 'BOOST') {
+            tone('sine', 523, 784, 0.26, 0.14)
+            tone('sine', 659, 988, 0.34, 0.12, 0.1)
+          } else if (event.kind === 'STREAK' || combo >= 3) {
+            tone('triangle', 659, 880, 0.18, 0.12)
+            tone('sine', 784, 1047, 0.24, 0.09, 0.06)
           }
           break
         }
@@ -1124,13 +1108,8 @@ export class AudioEngine {
           tone('sine', 665, 920, 0.19, 0.11, 0.08)
           break
         case 'ULT_READY':
-          if (!this.playSfxSample('sfx/ult_charge')) {
-            tone('triangle', 398, 795, 0.24, 0.15)
-            tone('sine', 665, 920, 0.19, 0.11, 0.08)
-          }
-          if (!(state.config.mode === 'PVE' && event.side === 'P2')) {
-            this.playAnnouncer('ult_ready')
-          }
+          tone('sine', 523, 784, 0.22, 0.1)
+          tone('sine', 659, 988, 0.22, 0.09, 0.1)
           break
         case 'ULT_URGENT_PULSE':
           if (!(state.config.mode === 'PVE' && event.side === 'P2')) {
@@ -1139,14 +1118,11 @@ export class AudioEngine {
           break
         case 'ULT_EXPIRED':
           this.stopUltPulseVoices()
-          if (!this.playSfxSample('sfx/ult_expire')) {
-            tone('sawtooth', 420, 140, 0.24, 0.14)
-            tone('triangle', 260, 95, 0.28, 0.11, 0.05)
-          }
+          tone('sine', 587, 440, 0.2, 0.07)
           break
         case 'AI_ULT_WARNING':
-          tone('sawtooth', 720, 480, 0.12, 0.13)
-          tone('sawtooth', 880, 560, 0.12, 0.13, 0.13)
+          tone('sine', 740, 880, 0.12, 0.08)
+          tone('sine', 880, 988, 0.12, 0.08, 0.13)
           break
         case 'ROUND_FINISHED':
           tone('triangle', 330, 523, 0.28, 0.22)
@@ -1155,22 +1131,16 @@ export class AudioEngine {
         case 'ULT_START': {
           this.stopUltPulseVoices()
           const castMs = event.cast.duration * STEP_MS
-          this.duck(Math.max(event.tuning.duckMs, castMs))
-          this.playUltVoice(event.cast.characterId)
-          if (!this.playSfxSample('sfx/ult_blast')) {
-            tone('sawtooth', 48, 111, castMs / 1000 * 0.78, 0.2)
-            tone('triangle', 107, 403, castMs / 1000 * 0.8, 0.15)
-          }
+          tone('sine', 523, 659, castMs / 1000 * 0.65, 0.1)
+          tone('sine', 659, 880, castMs / 1000 * 0.72, 0.09, 0.08)
           break
         }
         case 'CLOCK_SECOND':
           if (event.secondsLeft <= event.tuning.tickSeconds) tone('sine', 1080, 890, 0.072, 0.14)
           break
         case 'FINISHED':
-          if (!this.buffers.has('sfx/ko_impact')) {
-            tone('triangle', 238, 86, 0.53, 0.3)
-            tone('sine', 511, 216, 0.66, 0.17, 0.07)
-          }
+          tone('sine', 523, 659, 0.28, 0.13)
+          tone('sine', 659, 784, 0.38, 0.11, 0.12)
           break
       }
     }

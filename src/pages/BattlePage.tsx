@@ -7,7 +7,6 @@ import { RULES, STEP_MS } from '../config/tuning'
 import type { Tuning } from '../config/tuning'
 import { CONTROLS, QuizPanel } from '../components/QuizPanel'
 import type { PanelFlash } from '../components/QuizPanel'
-import { TuningDrawer } from '../components/TuningDrawer'
 import type { SoundSettings } from '../components/TuningDrawer'
 import { ArcadeBadge } from '../components/ui/ArcadeBadge'
 import { ArcadeIcon } from '../components/ui/ArcadeIcon'
@@ -15,8 +14,6 @@ import { ArcadeModal } from '../components/ui/ArcadeModal'
 import { FighterCard } from '../components/ui/FighterCard'
 import { HealthBar } from '../components/ui/HealthBar'
 import { StageBanner } from '../components/ui/StageBanner'
-import { UltBurstOrb } from '../components/ui/UltBurstOrb'
-import type { UltOrbVisualState } from '../components/ui/UltBurstOrb'
 import { EnergySegments } from '../components/ui/UltGaugeButton'
 import { CHARACTERS } from '../data/characters'
 import { aiMoodLabel, aiThinkProgress } from '../engine/aiOpponent'
@@ -29,9 +26,6 @@ import { BattleStage } from '../stage/BattleStage'
 
 const makeSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!
 const multiplier = (tenths: number) => (tenths / 10).toFixed(1) + 'x'
-const ORB_EXPIRE_MS = 360
-type HealFeedback = { seq: number; text: string; restored: number }
-type ExpiringOrb = { seq: number; skill: string; color: string; accent: string }
 
 interface FighterHudProps {
   side: Side
@@ -40,10 +34,8 @@ interface FighterHudProps {
   damageTenths: number
   hp: number
   maxHp: number
-  shield: number
   combo: number
   charge: number
-  stunned: boolean
   critical: boolean
   isAi: boolean
   urgent: boolean
@@ -54,7 +46,6 @@ interface FighterHudProps {
   bo3: boolean
   wins: number
   winsNeeded: number
-  heal: HealFeedback | null
 }
 
 const FighterHud = memo(function FighterHud({
@@ -64,10 +55,8 @@ const FighterHud = memo(function FighterHud({
   damageTenths,
   hp,
   maxHp,
-  shield,
   combo,
   charge,
-  stunned,
   critical,
   isAi,
   urgent,
@@ -78,7 +67,6 @@ const FighterHud = memo(function FighterHud({
   bo3,
   wins,
   winsNeeded,
-  heal,
 }: FighterHudProps) {
   const ready = charge === RULES.chargeMax
   const theme = { '--fighter': CHARACTERS[characterId].color } as CSSProperties
@@ -93,28 +81,23 @@ const FighterHud = memo(function FighterHud({
           ))}
         </span>
       )}
-      <ArcadeBadge variant={shield ? 'cyan' : 'slate'} className="badge-shield">
-        <ArcadeIcon name="shield" size="1.15em" /> Phòng thủ {shield}/1
-      </ArcadeBadge>
-      <ArcadeBadge variant={side === 'P1' ? 'crimson' : 'cyan'} className="badge-bank">{bankName} · {multiplier(damageTenths)}</ArcadeBadge>
+      <ArcadeBadge variant="cyan" className="badge-bank">{bankName} · ×{multiplier(damageTenths)} điểm</ArcadeBadge>
       <div className="hud-status">
-        {heal && <ArcadeBadge key={heal.seq} variant="emerald" className="heal">{heal.text}</ArcadeBadge>}
-        {combo >= 2 && <ArcadeBadge variant="gold" className="combo">LIÊN CHIÊU ×{combo}</ArcadeBadge>}
-        {stunned && <ArcadeBadge variant="crimson">Choáng</ArcadeBadge>}
+        {combo >= 2 && <ArcadeBadge variant="gold" className="combo">CHUỖI ĐÚNG ×{combo}</ArcadeBadge>}
       </div>
     </div>
     <HealthBar side={side === 'P1' ? 'left' : 'right'} hp={hp} max={maxHp}
-      trailMs={healthTrailMs} critical={critical} healSeq={heal?.restored ? heal.seq : undefined} />
+      trailMs={healthTrailMs} critical={critical} />
     <div className="hud-energy" data-full={ready} data-urgent={urgent ? 'true' : undefined}>
       <EnergySegments charge={charge} />
       <span>
         {ready
           ? (isAi
-            ? <><ArcadeIcon name="warning" size="1.15em" /> {aiWarnMs > 0 ? `Máy sắp tung chiêu sau ${(aiWarnMs / 1000).toFixed(1)} giây` : 'Máy đã đủ năng lượng tung chiêu'}</>
+            ? <><ArcadeIcon name="warning" size="1.15em" /> {aiWarnMs > 0 ? `Máy sắp bứt tốc sau ${(aiWarnMs / 1000).toFixed(1)} giây` : 'Máy đã sẵn sàng bứt tốc'}</>
             : (ultWindowTotalMs > 0
-              ? <><ArcadeIcon name="bolt" size="1.15em" /> Thời gian tung chiêu {(ultWindowRemainingMs / 1000).toFixed(1)} giây</>
-              : <><ArcadeIcon name="bolt" size="1.15em" /> Tuyệt chiêu sẵn sàng [{CONTROLS[side].ultCap}]</>))
-          : 'Năng lượng ' + charge + '/' + RULES.chargeMax}
+              ? <><ArcadeIcon name="bolt" size="1.15em" /> Còn {(ultWindowRemainingMs / 1000).toFixed(1)} giây để bứt tốc</>
+              : <><ArcadeIcon name="bolt" size="1.15em" /> Bứt tốc sẵn sàng [{CONTROLS[side].ultCap}]</>))
+          : 'Sao tích lũy ' + charge + '/' + RULES.chargeMax}
       </span>
     </div>
   </section>
@@ -127,7 +110,6 @@ export function BattlePage({
   muted,
   onToggleMute,
   sound,
-  setSound,
   perfMode = 'standard',
   onFinish,
   onExitLobby,
@@ -139,7 +121,6 @@ export function BattlePage({
   muted: boolean
   onToggleMute: () => void
   sound: SoundSettings
-  setSound: (settings: SoundSettings) => void
   perfMode?: ResolvedPerfMode
   onFinish: (result: Outcome, restartReady: boolean, tuning?: Tuning) => void
   onExitLobby: () => void
@@ -148,16 +129,11 @@ export function BattlePage({
   const [runtime] = useState(() => new BattleRuntime(config))
   const state = useSyncExternalStore(runtime.subscribe, runtime.getSnapshot)
   const [stageReady, setStageReady] = useState(false)
-  const [drawer, setDrawer] = useState(false)
   const continueButton = useRef<HTMLButtonElement>(null)
   const [nextRound, setNextRound] = useState(config.roundMs ? config.roundMs / 1000 : 90)
   const [flashes, setFlashes] = useState<BySide<PanelFlash | null>>({ P1: null, P2: null })
-  const [heals, setHeals] = useState<BySide<HealFeedback | null>>({ P1: null, P2: null })
-  const [expiringOrbs, setExpiringOrbs] = useState<BySide<ExpiringOrb | null>>({ P1: null, P2: null })
   const [confirmExit, setConfirmExit] = useState<'lobby' | 'home' | null>(null)
   const deliveredResultRef = useRef<string | null>(null)
-  const healTimersRef = useRef<Record<Side, ReturnType<typeof setTimeout> | null>>({ P1: null, P2: null })
-  const expireTimersRef = useRef<Record<Side, ReturnType<typeof setTimeout> | null>>({ P1: null, P2: null })
 
   const p1CharacterId = state.config.fighters.P1.characterId
   const p2CharacterId = state.config.fighters.P2.characterId
@@ -173,71 +149,15 @@ export function BattlePage({
 
   useEffect(() => runtime.connect(), [runtime])
   useEffect(() => {
-    const clearHealTimers = () => {
-      for (const side of SIDES) {
-        const timer = healTimersRef.current[side]
-        if (timer !== null) {
-          clearTimeout(timer)
-          healTimersRef.current[side] = null
-        }
-      }
-    }
-    const clearExpireTimers = (side?: Side) => {
-      const targets = side ? [side] : SIDES
-      for (const target of targets) {
-        const timer = expireTimersRef.current[target]
-        if (timer !== null) {
-          clearTimeout(timer)
-          expireTimersRef.current[target] = null
-        }
-      }
-    }
     const stopFrames = runtime.subscribeFrame((now, snapshot) => audio.frame(now, snapshot))
     const stopEvents = runtime.subscribeEvents((events, snapshot) => {
       audio.events(events, snapshot)
       const flash = (side: Side, kind: PanelFlash['kind'], seq: number) =>
         setFlashes((previous) => ({ ...previous, [side]: { kind, seq } }))
       for (const event of events) {
-        if (event.type === 'HIT') flash(event.target, 'hit', event.eventSeq)
+        if (event.type === 'PROGRESS') flash(event.side, 'correct', event.eventSeq)
         if (event.type === 'ANSWER' && event.combo >= 2) flash(event.side, 'combo', event.eventSeq)
         if (event.type === 'STUN_ENDED') flash(event.side, 'unlock', event.eventSeq)
-        if (event.type === 'ULT_READY' || event.type === 'ULT_START') {
-          const target = event.type === 'ULT_START' ? event.cast.side : event.side
-          clearExpireTimers(target)
-          setExpiringOrbs((previous) => (previous[target] ? { ...previous, [target]: null } : previous))
-        }
-        if (event.type === 'ULT_EXPIRED') {
-          const target = event.side
-          const seq = event.eventSeq
-          const char = CHARACTERS[snapshot.config.fighters[target].characterId]
-          clearExpireTimers(target)
-          setExpiringOrbs((previous) => ({
-            ...previous,
-            [target]: { seq, skill: char.skill, color: char.color, accent: char.accent },
-          }))
-          expireTimersRef.current[target] = setTimeout(() => {
-            setExpiringOrbs((previous) => (previous[target]?.seq === seq ? { ...previous, [target]: null } : previous))
-            expireTimersRef.current[target] = null
-          }, ORB_EXPIRE_MS)
-        }
-        if (event.type === 'HEAL') {
-          const target = event.target
-          const seq = event.eventSeq
-          setHeals((previous) => ({
-            ...previous,
-            [target]: {
-              seq,
-              text: event.atCap ? 'Đầy máu' : '+' + event.restored + ' máu',
-              restored: event.restored,
-            },
-          }))
-          const existingTimer = healTimersRef.current[target]
-          if (existingTimer !== null) clearTimeout(existingTimer)
-          healTimersRef.current[target] = setTimeout(() => {
-            setHeals((previous) => (previous[target]?.seq === seq ? { ...previous, [target]: null } : previous))
-            healTimersRef.current[target] = null
-          }, 1600)
-        }
         if (event.type === 'PHASE' && (
           event.to === 'INTRO' ||
           event.to === 'ROUND_OVER' ||
@@ -245,20 +165,14 @@ export function BattlePage({
           event.to === 'TIME_OVER' ||
           event.to === 'RESULT'
         )) {
-          clearExpireTimers()
-          setExpiringOrbs({ P1: null, P2: null })
         }
         if (event.type === 'PHASE' && event.to === 'INTRO') {
-          clearHealTimers()
           setFlashes({ P1: null, P2: null })
-          setHeals({ P1: null, P2: null })
           setConfirmExit(null)
         }
       }
     })
     return () => {
-      clearHealTimers()
-      clearExpireTimers()
       stopEvents()
       stopFrames()
       if (runtime.getState().phase.kind !== 'RESULT') {
@@ -288,7 +202,6 @@ export function BattlePage({
         if (phase !== 'FIGHTING' && phase !== 'PAUSED') return
         event.preventDefault()
         runtime.togglePause()
-        setDrawer(false)
         setConfirmExit(null)
         return
       }
@@ -341,14 +254,13 @@ export function BattlePage({
   const restart = useCallback(() => {
     const seconds = Math.max(5, Math.min(180, Math.round(nextRound || RULES.roundMs / 1000)))
     setNextRound(seconds)
-    setDrawer(false)
     setConfirmExit(null)
     runtime.restart(makeSeed(), state.config.roundMs === null ? null : seconds * 1000)
   }, [nextRound, runtime, state.config.roundMs])
 
   const ruleBannerText = useMemo(() => (
-    `${state.config.mode === 'PVE' ? 'Đấu với máy' : 'Hai người cùng đấu'} · Khiên chắn −${RULES.shieldMitigation}% · Trả lời sai sẽ choáng ${(Math.min(tuning.stunBaseMs, tuning.stunMaxMs) / 1000).toFixed(2).replace(/0$/, '').replace(/\.0$/, '')} giây và hồi ${state.config.mistakeHeal} máu cho đối thủ`
-  ), [state.config.mode, state.config.mistakeHeal, tuning.stunBaseMs, tuning.stunMaxMs])
+    `${state.config.mode === 'PVE' ? 'Luyện cùng máy' : 'So tài cùng bạn'} · Câu đúng giúp mình tiến điểm · Câu sai chỉ hiện đáp án để học tiếp`
+  ), [state.config.mode])
 
   const introBeat = getIntroBeat(state)
   let stageMessage
@@ -356,7 +268,7 @@ export function BattlePage({
     stageMessage = <StageBanner key={introBeat.id} kind={introBeat.kind} beatId={introBeat.id}>{introBeat.text}</StageBanner>
   } else if (phase.kind === 'ULT_CUTSCENE') {
     const info = CHARACTERS[phase.cast.characterId]
-    stageMessage = <StageBanner key={`ult-${phase.cast.side}-${state.fightTick}`} kind="ult"><strong>{info.skill}</strong><small>{info.quote}</small></StageBanner>
+    stageMessage = <StageBanner key={`ult-${phase.cast.side}-${state.fightTick}`} kind="ult"><strong>{info.highlight}</strong><small>{info.fact}</small></StageBanner>
   } else if (phase.kind === 'ROUND_OVER') {
     const title = phase.winner === 'DRAW'
       ? `HIỆP ${phase.round} · HÒA`
@@ -366,8 +278,8 @@ export function BattlePage({
       <small>Tỷ số hiện tại {match.wins.P1} : {match.wins.P2} · Sắp vào hiệp tiếp theo</small>
     </StageBanner>
   } else if (phase.kind === 'KO_SLOWMO' || phase.kind === 'TIME_OVER') {
-    stageMessage = <StageBanner key={phase.kind} kind={phase.kind === 'KO_SLOWMO' ? 'ko' : 'time'}>
-      {phase.kind === 'KO_SLOWMO' ? 'HẠ GỤC' : 'HẾT GIỜ'}
+    stageMessage = <StageBanner key={phase.kind} kind="ult">
+      {phase.kind === 'KO_SLOWMO' ? 'VỀ ĐÍCH' : 'HẾT GIỜ'}
     </StageBanner>
   }
 
@@ -391,12 +303,10 @@ export function BattlePage({
         characterId={p1Cfg.characterId}
         bankName={p1Cfg.bank.name}
         damageTenths={p1Cfg.damageTenths}
-        hp={p1.hp}
+        hp={state.config.maxHp - p1.hp}
         maxHp={state.config.maxHp}
-        shield={p1.shield}
         combo={p1.combo}
         charge={p1.charge}
-        stunned={p1Stunned}
         critical={p1.hp / state.config.maxHp <= tuning.urgentHpRatio}
         isAi={false}
         urgent={p1Urgent}
@@ -407,21 +317,18 @@ export function BattlePage({
         bo3={bo3}
         wins={match.wins.P1}
         winsNeeded={match.winsNeeded}
-        heal={heals.P1}
       />
       <div className="timer-hub">
         <div className="utility">
           <button type="button" className="utility-pause-btn" disabled={phase.kind !== 'FIGHTING' && !paused}
-            onClick={() => { setDrawer(false); setConfirmExit(null); runtime.togglePause() }} title="Esc Tạm dừng">Ⅱ Tạm dừng</button>
+            onClick={() => { setConfirmExit(null); runtime.togglePause() }} title="Esc Tạm dừng">Ⅱ Tạm dừng</button>
           <button type="button" onClick={onToggleMute} aria-pressed={muted} aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'}>
             <ArcadeIcon name={muted ? 'volume-off' : 'volume-on'} size="1.15em" />
             <span>{muted ? 'Tắt tiếng' : 'Âm thanh'}</span>
           </button>
-          <button type="button" className="utility-tuning-btn" onClick={() => setDrawer(!drawer)} disabled={finished || roundOver} aria-expanded={drawer}
-            aria-controls={drawer ? 'tuning-drawer' : undefined}>Tinh chỉnh</button>
         </div>
         <div className="timer" data-critical={remaining !== null && remaining <= tuning.tickSeconds}>
-          <b>{bo3 ? `Hiệp ${match.round}/3` : 'ĐẤU'}</b>
+          <b>{bo3 ? `Lượt ${match.round}/3` : 'LƯỢT'}</b>
           <strong aria-label="Số giây còn lại">{remaining ?? '∞'}</strong>
           <span>GIÂY<small>/ {state.config.roundMs === null ? '∞' : `${state.config.roundMs / 1000} giây`}</small></span>
         </div>
@@ -431,12 +338,10 @@ export function BattlePage({
         characterId={p2Cfg.characterId}
         bankName={p2Cfg.bank.name}
         damageTenths={p2Cfg.damageTenths}
-        hp={p2.hp}
+        hp={state.config.maxHp - p2.hp}
         maxHp={state.config.maxHp}
-        shield={p2.shield}
         combo={p2.combo}
         charge={p2.charge}
-        stunned={p2Stunned}
         critical={p2.hp / state.config.maxHp <= tuning.urgentHpRatio}
         isAi={p2IsAi}
         urgent={p2Urgent}
@@ -447,78 +352,19 @@ export function BattlePage({
         bo3={bo3}
         wins={match.wins.P2}
         winsNeeded={match.winsNeeded}
-        heal={heals.P2}
       />
     </header>
 
-    <section className="battle-stage" aria-label="Sân đấu">
+    <section className="battle-stage" aria-label="Sân chơi">
       <div className="stage-slash" aria-hidden="true" />
       <div className="stage-wordmark" aria-hidden="true">ĐẤU TRÍ</div>
-      <span className="district">ĐẤU TRƯỜNG SỬ VIỆT{bo3 ? ` · TỶ SỐ ${match.wins.P1}:${match.wins.P2}` : ''}</span>
+      <span className="district">SÂN CHƠI SỬ VIỆT{bo3 ? ` · TỶ SỐ ${match.wins.P1}:${match.wins.P2}` : ''}</span>
       <span className="equalizer" data-quiet={muted || paused || !sound.bgm} aria-hidden="true">{[10, 22, 15, 24, 12, 18].map((height, i) =>
         <i key={i} style={{ '--bar': height + 'px', '--offset': i * -84 + 'ms' } as CSSProperties} />)}</span>
       <BattleStage runtime={runtime} p1Id={p1Cfg.characterId} p2Id={p2Cfg.characterId} perfMode={perfMode} onStageReady={handleStageReady} />
-      <div className="ult-orb-layer" aria-live="off">
-        {SIDES.map((side) => {
-          const fighter = state.fighters[side]
-          const isAi = state.config.mode === 'PVE' && side === 'P2'
-          const char = CHARACTERS[state.config.fighters[side].characterId]
-          const orbPhaseVisible = phase.kind === 'FIGHTING' || phase.kind === 'ULT_CUTSCENE' ||
-            (phase.kind === 'PAUSED' && phase.resume.kind === 'FIGHTING')
-          const activeFull = orbPhaseVisible && fighter.charge === RULES.chargeMax
-          const expiring = expiringOrbs[side]
-          if (!activeFull && !expiring) return null
-
-          let visualState: UltOrbVisualState
-          let orbRemainingMs = fighter.ultWindowRemainingMs
-          let orbTotalMs = fighter.ultWindowTotalMs
-          if (!activeFull && expiring) {
-            visualState = 'expiring'
-            orbRemainingMs = 0
-            orbTotalMs = Math.max(1, state.tuning.ultWindowMs)
-          } else if (isAi) {
-            visualState = 'ai-warning'
-            const aiUlt = state.ai?.ult
-            if (aiUlt?.kind === 'WARNING') {
-              orbRemainingMs = aiUlt.remainingTicks * STEP_MS
-              orbTotalMs = aiUlt.totalTicks * STEP_MS
-            } else {
-              orbRemainingMs = 0
-              orbTotalMs = 0
-            }
-          } else if (isUltUrgent(state, side)) {
-            visualState = 'urgent'
-          } else {
-            visualState = 'ready'
-          }
-
-          const stunned = side === 'P1' ? p1Stunned : p2Stunned
-          const frozen = phase.kind !== 'FIGHTING'
-          const disabled = isAi || visualState === 'expiring' || frozen
-          const key = visualState === 'expiring' && expiring ? `exp-${side}-${expiring.seq}` : `orb-${side}`
-
-          return (
-            <UltBurstOrb
-              key={key}
-              side={side}
-              visualState={visualState}
-              hotkey={CONTROLS[side].ultCap}
-              skill={visualState === 'expiring' && expiring ? expiring.skill : char.skill}
-              characterColor={visualState === 'expiring' && expiring ? expiring.color : char.color}
-              characterAccent={visualState === 'expiring' && expiring ? expiring.accent : char.accent}
-              remainingMs={orbRemainingMs}
-              totalMs={orbTotalMs}
-              frozen={frozen}
-              stunned={stunned}
-              disabled={disabled}
-              onTrigger={side === 'P1' ? triggerUltP1 : triggerUltP2}
-            />
-          )
-        })}
-      </div>
       {stageMessage}
       {introBeat && !introBeat.isFight &&
-        <div className="intro-lines">{SIDES.map((side) => <span key={side}>{CHARACTERS[state.config.fighters[side].characterId].intro}</span>)}</div>}
+        <div className="intro-lines">{SIDES.map((side) => <span key={side}>{CHARACTERS[state.config.fighters[side].characterId].fact}</span>)}</div>}
       <StageBanner>{ruleBannerText}</StageBanner>
     </section>
 
@@ -582,8 +428,6 @@ export function BattlePage({
       />
     </div>
 
-    {drawer && !paused && !finished && !roundOver && <TuningDrawer state={state} runtime={runtime} round={nextRound} setRound={setNextRound}
-      restart={restart} sound={sound} setSound={setSound} close={() => setDrawer(false)} />}
 
     {paused && <ArcadeModal
       title={<span className="pause-title">Ⅱ TẠM DỪNG</span>}

@@ -2,6 +2,7 @@
 // Vietnamese grade 3 educational adaptation.
 import type { BankSnapshot, Question, Side, Difficulty, Options } from '../engine/battleTypes'
 import { LESSON_BANKS } from './lessonBanks'
+import { LOCAL_LESSON_BANKS } from './localLessonBanks'
 import { DEFAULT_BANK_IDS } from './builtinBankMeta'
 export { DEFAULT_BANK_IDS } from './builtinBankMeta'
 type Spec = Omit<Question,'id'>
@@ -124,7 +125,7 @@ export const SEMESTER1=bank('grade3-hk1','Toán 3 · Học kỳ I','160 câu v�
 export const SEMESTER2=bank('grade3-hk2','Toán 3 · Học kỳ II','160 câu về số đến 100 000, chu vi, diện tích, thời gian, tiền và số liệu.',hk2,'vi')
 export const MATH_ONLY=bank('grade3-math','Toán 3 · Tiếng Việt','320 câu Toán tiếng Việt.',math,'vi')
 export const GENERAL_BANKS:readonly BankSnapshot[]=[MIXED,SEMESTER1,SEMESTER2,MATH_ONLY]
-export const BUILTIN_BANKS:readonly BankSnapshot[]=[...GENERAL_BANKS,...LESSON_BANKS]
+export const BUILTIN_BANKS:readonly BankSnapshot[]=[...GENERAL_BANKS,...LESSON_BANKS,...LOCAL_LESSON_BANKS]
 export const ENGLISH=MIXED,ARITHMETIC=SEMESTER1,POETRY=SEMESTER2,SCIENCE=MATH_ONLY
 export function getDefaultBank(_side:Side):BankSnapshot{return MIXED}
 export function resolveBank(bankId:string,custom:readonly BankSnapshot[],side:Side,isValid:(value:unknown)=>boolean=()=>true):BankSnapshot{

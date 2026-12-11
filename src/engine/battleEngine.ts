@@ -4,10 +4,10 @@ import { DEFAULT_TUNING, RULES, STEP_MS, ULT_URGENT_PULSE_MS, ticks, ultimateDam
 import type { Tuning } from '../config/tuning'
 import { createAiState, planAiTick, resetAiRound } from './aiOpponent'
 import { secondsLeft } from './battleIntro'
-import { CHARACTER_IDS, CHOICES, SIDES, otherSide } from './battleTypes'
+import { CHARACTER_IDS, CHOICES, SIDES } from './battleTypes'
 import type {
   BattleAction, BattleConfig, BattleIntent, BattleState, BattleUpdate,
-  EventData, FighterState, HitKind, MatchFormat, Outcome, Phase, Question, QuestionSlot, RoundRecord, Side, WrongQuestion,
+  EventData, FighterState, ProgressKind, MatchFormat, Outcome, Phase, Question, QuestionSlot, RoundRecord, Side, WrongQuestion,
 } from './battleTypes'
 import { createDeck, drawQuestion } from './questionDeck'
 
@@ -83,7 +83,7 @@ export function createBattle(input: BattleConfig, overrides: Partial<Tuning> = {
   function fighter(side: Side): FighterState {
     const { current, deck } = drawQuestion(createDeck(config.seed, side), config.fighters[side].bank.questions, config.matchId, side)
     return {
-      hp: config.maxHp, shield: 1, charge: 0, ultWindowRemainingMs: 0, ultWindowTotalMs: 0, combo: 0, wrongStreak: 0,
+      hp: config.maxHp, shield: 0, charge: 0, ultWindowRemainingMs: 0, ultWindowTotalMs: 0, combo: 0, wrongStreak: 0,
       stunUntilTick: null, stunDuration: 0, slot: ready(current, 0, config.questionMs), deck,
       stats: { answered: 0, correct: 0, skipped: 0, responseTicks: 0, maxCombo: 0, ults: 0 },
       roundStats: { answered: 0, correct: 0 },
@@ -194,15 +194,12 @@ function updateUltWindow({ draft, emit }: Transaction, side: Side) {
   }
 }
 
-function hit({ draft, emit }: Transaction, attacker: Side, kind: HitKind, rawDamage: number,
-  characterId = draft.config.fighters[attacker].characterId) {
-  const target = otherSide(attacker)
-  const fighter = draft.fighters[target]
-  const shieldBroken = fighter.shield === 1
-  const damage = shieldBroken && kind !== 'ULT' ? Math.round(rawDamage * (100 - RULES.shieldMitigation) / 100) : rawDamage
-  const hpLost = Math.min(fighter.hp, damage)
-  setFighter(draft, target, { ...fighter, shield: 0, hp: fighter.hp - hpLost })
-  emit({ type: 'HIT', attacker, target, characterId, kind, rawDamage, hpLost, shieldBroken })
+function awardProgress({ draft, emit }: Transaction, side: Side, kind: ProgressKind, rawPoints: number,
+  characterId = draft.config.fighters[side].characterId) {
+  const fighter = draft.fighters[side]
+  const pointsAdded = Math.min(fighter.hp, rawPoints)
+  setFighter(draft, side, { ...fighter, shield: 0, hp: fighter.hp - pointsAdded })
+  emit({ type: 'PROGRESS', side, characterId, kind, rawPoints, pointsAdded })
 }
 
 function buildOutcome(draft: Draft, winner: Side | 'DRAW', reason: Outcome['reason'], decidedBy: Outcome['decidedBy'],
@@ -237,7 +234,7 @@ function buildOutcome(draft: Draft, winner: Side | 'DRAW', reason: Outcome['reas
 function finish(tx: Transaction, reason: Outcome['reason'], koByUlt = false) {
   const { draft, emit } = tx
   const { P1, P2 } = draft.fighters
-  const hpDiff = P1.hp - P2.hp
+  const hpDiff = P2.hp - P1.hp
   const p1Acc = draft.match.round === 1 ? P1.stats : P1.roundStats
   const p2Acc = draft.match.round === 1 ? P2.stats : P2.roundStats
   const accuracyDiff = reason === 'TIME_OVER'
@@ -300,7 +297,7 @@ function startNextRound(tx: Transaction) {
     const { current, deck } = drawQuestion(prev.deck, draft.config.fighters[side].bank.questions, draft.config.matchId, side)
     setFighter(draft, side, {
       hp: draft.config.maxHp,
-      shield: 1,
+      shield: 0,
       charge: 0,
       ultWindowRemainingMs: 0,
       ultWindowTotalMs: 0,
@@ -330,20 +327,19 @@ function applyAnswer(tx: Transaction, intent: Extract<BattleIntent, { type: 'ANS
   const combo = correct ? fighter.combo + 1 : 0
   const wrongStreak = correct ? 0 : fighter.wrongStreak + 1
   const { tuning, fightTick } = draft
-  const stunDuration = correct ? 0 : ticks(Math.min(tuning.stunMaxMs, tuning.stunBaseMs + (wrongStreak - 1) * tuning.stunStepMs))
-  const reveal = correct ? ticks(tuning.correctMs) : Math.min(stunDuration, ticks(tuning.wrongRevealMs))
+  const stunDuration = 0
+  const reveal = correct ? ticks(tuning.correctMs) : ticks(tuning.wrongRevealMs)
   const charge = correct ? Math.min(RULES.chargeMax, fighter.charge + 1)
-    : fighter.charge === RULES.chargeMax ? fighter.charge : Math.max(0, fighter.charge - 1)
+    : fighter.charge
   const reachedFull = charge === RULES.chargeMax && fighter.charge < charge
   const aiControlled = draft.config.mode === 'PVE' && side === 'P2'
   const ultWindowTotalMs = reachedFull ? (aiControlled ? 0 : tuning.ultWindowMs) : fighter.ultWindowTotalMs
   const ultWindowRemainingMs = reachedFull ? (aiControlled ? 0 : tuning.ultWindowMs) : fighter.ultWindowRemainingMs
-  const reforged = correct && combo % RULES.shieldCombo === 0 && fighter.shield === 0
   const wrong = correct ? fighter.wrong : recordWrong(fighter.wrong, slot.current.question, slot.current.shown[choice])
   setFighter(draft, side, {
     ...fighter, combo, wrongStreak, charge, ultWindowRemainingMs, ultWindowTotalMs, stunDuration, wrong,
-    shield: reforged ? 1 : fighter.shield,
-    stunUntilTick: correct ? null : fightTick + stunDuration,
+    shield: 0,
+    stunUntilTick: null,
     slot: {
       kind: 'FEEDBACK', current: slot.current, chosen: choice, correct,
       switchTick: fightTick + reveal, openTick: fightTick + (correct ? reveal : stunDuration),
@@ -361,7 +357,6 @@ function applyAnswer(tx: Transaction, intent: Extract<BattleIntent, { type: 'ANS
     },
   })
   emit({ type: 'ANSWER', side, token: slot.current.token, choice, correct, combo })
-  if (reforged) emit({ type: 'SHIELD_REFORGED', side })
   if (reachedFull) emit({ type: 'ULT_READY', side })
   if (draft.ai) {
     if (side === 'P1') {
@@ -432,27 +427,18 @@ function fighting(tx: Transaction, intents: readonly BattleIntent[]) {
     }
   }
 
-  // Answer effects on both shields are committed before either attack is applied.
+  // Correct answers move that learner forward on the shared knowledge race.
   for (const { side, correct, combo } of answers) {
     if (!correct) continue
     const triple = combo % 3 === 0
     const per = RULES.comboPercent[combo < 2 ? 0 : combo < 5 ? 1 : 2]
-    const rawDamage = Math.round((RULES.baseDamage * per + (triple ? RULES.tripleBonus * 100 : 0)) *
+    const rawPoints = Math.round((RULES.baseDamage * per + (triple ? RULES.tripleBonus * 100 : 0)) *
       draft.config.fighters[side].damageTenths / 1000)
-    hit(tx, side, triple ? 'TRIPLE' : 'NORMAL', rawDamage)
+    awardProgress(tx, side, triple ? 'STREAK' : 'STEP', rawPoints)
   }
   if (SIDES.some((side) => draft.fighters[side].hp === 0)) {
     finish(tx, 'KO')
     return
-  }
-
-  for (const { side, correct } of answers) {
-    if (correct || draft.config.mistakeHeal === 0) continue
-    const target = otherSide(side)
-    const fighter = draft.fighters[target]
-    const restored = Math.min(draft.config.maxHp - fighter.hp, draft.config.mistakeHeal)
-    if (restored > 0) setFighter(draft, target, { ...fighter, hp: fighter.hp + restored })
-    emit({ type: 'HEAL', target, restored, atCap: restored === 0 })
   }
 
   const request = ordered.find(({ type, side, source }) =>
@@ -463,7 +449,7 @@ function fighting(tx: Transaction, intents: readonly BattleIntent[]) {
     const { side } = request
     const fighter = draft.fighters[side]
     const config = draft.config.fighters[side]
-    const cast = { side, characterId: config.characterId, rawDamage: ultimateDamage(config.damageTenths),
+    const cast = { side, characterId: config.characterId, rawPoints: ultimateDamage(config.damageTenths),
       duration: ticks(draft.tuning.ultMs), zoom: draft.tuning.cameraZoom }
     setFighter(draft, side, {
       ...fighter,
@@ -499,10 +485,10 @@ function step(tx: Transaction, intents: readonly BattleIntent[]) {
       if (phase.elapsed + 1 < phase.cast.duration) {
         draft.phase = { ...phase, elapsed: phase.elapsed + 1 }
       } else {
-        hit(tx, phase.cast.side, 'ULT', phase.cast.rawDamage, phase.cast.characterId)
+        awardProgress(tx, phase.cast.side, 'BOOST', phase.cast.rawPoints, phase.cast.characterId)
         // Taking a full P1 ultimate leaves the AI shaken for the next question.
         if (phase.cast.side === 'P1' && draft.ai) draft.ai = { ...draft.ai, rattledQuestionsLeft: 1 }
-        if (draft.fighters[otherSide(phase.cast.side)].hp === 0) finish(tx, 'KO', true)
+        if (draft.fighters[phase.cast.side].hp === 0) finish(tx, 'KO', true)
         else transition(tx, { kind: 'FIGHTING' })
       }
       break

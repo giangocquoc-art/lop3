@@ -6,7 +6,6 @@ import practiceEmblem from '../assets/menu/practice.webp'
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { OpenSourceModal } from '../components/OpenSourceModal'
 import { ArcadeIcon } from '../components/ui/ArcadeIcon'
-import type { ResolvedPerfMode } from '../config/perfMode'
 import { CHARACTERS, spriteUrl } from '../data/characters'
 import type { BankSnapshot, CharacterId } from '../engine/battleTypes'
 import {
@@ -47,26 +46,16 @@ export interface HomePageProps {
   customBanks: readonly BankSnapshot[]
   muted: boolean
   onToggleMute: () => void
-  onToggleFullscreen: () => void
-  isFullscreen: boolean
-  perfMode?: ResolvedPerfMode
-  onTogglePerfMode?: () => void
   onStartPvp: () => void
   onStartPve: () => void
-  onOpenBankManager: () => void
   onPreviewUltSfx?: () => void
 }
 
 export function HomePage({
   muted,
   onToggleMute,
-  onToggleFullscreen,
-  isFullscreen,
-  perfMode = 'standard',
-  onTogglePerfMode,
   onStartPvp,
   onStartPve,
-  onOpenBankManager,
   onPreviewUltSfx,
 }: HomePageProps) {
   const [hoveredId, setHoveredId] = useState<CharacterId | null>(null)
@@ -260,16 +249,13 @@ export function HomePage({
 
       <header className="page-topbar home-topbar">
         <div className="topbar-left">
-          <span className="district-pill"><i aria-hidden="true" /> ĐẤU TRƯỜNG SỬ VIỆT</span>
+          <span className="district-pill"><i aria-hidden="true" /> SÂN CHƠI SỬ VIỆT</span>
         </div>
         <details className="home-menu">
-          <summary aria-label="Mở tùy chọn">Tùy chọn</summary>
+          <summary aria-label="Mở tùy chọn">Cài đặt</summary>
           <div className="home-menu-panel">
             <button type="button" onClick={() => { setGuideOpen(true) }}>Hướng dẫn</button>
-            <button type="button" onClick={onOpenBankManager}>Quản lý câu hỏi</button>
             <button type="button" onClick={onToggleMute}>{muted ? 'Bật âm thanh' : 'Tắt âm thanh'}</button>
-            {onTogglePerfMode && <button type="button" onClick={onTogglePerfMode}>{perfMode === 'lite' ? 'Đồ họa chuẩn' : 'Tiết kiệm pin'}</button>}
-            <button type="button" onClick={onToggleFullscreen}>{isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}</button>
           </div>
         </details>
       </header>
@@ -334,7 +320,7 @@ export function HomePage({
             <span className="hero-line" aria-hidden="true" />
           </div>
 
-          <p className="hero-tagline">Chọn danh nhân Việt · Trả lời đúng để tung chiêu</p>
+          <p className="hero-tagline">Chọn nhân vật Việt Nam · Trả lời đúng để ghi điểm</p>
         </div>
 
         <div className="hero-stage-fighters" aria-label="Sân khấu 6 người bạn đồng hành">
@@ -358,7 +344,7 @@ export function HomePage({
                 data-ult={isUlt ? 'true' : 'false'}
                 data-dimmed={isDimmed ? 'true' : 'false'}
                 data-mirrored={spec.mirrored ? 'true' : 'false'}
-                aria-label={`${fighter.name} · ${fighter.title}，Bấm xem tuyệt chiêu`}
+                aria-label={`${fighter.name} · ${fighter.title} · Xem giới thiệu`}
                 aria-pressed={isFocused}
                 style={{
                   '--fighter-color': fighter.color,
@@ -414,20 +400,20 @@ export function HomePage({
               </div>
               <span className="nameplate-ult-pill">
                 <ArcadeIcon name="flame" size={13} />
-                <span>Tuyệt chiêu：{activeFighter.skill}</span>
+                <span>Nét nổi bật: {activeFighter.highlight}</span>
               </span>
             </div>
             <div className="nameplate-bottom">
-              <p className="nameplate-quote">“{isUltPreviewing ? activeFighter.quote : activeFighter.intro}”</p>
+              <p className="nameplate-quote">{activeFighter.fact}</p>
               <span className="nameplate-tip">
-                {isUltPreviewing ? 'Đang xem tuyệt chiêu' : 'Bấm xem tuyệt chiêu'}
+                {isUltPreviewing ? 'Đang xem giới thiệu' : 'Chạm để xem giới thiệu'}
               </span>
             </div>
           </div>
         )}
 
-        <div className="hero-roster" role="group" aria-label="Sáu danh nhân Việt Nam">
-          <span className="hero-roster-label">Danh nhân Việt Nam</span>
+        <div className="hero-roster" role="group" aria-label="Sáu nhân vật trong bài học">
+          <span className="hero-roster-label">Nhân vật trong bài học</span>
           <span className="hero-roster-names">
             {HOME_STAGE_FIGHTERS.map((spec) => CHARACTERS[spec.id].name).join(' · ')}
           </span>
