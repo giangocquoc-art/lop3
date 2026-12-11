@@ -8713,3 +8713,6 @@ input { accent-color: var(--crimson); }
     padding: 6px 8px;
   }
 }
+
+/* Expanded learning dock: retain original stage and allow scroll on short screens. */
+@media(min-width:1025px){.home-page:has(.home-modes[data-expanded=true]){overflow-y:auto}.home-modes[data-expanded=true]{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:8px}.home-modes[data-expanded=true] .mode-card{height:68px;min-height:68px;padding:6px 12px}.home-modes[data-expanded=true] .mode-card-text p{white-space:normal}.home-modes[data-expanded=true] .mode-title-row{flex-wrap:wrap}.home-modes[data-expanded=true] .mode-cta{white-space:nowrap}}
