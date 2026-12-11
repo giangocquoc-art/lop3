@@ -34,10 +34,10 @@ test('lesson arithmetic options respect digit and rounding domains, and displaye
  for(const b of LESSON_BANKS)for(const q of b.questions){
   expect(q.stem).not.toMatch(/undefined|NaN/)
   expect(q.explanation).not.toMatch(/undefined|NaN/)
-  if(/chữ số hàng/.test(q.stem))expect(q.options.every(x=>/^\\d$/.test(x))).toBe(true)
+  if(/chữ số hàng/.test(q.stem))expect(q.options.every(x=>/^\d$/.test(x))).toBe(true)
   const m=q.stem.match(/Làm tròn .* đến hàng (chục nghìn|nghìn|trăm|chục)/)
-  if(m){const unit={'chục':10,'trăm':100,'nghìn':1000,'chục nghìn':10000}[m[1]!]!;const n=Number(q.stem.match(/Làm tròn (\\d+)/)?.[1]);expect(Number(q.options[q.answer])).toBe(Math.round(n/unit)*unit);expect(q.options.every(x=>Number(x)%unit===0)).toBe(true)}
-  const arithmetic=q.stem.match(/^(\\d+) (\\+|−|×|:) (\\d+) = \\?$/)
+  if(m){const unit={'chục':10,'trăm':100,'nghìn':1000,'chục nghìn':10000}[m[1]!]!;const n=Number(q.stem.match(/Làm tròn (\d+)/)?.[1]);expect(Number(q.options[q.answer])).toBe(Math.round(n/unit)*unit);expect(q.options.every(x=>Number(x)%unit===0)).toBe(true)}
+  const arithmetic=q.stem.match(/^(\d+) (\+|−|×|:) (\d+) = \?$/)
   if(arithmetic){const a=Number(arithmetic[1]),b=Number(arithmetic[3]);const op=arithmetic[2];expect(Number(q.options[q.answer])).toBe(op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b)}
  }
 })
