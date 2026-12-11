@@ -503,8 +503,8 @@ test('getIntroBeat splits BO1 and BO3 R1/R2/R3 into 5 distinct beats, collapses 
   expect(atRatio(bo1, 0.35)).toMatchObject({ index: 1, kind: 'count', text: '3', voice: 'count3', isFight: false })
   expect(atRatio(bo1, 0.52)).toMatchObject({ index: 2, kind: 'count', text: '2', voice: 'count2', isFight: false })
   expect(atRatio(bo1, 0.69)).toMatchObject({ index: 3, kind: 'count', text: '1', voice: 'count1', isFight: false })
-  expect(atRatio(bo1, 0.85)).toMatchObject({ index: 4, kind: 'fight', text: 'FIGHT!', voice: 'fight', isFight: true })
-  expect(atRatio(bo1, 0.99)).toMatchObject({ index: 4, kind: 'fight', text: 'FIGHT!', voice: 'fight', isFight: true })
+  expect(atRatio(bo1, 0.85)).toMatchObject({ index: 4, kind: 'fight', text: 'BẮT ĐẦU!', voice: 'fight', isFight: true })
+  expect(atRatio(bo1, 0.99)).toMatchObject({ index: 4, kind: 'fight', text: 'BẮT ĐẦU!', voice: 'fight', isFight: true })
   const bo1Ids = [0.0, 0.35, 0.52, 0.69, 0.85].map((r) => atRatio(bo1, r)?.id)
   expect(new Set(bo1Ids).size).toBe(5)
 
@@ -512,22 +512,22 @@ test('getIntroBeat splits BO1 and BO3 R1/R2/R3 into 5 distinct beats, collapses 
   const bo3R1 = createBattle({ ...config(), matchFormat: 'BO3' }).state
   const bo3R2: BattleState = { ...bo3R1, match: { ...bo3R1.match, round: 2 } }
   const bo3R3: BattleState = { ...bo3R1, match: { ...bo3R1.match, round: 3 } }
-  expect(atRatio(bo3R1, 0.05)).toMatchObject({ index: 0, text: 'ROUND 1', voice: 'round1' })
-  expect(atRatio(bo3R2, 0.05)).toMatchObject({ index: 0, text: 'ROUND 2', voice: 'round2' })
-  expect(atRatio(bo3R3, 0.05)).toMatchObject({ index: 0, text: 'FINAL ROUND', voice: 'final_round' })
+  expect(atRatio(bo3R1, 0.05)).toMatchObject({ index: 0, text: 'HIỆP 1', voice: 'round1' })
+  expect(atRatio(bo3R2, 0.05)).toMatchObject({ index: 0, text: 'HIỆP 2', voice: 'round2' })
+  expect(atRatio(bo3R3, 0.05)).toMatchObject({ index: 0, text: 'HIỆP CUỐI', voice: 'final_round' })
   expect(atRatio(bo3R1, 0.85)?.id).not.toBe(atRatio(bo3R2, 0.85)?.id)
 
   // Short intro (0 < introMs < 800): collapses cleanly to 2 beats (READY / ROUND X -> FIGHT!)
   const shortBo1 = createBattle({ ...config(), matchFormat: 'BO1' }, { introMs: 500 }).state
   expect(atRatio(shortBo1, 0.00)).toMatchObject({ index: 0, kind: 'ready', text: 'READY', voice: 'ready' })
   expect(atRatio(shortBo1, 0.55)).toMatchObject({ index: 0, kind: 'ready', text: 'READY', voice: 'ready' })
-  expect(atRatio(shortBo1, 0.60)).toMatchObject({ index: 4, kind: 'fight', text: 'FIGHT!', voice: 'fight', isFight: true })
+  expect(atRatio(shortBo1, 0.60)).toMatchObject({ index: 4, kind: 'fight', text: 'BẮT ĐẦU!', voice: 'fight', isFight: true })
   const shortBo3R3: BattleState = {
     ...createBattle({ ...config(), matchFormat: 'BO3' }, { introMs: 600 }).state,
     match: { format: 'BO3', round: 3, winsNeeded: 2, wins: { P1: 1, P2: 1 }, history: [], totalFightTicks: 0 },
   }
-  expect(atRatio(shortBo3R3, 0.50)).toMatchObject({ index: 0, kind: 'ready', text: 'FINAL ROUND', voice: 'final_round' })
-  expect(atRatio(shortBo3R3, 0.65)).toMatchObject({ index: 4, kind: 'fight', text: 'FIGHT!', voice: 'fight' })
+  expect(atRatio(shortBo3R3, 0.50)).toMatchObject({ index: 0, kind: 'ready', text: 'HIỆP CUỐI', voice: 'final_round' })
+  expect(atRatio(shortBo3R3, 0.65)).toMatchObject({ index: 4, kind: 'fight', text: 'BẮT ĐẦU!', voice: 'fight' })
 
   // Non-INTRO and introMs=0 return null, and introMs=0 skips immediately to FIGHTING on first step
   expect(getIntroBeat({ ...bo1, phase: { kind: 'FIGHTING' } })).toBeNull()
