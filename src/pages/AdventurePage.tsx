@@ -1,13 +1,16 @@
 // Copyright (c) 2026 lhong. CC BY-NC-SA 4.0.
-import {useEffect,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {ADVENTURE_KEY,ZONES,STAGES,decodeProgress,isUnlocked,recordStage,stats,createStageQuestions,stagePool,answerStage,nextStageQuestion,correctCount,starsFor} from '../engine/adventure'
 import type {Stage,QuizRun,Progress} from '../engine/adventure'
 import type {Choice} from '../engine/battleTypes'
 import {BossPage} from './BossPage'
+import {learningSessionId,recordOccurrence} from '../storage/learningStore'
 import './adventure.css'
 function load():Progress{try{return decodeProgress(localStorage.getItem(ADVENTURE_KEY))}catch{return {}}}
 const stars=(n:number)=>'★'.repeat(n)+'☆'.repeat(3-n)
 export function AdventurePage({onBack}:{onBack:()=>void}){
+ const sessionId=useRef('')
+ const answeredTokens=useRef(new Set<string>())
  const [progress,setProgress]=useState<Progress>(load)
  const [persisted,setPersisted]=useState(true)
  const [stage,setStage]=useState<Stage|null>(null)
@@ -18,7 +21,7 @@ export function AdventurePage({onBack}:{onBack:()=>void}){
  const backToMap=()=>{setStage(null);setRun(null);setSaved(false)}
  const start=(s:Stage)=>{
   if(!isUnlocked(progress,s.id))return
-  setSaved(false);setStage(s)
+  sessionId.current=learningSessionId();answeredTokens.current.clear();setSaved(false);setStage(s)
   if(!s.boss)setRun({questions:createStageQuestions(s,crypto.getRandomValues(new Uint32Array(1))[0]!),index:0,answers:[]})
  }
  const finish=(correct:number,total:number,won=true)=>{
@@ -42,7 +45,7 @@ export function AdventurePage({onBack}:{onBack:()=>void}){
     </button>})}</div></section>)}</div>
    <p className="adventure-note">Tiến trình lưu trên trình duyệt này, không cần tài khoản. Các chủ đề được phân nhóm từ ngân hàng hiện có, chưa phải bản đối chiếu từng bài SGK.</p></>}
   {stage&&run&&<section className="adventure-quiz"><h1>{stage.name}</h1>
-   {current&&<><p>Câu {run.index+1}/{run.questions.length} · Đúng {correct}</p><progress max={run.questions.length} value={run.index}/><h2>{current.question.stem}</h2><div className="adventure-options">{current.shown.map((opt,i)=><button key={i} className="secondary-button" data-result={chosen===undefined?'':i===current.correctIndex?'correct':i===chosen?'wrong':''} disabled={chosen!==undefined} onClick={()=>setRun(r=>r?answerStage(r,current.token,i as Choice):r)}>{'ABCD'[i]}. {opt}</button>)}</div>
+   {current&&<><p>Câu {run.index+1}/{run.questions.length} · Đúng {correct}</p><progress max={run.questions.length} value={run.index}/><h2>{current.question.stem}</h2><div className="adventure-options">{current.shown.map((opt,i)=><button key={i} className="secondary-button" data-result={chosen===undefined?'':i===current.correctIndex?'correct':i===chosen?'wrong':''} disabled={chosen!==undefined} onClick={()=>{if(answeredTokens.current.has(current.token))return;answeredTokens.current.add(current.token);recordOccurrence(sessionId.current+'/'+current.token,'adventure',current,i as Choice);setRun(r=>r?answerStage(r,current.token,i as Choice):r)}}>{'ABCD'[i]}. {opt}</button>)}</div>
    {chosen!==undefined&&<div className="adventure-feedback" aria-live="polite"><strong>{chosen===current.correctIndex?'Chính xác!':'Cùng xem cách giải nhé!'}</strong><p>{current.question.explanation}</p><button className="primary-button" onClick={()=>{if(run.index===run.questions.length-1){finish(correct,run.questions.length)}setRun(r=>r?nextStageQuestion(r,current.token):r)}}>{run.index===run.questions.length-1?'Nhận kết quả':'Câu tiếp theo →'}</button></div>}</>}
    {done&&<div className="adventure-result"><div className="adventure-big-stars">{stars(starsFor(correct,run.questions.length))}</div><h2>{correct>=3?'Vượt ải thành công!':'Ôn thêm và thử lại nhé!'}</h2><p>Đúng {correct}/{run.questions.length} · {correct>=3?'Đã mở khóa ải tiếp theo':'Cần đúng ít nhất 3 câu'}</p>
     {run.answers.map((a,i)=>a!==run.questions[i]?.correctIndex&&<article key={run.questions[i]!.token}><strong>{run.questions[i]!.question.stem}</strong><p>{run.questions[i]!.question.explanation}</p></article>)}

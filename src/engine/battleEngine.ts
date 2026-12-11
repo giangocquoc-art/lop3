@@ -360,7 +360,7 @@ function applyAnswer(tx: Transaction, intent: Extract<BattleIntent, { type: 'ANS
       correct: fighter.roundStats.correct + Number(correct),
     },
   })
-  emit({ type: 'ANSWER', side, token: slot.current.token, choice, correct, combo })
+  emit({ type: 'ANSWER', side, token: slot.current.token, choice, correct, combo, occurrence: slot.current })
   if (reforged) emit({ type: 'SHIELD_REFORGED', side })
   if (reachedFull) emit({ type: 'ULT_READY', side })
   if (draft.ai) {
