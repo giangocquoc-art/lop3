@@ -263,14 +263,13 @@ export function HomePage({
           <span className="district-pill"><i aria-hidden="true" /> ĐẤU TRƯỜNG SỬ VIỆT</span>
         </div>
         <details className="home-menu">
-          <summary aria-label="Mở menu">Thêm</summary>
+          <summary aria-label="Mở tùy chọn">Tùy chọn</summary>
           <div className="home-menu-panel">
             <button type="button" onClick={() => { setGuideOpen(true) }}>Hướng dẫn</button>
             <button type="button" onClick={onOpenBankManager}>Quản lý câu hỏi</button>
             <button type="button" onClick={onToggleMute}>{muted ? 'Bật âm thanh' : 'Tắt âm thanh'}</button>
             {onTogglePerfMode && <button type="button" onClick={onTogglePerfMode}>{perfMode === 'lite' ? 'Đồ họa chuẩn' : 'Tiết kiệm pin'}</button>}
             <button type="button" onClick={onToggleFullscreen}>{isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}</button>
-            <button type="button" onClick={() => setOssModalOpen(true)}>Mã nguồn</button>
           </div>
         </details>
       </header>
@@ -427,34 +426,11 @@ export function HomePage({
           </div>
         )}
 
-        <div className="hero-roster" role="group" aria-label="Đội hình 6 người bạn đồng hành">
-          <span className="hero-roster-label">6 người bạn đồng hành</span>
-          {HOME_STAGE_FIGHTERS.map((spec) => {
-            const fighter = CHARACTERS[spec.id]
-            const isFocused = activeId === spec.id
-            const isUlt = ultId === spec.id
-            return (
-              <button
-                key={spec.id}
-                type="button"
-                className="hero-roster-chip"
-                data-roster-id={spec.id}
-                data-active={isFocused ? 'true' : 'false'}
-                data-ult={isUlt ? 'true' : 'false'}
-                aria-pressed={isFocused}
-                style={{ '--fighter-color': fighter.color } as CSSProperties}
-                onPointerEnter={(event) => handlePointerEnterFighter(spec.id, event)}
-                onPointerLeave={(event) => handlePointerLeaveFighter(spec.id, event)}
-                onPointerDown={(event) => handlePointerDownFighter(event)}
-                onFocus={(event) => handleFocusFighter(spec.id, event)}
-                onBlur={() => handleBlurFighter(spec.id)}
-                onClick={() => handleTriggerUlt(spec.id)}
-              >
-                <i style={{ background: fighter.color }} aria-hidden="true" />
-                <span>{fighter.name}</span>
-              </button>
-            )
-          })}
+        <div className="hero-roster" role="group" aria-label="Sáu danh nhân Việt Nam">
+          <span className="hero-roster-label">Danh nhân Việt Nam</span>
+          <span className="hero-roster-names">
+            {HOME_STAGE_FIGHTERS.map((spec) => CHARACTERS[spec.id].name).join(' · ')}
+          </span>
         </div>
       </section>
 
@@ -474,7 +450,10 @@ export function HomePage({
         ))}
       </section>
 
-      <footer className="home-footer"><span className="home-version">© lhong · CC BY-NC-SA 4.0</span></footer>
+      <footer className="home-footer">
+        <span className="home-version">© lhong · CC BY-NC-SA 4.0</span>
+        <button type="button" className="home-footer-link" onClick={() => setOssModalOpen(true)}>Mã nguồn và bản ngoại tuyến</button>
+      </footer>
 
       {ossModalOpen && (
         <OpenSourceModal open={ossModalOpen} onClose={() => setOssModalOpen(false)} />

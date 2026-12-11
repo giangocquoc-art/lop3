@@ -1596,21 +1596,21 @@ input { accent-color: var(--crimson); }
   .hero-nameplate { bottom: clamp(54px, 8vh, 76px); }
 }
 
-/* Interactive 6-Fighter Roster Strip */
+/* Static name list complements the six interactive fighter portraits. */
 .hero-roster {
   position: relative;
   z-index: 24;
   display: inline-flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 7px;
+  gap: 4px 7px;
   padding: 5px 12px;
   border-radius: 99px;
   border: 1px solid #ffffff1c;
   background: linear-gradient(180deg, rgba(13, 17, 27, 0.96), rgba(17, 23, 36, 0.94));
   font-size: 12px;
-  white-space: nowrap;
+  white-space: normal;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 .hero-roster-label {
@@ -1621,39 +1621,7 @@ input { accent-color: var(--crimson); }
   flex-shrink: 0;
   padding-right: 4px;
 }
-.hero-roster-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 11px;
-  border-radius: 99px;
-  border: 1px solid #ffffff12;
-  background: #151a28;
-  color: #f8fafc;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-}
-.hero-roster-chip i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  box-shadow: 0 0 6px currentColor;
-}
-.hero-roster-chip[data-active="true"] {
-  background: rgb(31, 72, 98); background: color-mix(in srgb, var(--fighter-color) 28%, #151a28);
-  border-color: rgb(86, 199, 249); border-color: color-mix(in srgb, var(--fighter-color) 85%, #ffffff);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.420); box-shadow: 0 0 14px color-mix(in srgb, var(--fighter-color) 42%, transparent);
-  transform: translateY(-1px);
-  color: #ffffff;
-}
-.hero-roster-chip[data-ult="true"] {
-  border-color: #50f4ee;
-  box-shadow: 0 0 18px rgb(124, 194, 169); box-shadow: 0 0 18px color-mix(in srgb, var(--fighter-color) 65%, #1eebf1);
-}
+.hero-roster-names { color: #d4dceb; font-size: 11px; line-height: 1.45; }
 
 /* Bottom Compact Horizontal Arcade Dock (92-98px, max-width 1240px) */
 .home-modes {
@@ -1785,13 +1753,6 @@ input { accent-color: var(--crimson); }
   transition: transform 150ms ease, filter 150ms ease, border-color 150ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .hero-roster-chip:hover {
-    background: rgb(31, 72, 98); background: color-mix(in srgb, var(--fighter-color) 28%, #151a28);
-    border-color: rgb(86, 199, 249); border-color: color-mix(in srgb, var(--fighter-color) 85%, #ffffff);
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.420); box-shadow: 0 0 14px color-mix(in srgb, var(--fighter-color) 42%, transparent);
-    transform: translateY(-1px);
-    color: #ffffff;
-  }
   .mode-card:hover {
     transform: translateY(-2px);
   }
@@ -3482,6 +3443,7 @@ input { accent-color: var(--crimson); }
   height: min(820px, 94vh);
   height: min(820px, 94dvh);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   border-radius: 16px;
   border: 1px solid #ffffff26;
@@ -3490,6 +3452,7 @@ input { accent-color: var(--crimson); }
   overflow: hidden;
 }
 .bank-modal-head {
+  min-width: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -3499,7 +3462,7 @@ input { accent-color: var(--crimson); }
   border-bottom: 1px solid #ffffff1a;
   background: #131826;
 }
-.bank-head-title { display: flex; align-items: center; gap: 12px; }
+.bank-head-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .bank-head-icon {
   width: 40px;
   height: 40px;
@@ -3513,7 +3476,7 @@ input { accent-color: var(--crimson); }
 .bank-head-title h2 { margin: 0; font-size: 19px; font-weight: 850; }
 .bank-head-title h2 span { font: italic 700 0.8em var(--display); color: #1eebf1; margin-left: 8px; letter-spacing: 0.06em; }
 .bank-head-title p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
-.bank-head-actions { display: flex; align-items: center; gap: 10px; }
+.bank-head-actions { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .modal-close-btn,
 .modal-close-pill {
   display: inline-flex;
@@ -3589,7 +3552,9 @@ input { accent-color: var(--crimson); }
   display: grid;
   grid-template-columns: 330px minmax(0, 1fr);
   min-height: 0;
+  min-width: 0;
 }
+.bank-modal-body > * { min-width: 0; }
 .bank-sidebar {
   border-right: 1px solid #ffffff16;
   background: #0b0f18;
@@ -3633,9 +3598,9 @@ input { accent-color: var(--crimson); }
 }
 .bank-list-item:hover { border-color: #ffffff38; }
 .bank-list-item.selected { border-color: #6344ef; background: #1e1520; }
-.bank-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-.bank-item-top strong { font-size: 13px; color: #f8fafc; line-height: 1.3; }
-.bank-item-badges { display: flex; gap: 4px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.bank-item-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px; min-width: 0; }
+.bank-item-top strong { flex: 1 1 100%; min-width: 0; font-size: 13px; color: #f8fafc; line-height: 1.3; }
+.bank-item-badges { display: flex; gap: 4px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-start; max-width: 100%; }
 .bank-item-sub { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #94a3b8; }
 .bank-preview-link { color: #cbd5e1; }
 .bank-item-ops { display: flex; gap: 4px; }
@@ -5261,8 +5226,6 @@ input { accent-color: var(--crimson); }
   .nameplate-bottom { flex-direction: column; gap: 3px; }
   .nameplate-quote { font-size: 12px; }
   .hero-roster { gap: 5px; padding: 6px 8px; font-size: 10.5px; max-width: 100%; }
-  .hero-roster-chip { gap: 4px; padding: 3px 8px; font-size: 11px; }
-  .hero-roster-chip i { width: 6px; height: 6px; }
   .home-modes { width: calc(100% - 20px); gap: 8px; padding: 4px 0 10px; }
   .mode-card { padding: 10px 11px; gap: 8px; min-height: 68px; }
   .mode-card-left { gap: 9px; }
@@ -7230,7 +7193,6 @@ input { accent-color: var(--crimson); }
   .stage-fighter-pad,
   .stage-fighter-aura,
   .stage-fighter-motion,
-  .hero-roster-chip,
   .mode-card,
   .mode-cta,
   .lobby-bench-sprite,
@@ -7303,6 +7265,32 @@ input { accent-color: var(--crimson); }
   line-height: inherit;
   text-decoration: none;
   cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .bank-modal-window { grid-template-columns: minmax(0, 1fr); }
+  .bank-modal-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 9px;
+    padding: 12px;
+  }
+  .bank-back-btn { grid-column: 1; grid-row: 1; padding-inline: 10px; }
+  .bank-head-title { grid-column: 2; grid-row: 1; gap: 8px; }
+  .bank-head-icon { width: 34px; height: 34px; font-size: 17px; flex: 0 0 auto; }
+  .bank-head-title > div { min-width: 0; }
+  .bank-head-title h2 { font-size: 15px; line-height: 1.2; }
+  .bank-head-title h2 span { display: block; margin: 3px 0 0; font-size: 0.68em; letter-spacing: 0.04em; }
+  .bank-head-title p { display: none; }
+  .bank-head-actions { grid-column: 1 / -1; width: 100%; }
+  .bank-head-actions > .badge { display: none; }
+  .backup-trigger-btn { width: 100%; min-width: 0; justify-content: center; padding: 8px 10px; white-space: normal; line-height: 1.2; }
+  .bank-modal-body { grid-template-columns: minmax(0, 1fr); min-width: 0; overflow-x: hidden; }
+  .bank-sidebar,
+  .bank-workspace { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; flex-shrink: 1; }
+  .bank-workspace { overflow-x: hidden; padding: 12px; }
+  .bank-workspace > * { max-width: 100%; min-width: 0; }
 }
 .home-footer-link:hover,
 .home-footer-link:focus-visible,
@@ -7789,10 +7777,6 @@ input { accent-color: var(--crimson); }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.guide-close-btn {
-  flex-shrink: 0;
-}
-
 /* Two-pane body */
 .guide-modal-body {
   display: grid;
@@ -8676,9 +8660,8 @@ input { accent-color: var(--crimson); }
   .guide-modal-eyebrow {
     font-size: 10px;
   }
-  .guide-back-btn,
-  .guide-close-btn {
-    min-height: 42px;
+  .guide-back-btn {
+    min-height: 44px;
     padding: 0 12px;
     font-size: 13px;
   }
@@ -8836,7 +8819,7 @@ input { accent-color: var(--crimson); }
   align-items: center;
   justify-content: center;
   min-width: 76px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 7px 16px;
   border: 1px solid #596b8d;
   border-radius: 9px;

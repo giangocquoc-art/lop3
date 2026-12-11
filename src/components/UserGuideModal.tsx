@@ -330,7 +330,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
           <button
             type="button"
             className="guide-back-btn"
-            aria-label="Về trang trước"
+            aria-label="Đóng hướng dẫn"
             onClick={onClose}
             autoFocus
           >
@@ -346,15 +346,6 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               Đấu Trí — Hướng dẫn (v{__APP_VERSION__})
             </h2>
           </div>
-          <button
-            type="button"
-            className="guide-close-btn modal-close-pill"
-            aria-label="ĐóngHướng dẫn"
-            onClick={onClose}
-          >
-            <ArcadeIcon name="close" size={16} />
-            <span>Đóng</span>
-          </button>
         </header>
 
         <div className="guide-modal-body">
@@ -519,7 +510,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               </div>
 
               <div className="guide-callout guide-callout-tip">
-                <strong>Mẹo khi chơi trên màn hình lớp học:</strong> Bấm <code>F11</code> hoặc nút <strong>Toàn màn hình F11</strong>. Nếu máy cũ, chuyển từ <strong>Chất lượng chuẩn</strong> sang <strong>Tiết kiệm hiệu năng</strong> để giảm tải đồ họa.
+                <strong>Mẹo khi chơi trên màn hình lớp học:</strong> Bấm <code>F11</code> hoặc nút <strong>Toàn màn hình</strong>. Trò chơi tự điều chỉnh hiệu ứng phù hợp với thiết bị.
               </div>
             </section>
 
@@ -542,19 +533,19 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>Hướng dẫn</strong> (thanh trên / dưới)</td>
+                      <td><strong>Hướng dẫn</strong> (trong Tùy chọn)</td>
                       <td>Mở cẩm nang 8 mục, dùng được cả trực tuyến và ngoại tuyến <code>file://</code></td>
-                      <td>Bấm <code>Esc</code>, vùng nền hoặc nút Quay lại / Đóng để thoát.</td>
+                      <td>Bấm <code>Esc</code> hoặc nút Quay lại để thoát.</td>
                     </tr>
                     <tr>
-                      <td><strong>Mã nguồn &amp; bản ngoại tuyến</strong> (thanh trên)</td>
+                      <td><strong>Mã nguồn &amp; bản ngoại tuyến</strong> (cuối trang)</td>
                       <td>Xem giấy phép, tải trò chơi và mở kho mã nguồn hoặc công cụ tạo câu hỏi.</td>
                       <td>Khi mở ngoại tuyến, sẽ có thông báo chế độ ngoại tuyến.</td>
                     </tr>
                     <tr>
-                      <td><strong>Chất lượng chuẩn / Tiết kiệm hiệu năng</strong></td>
-                      <td>Đổi mức hiệu ứng đồ họa; cài đặt tự lưu trên trình duyệt.</td>
-                      <td>Với máy tính bảng yếu hoặc màn hình lớp học cũ, chọn <strong>Tiết kiệm hiệu năng</strong>.</td>
+                      <td><strong>Đồ họa chuẩn / Tiết kiệm pin</strong> (trong Tùy chọn)</td>
+                      <td>Đổi mức hiệu ứng đồ họa; lựa chọn tự lưu trên thiết bị.</td>
+                      <td>Máy cũ có thể dùng <strong>Tiết kiệm pin</strong>.</td>
                     </tr>
                     <tr>
                       <td><strong>Bật / tắt âm thanh</strong></td>
@@ -572,15 +563,15 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                       <td>Trên màn hình cảm ứng, nhân vật tự trở về tư thế ban đầu.</td>
                     </tr>
                     <tr>
-                      <td><strong>Ba chế độ chính</strong></td>
-                      <td><strong>Chơi cùng bạn</strong>, <strong>Chơi với máy</strong>, <strong>Quản lý câu hỏi</strong></td>
-                      <td>Quản lý câu hỏi hiển thị số bộ đề và tổng số câu hiện có.</td>
+                      <td><strong>Hai cách chơi</strong></td>
+                      <td><strong>Chơi cùng bạn</strong> hoặc <strong>Chơi với máy</strong></td>
+                      <td>Quản lý câu hỏi nằm trong mục Tùy chọn.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="guide-muted">
-                Sân khấu 6 nhân vật và ba thẻ chế độ là các khu vực chính. Hướng dẫn nằm ở thanh trên và liên kết nhanh ở thanh dưới.
+                Sân khấu 6 nhân vật và hai thẻ chơi là các khu vực chính. Hướng dẫn nằm trong mục Tùy chọn.
               </p>
             </section>
 

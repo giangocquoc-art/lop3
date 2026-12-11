@@ -1186,7 +1186,7 @@ export function BankManagerModal({
           type="button"
           className="bank-back-btn"
           onClick={onClose}
-          aria-label="Về trang trước"
+          aria-label="Đóng quản lý câu hỏi"
         >
           <ArcadeIcon name="arrow-left" size={18} />
           <span>Quay lại</span>
@@ -1213,15 +1213,6 @@ export function BankManagerModal({
           >
             <ArcadeIcon name="download" size={14} />
             <span>Sao lưu / chuyển dữ liệu</span>
-          </button>
-          <button
-            type="button"
-            className="modal-close-btn modal-close-pill"
-            onClick={onClose}
-            aria-label="ĐóngQuản lý câu hỏi"
-          >
-            <ArcadeIcon name="close" size={16} />
-            <span>Đóng</span>
           </button>
         </div>
       </header>
@@ -1390,7 +1381,7 @@ export function BankManagerModal({
               >
                 <span className="cat-chevron" aria-hidden="true">{builtinCollapsed ? '▸' : '▾'}</span>
                 <strong className="cat-name">Bộ câu hỏi có sẵn</strong>
-                <span className="cat-count">{BUILTIN_BANKS.length} bộ · {BUILTIN_BANKS.reduce((s, b) => s + b.questions.length, 0)} câu</span>
+                <span className="cat-count">{BUILTIN_BANKS.length} bộ</span>
               </button>
               <ArcadeBadge variant="slate">Chỉ xem</ArcadeBadge>
             </div>
