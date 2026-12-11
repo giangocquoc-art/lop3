@@ -55,6 +55,7 @@ export interface HomePageProps {
   onStartPractice?: () => void
   onStartBoss?: () => void
   onStartAdventure?: () => void
+  onStartLearning?: () => void
   onStartPvp: () => void
   onStartPve: () => void
   onOpenBankManager: () => void
@@ -72,6 +73,7 @@ export function HomePage({
   onStartPractice,
   onStartBoss,
   onStartAdventure,
+  onStartLearning,
   onStartPvp,
   onStartPve,
   onOpenBankManager,
@@ -291,6 +293,7 @@ export function HomePage({
             <ArcadeIcon name="code-repo" size={15} />
             <span>{'Mã nguồn & offline'}</span>
           </button>
+          {onStartLearning && <button type="button" className="top-action-btn" onClick={onStartLearning}><ArcadeIcon name="book-open" size={16}/><span>Hồ sơ học tập</span></button>}
           {onTogglePerfMode && (
             <button
               type="button"

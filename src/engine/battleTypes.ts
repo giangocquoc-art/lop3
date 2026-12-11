@@ -257,7 +257,7 @@ export type HitKind = 'NORMAL' | 'TRIPLE' | 'ULT'
 export type EventData =
   | { type: 'PHASE'; from: Phase['kind'] | null; to: Phase['kind'] }
   | { type: 'QUESTION_SHOWN' | 'QUESTION_READY' | 'QUESTION_SKIPPED'; side: Side; token: string }
-  | { type: 'ANSWER'; side: Side; token: string; choice: Choice; correct: boolean; combo: number }
+  | { type: 'ANSWER'; side: Side; token: string; choice: Choice; correct: boolean; combo: number; occurrence?: QuestionOccurrence }
   | { type: 'SHIELD_REFORGED' | 'ULT_READY' | 'ULT_EXPIRED' | 'STUN_ENDED'; side: Side }
   | { type: 'ULT_URGENT_PULSE'; side: Side; remainingMs: number }
   | { type: 'AI_ULT_WARNING'; side: 'P2'; durationTicks: number }

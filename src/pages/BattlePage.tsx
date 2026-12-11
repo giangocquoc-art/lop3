@@ -1,5 +1,6 @@
 // Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import {learningSessionId,recordOccurrence} from '../storage/learningStore'
 import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { CSSProperties } from 'react'
 import type { ResolvedPerfMode } from '../config/perfMode'
@@ -146,6 +147,7 @@ export function BattlePage({
   onExitHome: () => void
 }) {
   const [runtime] = useState(() => new BattleRuntime(config))
+  const [learningId] = useState(learningSessionId)
   const state = useSyncExternalStore(runtime.subscribe, runtime.getSnapshot)
   const [stageReady, setStageReady] = useState(false)
   const [drawer, setDrawer] = useState(false)
@@ -198,6 +200,7 @@ export function BattlePage({
       const flash = (side: Side, kind: PanelFlash['kind'], seq: number) =>
         setFlashes((previous) => ({ ...previous, [side]: { kind, seq } }))
       for (const event of events) {
+        if (snapshot.config.mode === 'PVE' && event.type === 'ANSWER' && event.side === 'P1' && event.occurrence) recordOccurrence(learningId+'/'+event.matchId+'/'+event.eventSeq,'pve',event.occurrence,event.choice)
         if (event.type === 'HIT') flash(event.target, 'hit', event.eventSeq)
         if (event.type === 'ANSWER' && event.combo >= 2) flash(event.side, 'combo', event.eventSeq)
         if (event.type === 'STUN_ENDED') flash(event.side, 'unlock', event.eventSeq)
@@ -265,7 +268,7 @@ export function BattlePage({
         audio.stopBattleAudio()
       }
     }
-  }, [audio, runtime])
+  }, [audio, runtime, learningId])
 
   useEffect(() => {
     if (state.phase.kind === 'RESULT') {
