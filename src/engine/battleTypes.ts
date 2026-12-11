@@ -62,6 +62,7 @@ export interface BattleConfig {
 
 export interface DeckState {
   readonly orderRng: number
+  readonly profileRng?: number
   readonly optionRng: number
   readonly order: readonly number[]
   readonly cursor: number
