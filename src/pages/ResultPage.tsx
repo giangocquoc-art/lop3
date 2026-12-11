@@ -1,5 +1,6 @@
 // Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import { SaveScores } from '../components/Classroom'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_TUNING, STEP_MS } from '../config/tuning'
 import { CHARACTERS, spriteUrl } from '../data/characters'
@@ -269,6 +270,7 @@ export function ResultPage({
         </div>
       </section>
 
+      <SaveScores scores={mode === 'PVE' ? [result.maxHp - p1.hp] : [result.maxHp - p1.hp, result.maxHp - p2.hp]} />
       <section className="wrongbook-section" aria-label="Ôn tập câu sai của trận này">
         <div className="wrongbook-toolbar">
           <h2>Ôn tập câu trả lời sai</h2>

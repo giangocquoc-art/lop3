@@ -45,8 +45,8 @@ export const LOBBY_MULTIPLIER_PRESETS: readonly MultiplierPreset[] = [
  * Bench ordering per side so the 5 unselected fighters always form a balanced
  * 3 (back row) + 2 (mid row) echelon matching the approved Lobby 2.0 layout.
  */
-const P1_BENCH_ORDER: readonly CharacterId[] = ['ignis', 'aegis', 'gale', 'zero-x', 'spark', 'astra']
-const P2_BENCH_ORDER: readonly CharacterId[] = ['astra', 'aegis', 'ignis', 'gale', 'zero-x', 'spark']
+const P1_BENCH_ORDER: readonly CharacterId[] = ['na', 'bac-nhan', 'coc', 'zero-x', 'spark', 'trung-trac']
+const P2_BENCH_ORDER: readonly CharacterId[] = ['trung-trac', 'bac-nhan', 'na', 'coc', 'zero-x', 'spark']
 
 export interface LobbyBenchFormation {
   readonly topRow: readonly CharacterId[]
@@ -103,6 +103,23 @@ export const LOBBY_SPRITE_METRICS: Readonly<Record<CharacterId, Readonly<Record<
   'trung-trac': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
   'trung-nhi': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
   'trai-dat': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'na': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'co-li-a': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'dieu': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'meo-anh': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'meo-em': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'chau-chau': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'giun-dat': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'bac-kien': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'chi': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'son': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'thang': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'hai': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'duong': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'an': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'minh': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'bang': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
+  'thu': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
   'va-li-a': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
   'ong-dung': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },
   'ba-dung': { idle: { anchorY: .985, scaleCorrection: 1 }, attack: { anchorY: .985, scaleCorrection: 1 } },

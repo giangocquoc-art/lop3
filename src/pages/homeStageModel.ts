@@ -31,6 +31,23 @@ export const HOME_NATIVE_FACING_RIGHT: Readonly<Record<CharacterId, boolean>> = 
   'trung-trac': true,
   'trung-nhi': true,
   'trai-dat': true,
+  'na': true,
+  'co-li-a': true,
+  'dieu': true,
+  'meo-anh': true,
+  'meo-em': true,
+  'chau-chau': true,
+  'giun-dat': true,
+  'bac-kien': true,
+  'chi': true,
+  'son': true,
+  'thang': true,
+  'hai': true,
+  'duong': true,
+  'an': true,
+  'minh': true,
+  'bang': true,
+  'thu': true,
   'va-li-a': true,
   'ong-dung': true,
   'ba-dung': true,
@@ -55,43 +72,43 @@ export function shouldMirrorHomeFighter(id: CharacterId, targetFacing: 'right' |
 
 /**
  * 3v3 symmetric V-formation flanking the center logo, left-to-right visual order:
- * Left squad (facing right):  ignis (back 82%) -> aegis (mid 90%) -> astra (front 100%)
- * Right squad (facing left):  gale (front 100%) -> zero-x (mid 90%) -> spark (back 82%)
+ * Left squad (facing right):  na (back 82%) -> bac-nhan (mid 90%) -> trung-trac (front 100%)
+ * Right squad (facing left):  coc (front 100%) -> zero-x (mid 90%) -> spark (back 82%)
  */
 export const HOME_STAGE_FIGHTERS: readonly HomeStageFighterSpec[] = [
   {
-    id: 'ignis',
+    id: 'na',
     team: 'left',
     depth: 'back',
     targetFacing: 'right',
-    mirrored: shouldMirrorHomeFighter('ignis', 'right'),
+    mirrored: shouldMirrorHomeFighter('na', 'right'),
     scaleRatio: 0.82,
     idleDelaySec: 0,
   },
   {
-    id: 'aegis',
+    id: 'bac-nhan',
     team: 'left',
     depth: 'mid',
     targetFacing: 'right',
-    mirrored: shouldMirrorHomeFighter('aegis', 'right'),
+    mirrored: shouldMirrorHomeFighter('bac-nhan', 'right'),
     scaleRatio: 0.9,
     idleDelaySec: -0.85,
   },
   {
-    id: 'astra',
+    id: 'trung-trac',
     team: 'left',
     depth: 'front',
     targetFacing: 'right',
-    mirrored: shouldMirrorHomeFighter('astra', 'right'),
+    mirrored: shouldMirrorHomeFighter('trung-trac', 'right'),
     scaleRatio: 1,
     idleDelaySec: -1.7,
   },
   {
-    id: 'gale',
+    id: 'coc',
     team: 'right',
     depth: 'front',
     targetFacing: 'left',
-    mirrored: shouldMirrorHomeFighter('gale', 'left'),
+    mirrored: shouldMirrorHomeFighter('coc', 'left'),
     scaleRatio: 1,
     idleDelaySec: -0.45,
   },

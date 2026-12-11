@@ -1,5 +1,6 @@
 // Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import { ClassroomLinks } from '../components/Classroom'
 import type { CSSProperties, FocusEvent, PointerEvent } from 'react'
 import duelEmblem from '../assets/menu/duel.webp'
 import practiceEmblem from '../assets/menu/practice.webp'
@@ -413,10 +414,7 @@ export function HomePage({
         )}
 
         <div className="hero-roster" role="group" aria-label="Chọn nhân vật trong phòng chuẩn bị">
-          <span className="hero-roster-label">Nhân vật trong bài học</span>
-          <span className="hero-roster-names">
-            {Object.keys(CHARACTERS).length} nhân vật để chọn trong phòng chuẩn bị
-          </span>
+          <ClassroomLinks />
         </div>
       </section>
 

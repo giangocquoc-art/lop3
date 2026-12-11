@@ -1624,6 +1624,1111 @@
           "scaleCorrection": 1
         }
       }
+    },
+    "na": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            552,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 552,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            552,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 552,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            552,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 552,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            552,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 552,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "co-li-a": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            563,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 563,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            563,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 563,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            563,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 563,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            563,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 563,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "dieu": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            527,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 527,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            527,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 527,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            527,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 527,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            527,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 527,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "meo-anh": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            810,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 810,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            810,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 810,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            810,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 810,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            810,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 810,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "meo-em": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            778,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 778,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            778,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 778,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            778,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 778,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            778,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 778,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "chau-chau": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            800
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 800,
+          "width": 1200,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            800
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 800,
+          "width": 1200,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            800
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 800,
+          "width": 1200,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            800
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 800,
+          "width": 1200,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "giun-dat": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            793
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 793,
+          "width": 1200,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            793
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 793,
+          "width": 1200,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            793
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 793,
+          "width": 1200,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            793
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 793,
+          "width": 1200,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "bac-kien": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            840
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 840,
+          "width": 1200,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            840
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 840,
+          "width": 1200,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            840
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 840,
+          "width": 1200,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            1200,
+            840
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 840,
+          "width": 1200,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "chi": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            548,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 548,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            548,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 548,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            548,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 548,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            548,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 548,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "son": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            523,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 523,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            523,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 523,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            523,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 523,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            523,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 523,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "thang": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            569,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 569,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            569,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 569,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            569,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 569,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            569,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 569,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "hai": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            568,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 568,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            568,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 568,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            568,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 568,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            568,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 568,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "duong": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            567,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 567,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            567,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 567,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            567,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 567,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            567,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 567,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "an": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            563,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 563,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            563,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 563,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            563,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 563,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            563,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 563,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "minh": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            562,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 562,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            562,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 562,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            562,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 562,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            562,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 562,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "bang": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            560,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 560,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            560,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 560,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            560,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 560,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            560,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 560,
+          "scaleCorrection": 1
+        }
+      }
+    },
+    "thu": {
+      "nativeFacingRight": true,
+      "poses": {
+        "idle": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            542,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 542,
+          "scaleCorrection": 1
+        },
+        "attack": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            542,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 542,
+          "scaleCorrection": 1
+        },
+        "hurt": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            542,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 542,
+          "scaleCorrection": 1
+        },
+        "ult": {
+          "anchorX": 0.5,
+          "anchorY": 0.985,
+          "bbox": [
+            0,
+            0,
+            542,
+            900
+          ],
+          "bodyHeightRatio": 0.97,
+          "bodyWidthRatio": 0.94,
+          "height": 900,
+          "width": 542,
+          "scaleCorrection": 1
+        }
+      }
     }
   },
   "format": "webp",

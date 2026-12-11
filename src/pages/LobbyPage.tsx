@@ -539,7 +539,13 @@ export function LobbyPage({
                       <div className="lobby-nameplate-left">
                         <span className="lobby-nameplate-bar" aria-hidden="true" />
                         <select aria-label={`Chọn nhân vật cho ${sideLabel}`} value={pick.characterId} onChange={event => handleSelectFighter(side, event.currentTarget.value as CharacterId)}>
-                          {CHARACTER_IDS.map(id => <option key={id} value={id}>{CHARACTERS[id].name}</option>)}
+                          {(['Tiếng Việt 3 · Kết nối tri thức', 'Giáo dục địa phương · Đà Nẵng'] as const).map((group, index) => (
+                            <optgroup key={group} label={group}>
+                              {CHARACTER_IDS.filter(id => CHARACTERS[id].title.includes('Tiếng Việt 3') === (index === 0)).map(id => (
+                                <option key={id} value={id}>{CHARACTERS[id].name}</option>
+                              ))}
+                            </optgroup>
+                          ))}
                         </select>
                         <span className="lobby-nameplate-title">{hero.title}</span>
                       </div>

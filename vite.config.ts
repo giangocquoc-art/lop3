@@ -26,7 +26,7 @@ const AUDIO_VIRTUAL_ID = 'virtual:audio-assets'
 const AUDIO_RESOLVED_ID = '\0' + AUDIO_VIRTUAL_ID
 const WORKER_VIRTUAL_ID = 'virtual:bank-parser-worker'
 const WORKER_RESOLVED_ID = '\0' + WORKER_VIRTUAL_ID
-const CHARACTER_IDS = ['astra', 'gale', 'ignis', 'aegis', 'zero-x', 'spark', 'go-kien', 'coc', 'tho-con', 'trung-trac', 'trung-nhi', 'trai-dat', 'va-li-a', 'ong-dung', 'ba-dung', 'ong-duong', 'bac-si', 'bac-ho', 'nhim', 'de-than', 'nam', 'huy-go', 'cu-gia', 'troi', 'bac-nhan'] as const
+const CHARACTER_IDS = ['astra', 'gale', 'ignis', 'aegis', 'zero-x', 'spark', 'go-kien', 'coc', 'tho-con', 'trung-trac', 'trung-nhi', 'trai-dat', 'na', 'co-li-a', 'dieu', 'meo-anh', 'meo-em', 'chau-chau', 'giun-dat', 'bac-kien', 'chi', 'son', 'thang', 'hai', 'duong', 'an', 'minh', 'bang', 'thu', 'va-li-a', 'ong-dung', 'ba-dung', 'ong-duong', 'bac-si', 'bac-ho', 'nhim', 'de-than', 'nam', 'huy-go', 'cu-gia', 'troi', 'bac-nhan'] as const
 const AUDIO_ASSET_KEYS = [
   'bgm_battle',
   'bgm_lobby',
