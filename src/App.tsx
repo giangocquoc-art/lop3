@@ -97,7 +97,7 @@ export function App() {
     const { snapshot } = store.getSnapshot()
     const picks = snapshot.preferences.picks[mode]
     const rawP1Bank = banks.P1
-    const rawP2Bank = banks.P2
+    const rawP2Bank = mode === 'PVE' ? rawP1Bank : banks.P2
     const p1Active = activeQuestionsOf(rawP1Bank)
     const p2Active = activeQuestionsOf(rawP2Bank)
     if (p1Active.length < 4 || p2Active.length < 4) return
