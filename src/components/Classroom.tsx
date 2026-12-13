@@ -1,3 +1,4 @@
+import { ArcadeIcon } from './ui/ArcadeIcon'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CHARACTERS, spriteUrl } from '../data/characters'
@@ -62,8 +63,8 @@ export function ClassroomLinks() {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => { if (panel) dialog.current?.showModal() }, [panel])
   return <><div className="class-links">
-    <button onClick={() => setPanel('board')}>Bảng xếp hạng</button>
-    <button onClick={() => setPanel('people')}>Góc nhân vật</button>
+    <button onClick={() => setPanel('board')}><ArcadeIcon name="trophy" size={18} />Bảng xếp hạng</button>
+    <button onClick={() => setPanel('people')}><ArcadeIcon name="book-open" size={18} />Góc nhân vật</button>
   </div>
   {panel && <dialog ref={dialog} className="class-dialog" onClose={() => setPanel(null)} aria-labelledby="class-title">
     <header><h2 id="class-title">{panel === 'board' ? 'Bảng xếp hạng' : 'Góc nhân vật'}</h2>

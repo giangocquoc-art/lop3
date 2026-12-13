@@ -1,6 +1,7 @@
 // Copyright (c) 2026 lhong. Licensed under CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike).
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import './styles.css'
+import './speed.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'

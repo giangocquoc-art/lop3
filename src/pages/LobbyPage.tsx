@@ -562,7 +562,7 @@ export function LobbyPage({
 
           <div className="lobby-vs-divider" aria-hidden="true">
             <span className="lobby-vs-line lobby-vs-line-top" />
-            <div className="lobby-vs-badge">SO TÀI</div>
+            <div className="lobby-vs-badge" />
             <span className="lobby-vs-line lobby-vs-line-bottom" />
           </div>
         </section>
@@ -872,7 +872,6 @@ export function LobbyPage({
           >
             <ArcadeIcon name="bolt" size={22} />
             <span>Bắt đầu chơi</span>
-            <span className="start-fight-en">BẮT ĐẦU!</span>
           </button>
           {!canStart && <p className="start-block-reason">Chọn một bộ có ít nhất 4 câu hỏi mỗi bên</p>}
         </div>

@@ -8766,7 +8766,7 @@ input { accent-color: var(--crimson); }
   gap: clamp(8px, 1vw, 16px);
   padding-inline: clamp(14px, 1.6vw, 27px);
   border: 0;
-  background: transparent url('./assets/menu/frame.webp') center / 100% 100% no-repeat;
+
   box-shadow: none;
   text-align: left;
 }
@@ -8776,13 +8776,6 @@ input { accent-color: var(--crimson); }
 .mode-copy p { margin-top: 2px; font-size: clamp(11px, .93vw, 14px); color: #bcdae6; }
 .mode-arrow { color: #a5f3fc; font: 500 26px/1 var(--body); }
 .mode-card:hover, .mode-card:focus-visible { filter: brightness(1.16); }
-.hero-title-char:nth-child(3) { margin-inline-start: .14em; }
-.start-fight-btn, .option-button[data-state=ready] {
-  background-image: url('./assets/menu/frame.webp');
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-position: center;
-}
 .option-text { min-width: 0; line-height: 1.25; overflow-wrap: break-word; }
 @media (max-width: 640px) {
   .home-topbar .top-action-btn .arcade-icon { display: inline-flex; flex: none; }
@@ -8792,11 +8785,6 @@ input { accent-color: var(--crimson); }
   .home-topbar .top-action-btn { min-height: 34px; padding-inline: 6px; }
   .home-topbar .top-action-btn:is(.top-action-guide,.top-action-oss) { min-width: 34px; justify-content: center; }
   .home-topbar .top-action-btn:is(.top-action-guide,.top-action-oss) > span:first-child { display: inline-flex; }
-  .option-button[data-state=ready] {
-    background-image: none;
-    border: 6px solid transparent;
-    border-image: url('./assets/menu/frame.webp') 25 32 fill / 6px 8px stretch;
-  }
   .ult-slot .ult-name-text { white-space: normal; line-height: 1.2; }
   .timer-hub { grid-template-columns: minmax(0, 1fr); }
   .utility { justify-content: center; }

@@ -253,7 +253,7 @@ export function HomePage({
           <span className="district-pill"><i aria-hidden="true" /> DauTri.Online</span>
         </div>
         <details className="home-menu">
-          <summary aria-label="Mở tùy chọn">Cài đặt</summary>
+          <summary aria-label="Mở tùy chọn"><ArcadeIcon name="settings" size={16} />Cài đặt</summary>
           <div className="home-menu-panel">
             <button type="button" onClick={() => { setGuideOpen(true) }}>Hướng dẫn</button>
             <button type="button" onClick={onToggleMute}>{muted ? 'Bật âm thanh' : 'Tắt âm thanh'}</button>

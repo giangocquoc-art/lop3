@@ -259,7 +259,7 @@ export function BattlePage({
   }, [nextRound, runtime, state.config.roundMs])
 
   const ruleBannerText = useMemo(() => (
-    `${state.config.mode === 'PVE' ? 'Luyện cùng máy' : 'So tài cùng bạn'} · Câu đúng giúp mình tiến điểm · Câu sai chỉ hiện đáp án để học tiếp`
+    `${state.config.mode === 'PVE' ? 'Luyện cùng máy' : 'So tài cùng bạn'} · Đúng để ghi điểm · Sai 3 lần liên tiếp sẽ bung sao`
   ), [state.config.mode])
 
   const introBeat = getIntroBeat(state)
