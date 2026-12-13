@@ -8932,3 +8932,62 @@ input { accent-color: var(--crimson); }
 .class-ranking li { display: grid; grid-template-columns: 2ch 1fr auto; align-items: baseline; gap: .6rem; padding: .5rem 0; border-bottom: 1px solid #34515f; }
 .class-ranking strong { overflow-wrap: anywhere; }
 .class-ranking b { color: #85e0d3; }
+
+/* DauTri.Online — vàng mật ong, kem và mực xanh */
+:root {
+  --sun-ink: #103959;
+  --sun-paper: #fff8de;
+  --sun-gold: #ffce47;
+  --sun-stage: radial-gradient(ellipse at 50% 18%, #fffbe6, #ffe996 54%, #ffcb45);
+}
+.home-page, .lobby-page, .battle-stage, .result-page { background: var(--sun-stage); }
+.home-page::after, .lobby-backdrop::after, .battle-stage::before { opacity: .23; mix-blend-mode: multiply; }
+.home-slash::before, .stage-slash::before, .lobby-backdrop-slash {
+  background: linear-gradient(108deg, #ffbf30, #ffdc59 58%, #ffb630);
+  border-color: #fffbca;
+}
+.home-slash::after, .stage-slash::after { background: #fffce5; }
+.home-floor-horizon, .lobby-backdrop-floor, .battle-stage::after {
+  background: linear-gradient(transparent, #ffda6599 52%, #ffe594);
+}
+.home-watermark, .stage-wordmark, .lobby-backdrop-watermark { color: #af550c0d; }
+.home-topbar, .home-footer, .lobby-topbar { background: #fff8deeb; border-color: #d699365c; }
+.home-topbar .district-pill {
+  display: inline-flex; align-items: center; gap: 7px; background: transparent; border: none;
+  color: var(--sun-ink); font: 850 16px/1.1 var(--body); letter-spacing: -.035em; text-transform: none;
+}
+.home-topbar .district-pill i {
+  width: 30px; height: 30px; border-radius: 0; background: url('./assets/dautri.svg?inline') center/contain no-repeat;
+  box-shadow: none; animation: none;
+}
+.home-topbar .top-action-btn, .hero-eyebrow, .class-links button { background: var(--sun-ink); color: white; }
+.hero-title-char {
+  color: var(--sun-ink); text-shadow: 2px 3px #fffdf2, 4px 6px #eda21b, 5px 8px #b9670f;
+}
+.hero-en-subtitle, .hero-tagline, .home-footer, .home-footer .home-footer-link,
+.home-version, .district, .lobby-title-group h1, .lobby-camp-hint, .lobby-footer-hint,
+.lobby-footer-hint span:last-child { color: var(--sun-ink); text-shadow: none; }
+.hero-tagline { font-weight: 750; }
+.hero-line, .equalizer i { background: #187780; }
+.hero-roster { background: #fff8deeb; border-color: #e5ad3a; box-shadow: 0 4px 12px #aa6c1726; }
+.class-links button:hover { background: #09636d; }
+.battle-hud, .result-footer { background: var(--sun-ink); }
+.quiz-section { background: #ffdf7c; border-color: #edb14c; }
+.quiz-panel.arcade-panel { background: var(--sun-paper); }
+.quiz-panel .question-box { background: #fff; border-color: #d5b96b; }
+.quiz-panel .question-stem, .quiz-panel .question-help, .quiz-panel .question-kicker { color: var(--sun-ink); }
+.hero-line:last-child { background: #187780; }
+.home-page .home-footer .home-version, .wrongbook-toolbar h2 { color: var(--sun-ink); }
+.lobby-camp-pill, .lobby-ai-pill:not(.active) { background: var(--sun-ink); color: white; }
+.lobby-ai-pill.active { background: #08746b; color: white; }
+@media (max-width: 1024px) {
+  .lobby-stage-side { background: #fff9df70; }
+}
+.result-page .class-score-card, .class-dialog {
+  background: var(--sun-paper); color: var(--sun-ink); border-color: #cd9734;
+}
+.class-score-card p, .class-dialog p, .class-ranking b { color: #185066; }
+.class-score-form small { color: #962931; }
+.class-ranking li { border-color: #d9c99d; }
+.class-dialog select, .class-score-form input { background: white; color: var(--sun-ink); }
+.home-topbar .topbar-left { display: flex; }

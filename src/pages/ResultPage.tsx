@@ -24,7 +24,7 @@ function avgSpeedText(responseTicks: number, answered: number): string {
 
 function formatWrongBookText(side: Side, label: string, bankName: string, wrong: readonly WrongQuestion[]): string {
   const playerLabel = side === 'P1' ? 'Người chơi 1' : 'Người chơi 2'
-  const header = `Đấu Trí · ${playerLabel} ${label} ôn tập câu sai (Bộ câu hỏi: ${bankName}, ${wrong.length} câu)`
+  const header = `Đấu Trí Online · ${playerLabel} ${label} ôn tập câu sai (Bộ câu hỏi: ${bankName}, ${wrong.length} câu)`
   const lines = wrong.map((item, idx) => {
     const picked = item.selected.map((s) => `${s.text}${s.count > 1 ? ` ×${s.count}` : ''}`).join(' / ')
     const extra = [item.tag ? `Chủ đề: ${item.tag}` : '', item.explanation ? `Giải thích: ${item.explanation}` : ''].filter(Boolean).join('; ')

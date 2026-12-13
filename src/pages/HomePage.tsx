@@ -228,7 +228,7 @@ export function HomePage({
     <main className="page-shell home-page" data-active-fighter={activeId ?? ''}>
       <div className="home-slash" aria-hidden="true">
         <span className="home-slash-shimmer" />
-        <span className="home-watermark">SỬ VIỆT</span>
+        <span className="home-watermark">ĐẤU TRÍ</span>
         <span className="home-floor-horizon" />
         <div className="home-embers">
           {STAGE_EMBERS.map((ember) => (
@@ -250,7 +250,7 @@ export function HomePage({
 
       <header className="page-topbar home-topbar">
         <div className="topbar-left">
-          <span className="district-pill"><i aria-hidden="true" /> SÂN CHƠI SỬ VIỆT</span>
+          <span className="district-pill"><i aria-hidden="true" /> DauTri.Online</span>
         </div>
         <details className="home-menu">
           <summary aria-label="Mở tùy chọn">Cài đặt</summary>
@@ -273,7 +273,7 @@ export function HomePage({
             onPointerEnter={handleLogoGlint}
             data-glint-nonce={glintNonce}
           >
-            <h1 className="hero-title" aria-label="Đấu Trí">
+            <h1 className="hero-title" aria-label="Đấu Trí Online">
               {HOME_TITLE_CHARS.map((item) => (
                 <span
                   key={item.char}
@@ -317,7 +317,7 @@ export function HomePage({
 
           <div className="hero-subtitle-row">
             <span className="hero-line" aria-hidden="true" />
-            <span className="hero-en-subtitle">TRÒ CHƠI ĐỐ VUI</span>
+            <span className="hero-en-subtitle">ONLINE</span>
             <span className="hero-line" aria-hidden="true" />
           </div>
 
@@ -413,7 +413,7 @@ export function HomePage({
           </div>
         )}
 
-        <div className="hero-roster" role="group" aria-label="Chọn nhân vật trong phòng chuẩn bị">
+        <div className="hero-roster" role="group" aria-label="Bảng xếp hạng và nhân vật">
           <ClassroomLinks />
         </div>
       </section>

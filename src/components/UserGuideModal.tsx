@@ -341,7 +341,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               <span>Hướng dẫn đầy đủ · Bản trực tuyến &amp; ngoại tuyến</span>
             </span>
             <h2 id="guide-modal-title" className="guide-modal-title">
-              Đấu Trí — Hướng dẫn (v{__APP_VERSION__})
+              Đấu Trí Online — Hướng dẫn (v{__APP_VERSION__})
             </h2>
           </div>
         </header>
@@ -354,7 +354,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
               </span>
               <div>
                 <strong>Hướng dẫn</strong>
-                <span>ĐẤU TRÍ · v{__APP_VERSION__}</span>
+                <span>DAUTRI.ONLINE · v{__APP_VERSION__}</span>
               </div>
             </div>
 
@@ -447,7 +447,7 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
                 <span>Hướng dẫn đầy đủ · v{__APP_VERSION__} · Trực tuyến &amp; ngoại tuyến</span>
               </span>
               <h1>
-                Đấu Trí <span>· Trò chơi đố vui</span> — Hướng dẫn
+                Đấu Trí Online <span>· Trò chơi đố vui</span> — Hướng dẫn
               </h1>
               <p className="guide-hero-desc">
                 Trò chơi <strong>chạy trên trình duyệt, không cần máy chủ riêng</strong>, phù hợp với học sinh lớp 3, chơi trên màn hình lớp học hoặc tại nhà. Hai bên chọn bộ câu hỏi riêng, chọn nhân vật, đấu với máy và nhập câu hỏi từ Excel, CSV hoặc JSON.

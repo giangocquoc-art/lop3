@@ -260,6 +260,9 @@ export async function openCanvasStage(
 
   let time = 0
   let motionTime = 0
+  const misses = { P1: 0, P2: 0 }
+  const burstAt = { P1: -Infinity, P2: -Infinity }
+  const changedAt = { P1: -Infinity, P2: -Infinity }
   let previousFrame: number | null = null
   let freezeUntil = 0
   let matchId = ''
@@ -350,6 +353,8 @@ export async function openCanvasStage(
     for (const side of SIDES) {
       actors[side].action = null
       actors[side].flashUntil = 0
+      misses[side] = 0
+      burstAt[side] = changedAt[side] = -Infinity
     }
     for (let i = 0; i < popups.length; i++) {
       const popup = popups[i]!
@@ -368,6 +373,12 @@ export async function openCanvasStage(
     }
     for (let i = 0; i < batch.length; i++) {
       const event = batch[i]!
+      if (event.type === 'ANSWER') {
+        const side = event.side
+        misses[side] = event.correct ? 0 : (misses[side] + 1) % 3
+        changedAt[side] = motionTime
+        burstAt[side] = !event.correct && misses[side] === 0 ? motionTime : -Infinity
+      }
       if (event.type === 'PROGRESS') {
         const id = event.characterId
         impacts.push({ event, id, at: time })
@@ -529,8 +540,40 @@ export async function openCanvasStage(
     fighter.lastX = x
     if (!img) return
 
-    const sx = layout.scaleX * squashX
-    const sy = layout.scaleY * squashY
+    const burstAge = motionTime - burstAt[side]
+    const shrink = reducedMotion.matches ? 1 : easeOut(clamp((motionTime - changedAt[side]) / 210))
+    let size = misses[side] ? 1 - .2 * (misses[side] - 1 + shrink) : 1
+    if (burstAge < 850) {
+      const progress = burstAge / 850
+      const body = Math.abs(layout.scaleY * imgHeight)
+      if (!reducedMotion.matches) size = burstAge < 130
+        ? .6 * (1 - burstAge / 130)
+        : easeOut(clamp((burstAge - 420) / 430))
+      context.save()
+      context.globalAlpha = 1 - progress ** 2
+      const radius = Math.min(body * .48, width * .19)
+      for (let i = 0; i < 16; i++) {
+        const angle = i * Math.PI / 8
+        const travel = radius * (i % 2 ? .7 : 1) * (reducedMotion.matches ? .7 : easeOut(progress))
+        context.save()
+        context.translate(x + Math.cos(angle) * travel, y - body * .37 + Math.sin(angle) * travel)
+        context.rotate(angle + (reducedMotion.matches ? 0 : progress * 3))
+        context.fillStyle = ['#ff6650', '#007e87', '#fff9d6', '#6640ac'][i % 4]!
+        context.strokeStyle = '#613813'
+        context.beginPath()
+        for (let j = 0; j < 10; j++) {
+          const r = Math.max(5, radius * .12) * (j % 2 ? .45 : 1)
+          context.lineTo(r * Math.cos(j * Math.PI / 5), r * Math.sin(j * Math.PI / 5))
+        }
+        context.closePath()
+        context.fill()
+        context.stroke()
+        context.restore()
+      }
+      context.restore()
+    }
+    const sx = layout.scaleX * squashX * size
+    const sy = layout.scaleY * squashY * size
     const [ax, ay] = layout.anchor
 
     // 3-layer themed afterimages (pre-tinted offscreen canvas cached across matches)

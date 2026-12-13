@@ -113,7 +113,7 @@ export function OpenSourceModal({ open, onClose }: OpenSourceModalProps) {
       >
         <header className="oss-modal-head">
           <div className="oss-modal-title-wrap">
-            <h2 id="oss-modal-title" className="oss-modal-title">Mã nguồn và bản chơi ngoại tuyến · Đấu Trí</h2>
+            <h2 id="oss-modal-title" className="oss-modal-title">Mã nguồn và bản chơi ngoại tuyến · Đấu Trí Online</h2>
             <div className="oss-modal-badges">
               <span className="oss-modal-badge">&copy; 2026 {APP_AUTHOR}</span>
               <span className="oss-modal-badge oss-modal-badge-license">{APP_LICENSE_LABEL}</span>

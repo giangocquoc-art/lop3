@@ -358,7 +358,7 @@ export function BattlePage({
     <section className="battle-stage" aria-label="Sân chơi">
       <div className="stage-slash" aria-hidden="true" />
       <div className="stage-wordmark" aria-hidden="true">ĐẤU TRÍ</div>
-      <span className="district">SÂN CHƠI SỬ VIỆT{bo3 ? ` · TỶ SỐ ${match.wins.P1}:${match.wins.P2}` : ''}</span>
+      <span className="district">DauTri.Online{bo3 ? ` · TỶ SỐ ${match.wins.P1}:${match.wins.P2}` : ''}</span>
       <span className="equalizer" data-quiet={muted || paused || !sound.bgm} aria-hidden="true">{[10, 22, 15, 24, 12, 18].map((height, i) =>
         <i key={i} style={{ '--bar': height + 'px', '--offset': i * -84 + 'ms' } as CSSProperties} />)}</span>
       <BattleStage runtime={runtime} p1Id={p1Cfg.characterId} p2Id={p2Cfg.characterId} perfMode={perfMode} onStageReady={handleStageReady} />

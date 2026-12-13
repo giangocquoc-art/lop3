@@ -261,7 +261,7 @@ export function MvpSplash({
                   </ArcadeBadge>
                 )}
                 <ArcadeBadge variant="crimson" className="mvp-splash-pill mvp-splash-pill-sector">
-                  SÂN CHƠI SỬ VIỆT
+                  DauTri.Online
                 </ArcadeBadge>
                 <span className="mvp-splash-meta-chip">
                   Thời gian {durationSec} giây · {result.maxHp - winner.hp} điểm
